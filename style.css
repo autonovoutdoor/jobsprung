@@ -173,3 +173,29 @@ body.konto{background:var(--bg)}
   .aktionen .btn{width:100%;text-align:center}
   .kbox{padding:22px}
 }
+
+/* ---- Startseite: Ergebnis-Vorschau im Hero + Preis-Abschnitt ---- */
+.hero-klein{font-size:14px;opacity:.8;margin:12px 0 0}
+.ergebnis{background:#fff;color:var(--text);border-radius:var(--r);padding:22px 22px 16px;box-shadow:0 18px 40px rgba(0,0,0,.25);transform:rotate(1.2deg)}
+.ergebnis .e-kopf{display:flex;justify-content:space-between;align-items:center}
+.ergebnis .label{font-size:13px;font-weight:700;color:var(--rot);text-transform:uppercase;letter-spacing:.6px}
+.ergebnis .e-bsp{font-size:11.5px;color:var(--grau);background:var(--bg);padding:2px 8px;border-radius:20px}
+.ergebnis .e-hallo{font-size:22px;font-weight:800;color:var(--navy);margin:8px 0 6px}
+.ergebnis .e-fort{font-size:14px;color:var(--grau);margin-bottom:12px}
+.ergebnis .e-fort strong{color:var(--navy);font-size:16px}
+.ergebnis .e-balken{height:7px;background:var(--linie);border-radius:9px;margin-top:6px;overflow:hidden}
+.ergebnis .e-balken i{display:block;height:100%;background:var(--ok);border-radius:9px}
+.ergebnis .e-bew{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--linie);border-left:4px solid var(--rot);border-radius:10px;padding:9px 12px;margin:7px 0}
+.ergebnis .e-bew.ok{border-left-color:var(--ok)}
+.ergebnis .e-bew b{display:block;font-size:14.5px;color:var(--navy);line-height:1.3}
+.ergebnis .e-bew span{font-size:12.5px;color:var(--grau)}
+.ergebnis .e-bew em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--ok);white-space:nowrap}
+.ergebnis .e-bew em.e-senden{background:var(--rot);color:#fff;padding:5px 12px;border-radius:8px}
+.ergebnis .e-unter{font-size:13px;color:var(--grau);margin:10px 0 0}
+.preisgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.wert{display:grid;gap:14px}
+.wert > div{background:var(--bg);border-radius:var(--r);padding:16px 20px}
+.wert b{color:var(--navy);font-size:17px}
+.wert p{margin:4px 0 0;color:var(--grau);font-size:15.5px}
+#preis .preisbox{box-shadow:0 14px 34px rgba(20,33,61,.14);border:1px solid var(--linie)}
+@media (max-width:900px){ .preisgrid{grid-template-columns:1fr;gap:28px} .ergebnis{transform:none} }
