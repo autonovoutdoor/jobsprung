@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kundenbereich – JobSprung Schweiz</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e3262f'/%3E%3Cpath d='M9 22 L16 10 L23 22' stroke='white' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body class="konto">
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html"><span class="zeichen">↗</span>JobSprung <small>Schweiz</small></a>
+    <button class="btn klein hell rand" id="abmelden" hidden>Abmelden</button>
+  </div>
+</header>
+
+<!-- Anmeldung -->
+<main id="login" class="kwrap">
+  <div class="kbox">
+    <h1>Ihr Kundenbereich</h1>
+    <p class="grau">Hier finden Sie Ihre fertigen Bewerbungen. Bitte melden Sie sich mit Ihrer E-Mail-Adresse und dem Zugangscode aus unserer E-Mail an.</p>
+    <form id="lform" novalidate>
+      <label for="lMail">E-Mail-Adresse</label>
+      <input id="lMail" type="email" autocomplete="email" required>
+      <label for="lCode">Zugangscode</label>
+      <input id="lCode" type="text" autocomplete="one-time-code" placeholder="XXXXX-XXXXX" required style="text-transform:uppercase;letter-spacing:1px">
+      <label class="check"><input type="checkbox" id="lMerken"> Auf diesem Gerät angemeldet bleiben</label>
+      <button class="btn" type="submit" id="lBtn" style="width:100%">Anmelden</button>
+      <p id="lFehler" class="fehler" hidden></p>
+    </form>
+    <p class="klein grau" style="margin-top:18px">Zugangscode verloren? Schreiben Sie uns an <a href="mailto:info@jobsprung-schweiz.de">info@jobsprung-schweiz.de</a>.</p>
+  </div>
+</main>
+
+<!-- Übersicht -->
+<main id="bereich" class="kwrap breit" hidden>
+  <div class="kopfzeile">
+    <div>
+      <h1 id="hallo">Ihre Bewerbungen</h1>
+      <p class="grau" style="margin:0">Prüfen Sie jede Bewerbung kurz und senden Sie sie dann ab. Antworten der Betriebe kommen direkt in Ihr E-Mail-Postfach.</p>
+    </div>
+    <div class="fortschritt"><strong id="zaehler">0 / 0</strong><span>gesendet</span><div class="balken"><i id="balken"></i></div></div>
+  </div>
+
+  <details class="anleitung">
+    <summary>So senden Sie eine Bewerbung ab</summary>
+    <ol>
+      <li><strong>Am Handy:</strong> „Mit Anhängen senden“ tippen → Ihre E-Mail-App wählen → die E-Mail-Adresse des Betriebs ist schon kopiert, einfach ins Feld „An“ einfügen → Senden.</li>
+      <li><strong>Am Computer:</strong> „Unterlagen herunterladen“ klicken, dann „E-Mail öffnen“. Empfänger, Betreff und Text sind schon ausgefüllt – nur noch die heruntergeladenen PDF-Dateien anhängen und senden.</li>
+      <li><strong>Bewerbungsportal:</strong> Manche Betriebe nehmen Bewerbungen nur online an. Dann „Zum Bewerbungsportal“ öffnen und dort die Unterlagen hochladen.</li>
+      <li>Danach „Als gesendet markieren“ – so behalten Sie den Überblick.</li>
+    </ol>
+  </details>
+
+  <div id="liste"></div>
+  <p id="leer" class="grau" hidden>Ihre Bewerbungen werden gerade vorbereitet. Sie erhalten eine E-Mail, sobald sie hier bereitstehen.</p>
+  <p class="klein grau" style="margin-top:30px">Fragen oder Änderungswünsche? Schreiben Sie uns an <a href="mailto:info@jobsprung-schweiz.de">info@jobsprung-schweiz.de</a> oder per WhatsApp an +49 156 79818872.</p>
+</main>
+
+<div id="toast" hidden></div>
+
+<footer>
+  <div class="wrap">
+    <div><strong style="color:#fff">JobSprung Schweiz</strong><br>Bewerbungsservice für Jobs in der Schweiz</div>
+    <div><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB &amp; Widerruf</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var SUPA_URL  = "https://nrpwbbepwuauikqpcvxz.supabase.co";
+  var SUPA_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5ycHdiYmVwd3VhdWlrcXBjdnh6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYyMTA3NDIsImV4cCI6MjEwMTc4Njc0Mn0.1ds84MnzcWvSTH4XkTZuGuvU6Uc9XZKiAJzWPOYimjQ";
+  var BUCKET = "jobsprung-unterlagen";
+  var KEY = "js_konto";
+  var DEMO = /[?&]demo\b/.test(location.search);
+  var ich = null, daten = null;
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function toast(t){ var e = $("toast"); e.textContent = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function(){ e.hidden = true; }, 3200); }
+  function rpc(name, body){
+    return fetch(SUPA_URL + "/rest/v1/rpc/" + name, { method:"POST",
+      headers:{ "Content-Type":"application/json", "apikey":SUPA_ANON, "Authorization":"Bearer " + SUPA_ANON },
+      body:JSON.stringify(body) }).then(function(r){
+        return r.json().catch(function(){ return null; }).then(function(j){ if(!r.ok) throw new Error((j && j.message) || ("Fehler " + r.status)); return j; });
+      });
+  }
+  function dateiUrl(pfad, name){
+    return SUPA_URL + "/storage/v1/object/public/" + BUCKET + "/" + pfad.split("/").map(encodeURIComponent).join("/") + (name ? "?download=" + encodeURIComponent(name) : "");
+  }
+  function kopieren(t){
+    if(navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    var a = document.createElement("textarea"); a.value = t; a.style.position = "fixed"; a.style.opacity = "0";
+    document.body.appendChild(a); a.select(); try{ document.execCommand("copy"); }catch(e){} a.remove(); return Promise.resolve();
+  }
+
+  // ---------- Demo-Daten (konto.html?demo) ----------
+  var DEMO_DATEN = { name:"Max Muster", bewerbungen:[
+    { id:"d1", firma:"Muster Haustechnik AG", ort:"Baden AG", stelle:"Elektroinstallateur EFZ (80–100 %)", inserat_url:"https://www.jobs.ch/",
+      empfaenger:"bewerbung@muster-haustechnik.ch", portal_url:null, betreff:"Bewerbung als Elektroinstallateur EFZ – Max Muster",
+      mailtext:"Sehr geehrte Damen und Herren\n\nmit grossem Interesse habe ich Ihre Stellenausschreibung als Elektroinstallateur EFZ gelesen. Im Anhang sende ich Ihnen meine vollständigen Bewerbungsunterlagen.\n\nIch freue mich auf Ihre Rückmeldung.\n\nFreundliche Grüsse\nMax Muster\n+49 151 0000000",
+      dateien:[{name:"Lebenslauf_Max_Muster.pdf",pfad:"demo/lebenslauf.pdf"},{name:"Motivationsschreiben_Muster_Haustechnik.pdf",pfad:"demo/motivation.pdf"}], status:"offen" },
+    { id:"d2", firma:"Beispiel Bau GmbH", ort:"Zürich", stelle:"Bauleiter Hochbau", inserat_url:null,
+      empfaenger:null, portal_url:"https://www.example.com/karriere", betreff:"Bewerbung als Bauleiter Hochbau – Max Muster",
+      mailtext:"", dateien:[{name:"Lebenslauf_Max_Muster.pdf",pfad:"demo/lebenslauf.pdf"}], status:"gesendet" } ] };
+
+  // ---------- Anmeldung ----------
+  function anmelden(mail, code, merken){
+    $("lBtn").disabled = true; $("lBtn").textContent = "Wird geprüft …"; $("lFehler").hidden = true;
+    var p = DEMO ? Promise.resolve(DEMO_DATEN) : rpc("jobsprung_konto", { p_email:mail, p_code:code });
+    return p.then(function(d){
+      ich = { mail:mail, code:code }; daten = d;
+      var st = merken ? localStorage : sessionStorage;
+      if(!DEMO) try{ st.setItem(KEY, JSON.stringify(ich)); }catch(e){}
+      zeigen();
+    }).catch(function(e){
+      $("lFehler").textContent = /ungültig/i.test(e.message) ? "E-Mail-Adresse oder Zugangscode stimmen nicht. Bitte prüfen Sie Ihre Eingabe." : "Verbindung fehlgeschlagen – bitte später erneut versuchen.";
+      $("lFehler").hidden = false;
+      try{ localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); }catch(x){}
+    }).finally(function(){ $("lBtn").disabled = false; $("lBtn").textContent = "Anmelden"; });
+  }
+  $("lform").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var m = $("lMail").value.trim(), c = $("lCode").value.trim();
+    if(!m || !c){ $("lFehler").textContent = "Bitte E-Mail-Adresse und Zugangscode eingeben."; $("lFehler").hidden = false; return; }
+    anmelden(m, c, $("lMerken").checked);
+  });
+  $("abmelden").addEventListener("click", function(){
+    try{ localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); }catch(e){}
+    location.href = "konto.html";
+  });
+
+  // ---------- Anzeige ----------
+  function zeigen(){
+    $("login").hidden = true; $("bereich").hidden = false; $("abmelden").hidden = false;
+    $("hallo").textContent = "Hallo " + (daten.name || "") ;
+    var L = daten.bewerbungen || [];
+    $("leer").hidden = L.length > 0;
+    $("liste").innerHTML = L.map(karte).join("");
+    zaehlen();
+  }
+  function zaehlen(){
+    var L = daten.bewerbungen || [], g = L.filter(function(b){ return b.status === "gesendet"; }).length;
+    $("zaehler").textContent = g + " / " + L.length;
+    $("balken").style.width = (L.length ? Math.round(g / L.length * 100) : 0) + "%";
+  }
+  function karte(b, i){
+    var dateien = (b.dateien || []).map(function(f){
+      return '<a class="datei" href="' + esc(dateiUrl(f.pfad, f.name)) + '" target="_blank" rel="noopener"><span>PDF</span>' + esc(f.name) + '</a>';
+    }).join("");
+    var gesendet = b.status === "gesendet";
+    var aktionen = "";
+    if(b.empfaenger){
+      aktionen += '<button class="btn" data-a="teilen" data-i="' + i + '" hidden>Mit Anhängen senden</button>'
+               +  '<button class="btn hell rand" data-a="laden" data-i="' + i + '">Unterlagen herunterladen</button>'
+               +  '<a class="btn hell rand" data-a="mail" data-i="' + i + '" href="' + esc(mailto(b)) + '">E-Mail öffnen</a>';
+    }
+    if(b.portal_url){
+      aktionen += '<a class="btn" href="' + esc(b.portal_url) + '" target="_blank" rel="noopener">Zum Bewerbungsportal</a>'
+               +  (b.empfaenger ? '' : '<button class="btn hell rand" data-a="laden" data-i="' + i + '">Unterlagen herunterladen</button>');
+    }
+    return '<article class="bew' + (gesendet ? ' fertig' : '') + '" id="b' + i + '">'
+      + '<div class="bkopf"><div><div class="nr">Bewerbung ' + (i + 1) + '</div><h2>' + esc(b.stelle) + '</h2>'
+      + '<div class="firma">' + esc(b.firma) + (b.ort ? ' · ' + esc(b.ort) : '') + (b.inserat_url ? ' · <a href="' + esc(b.inserat_url) + '" target="_blank" rel="noopener">Stellenanzeige ansehen</a>' : '') + '</div></div>'
+      + '<span class="status">' + (gesendet ? '✓ Gesendet' : 'Offen') + '</span></div>'
+      + '<div class="bteil"><h3>Ihre Unterlagen</h3><div class="dateien">' + (dateien || '<span class="grau">–</span>') + '</div></div>'
+      + (b.empfaenger || b.betreff ? '<div class="bteil"><h3>E-Mail an den Betrieb</h3><dl>'
+          + (b.empfaenger ? '<dt>An</dt><dd>' + esc(b.empfaenger) + ' <button class="mini" data-a="kopier-an" data-i="' + i + '">kopieren</button></dd>' : '')
+          + (b.betreff ? '<dt>Betreff</dt><dd>' + esc(b.betreff) + '</dd>' : '') + '</dl>'
+          + (b.mailtext ? '<details class="text"><summary>E-Mail-Text anzeigen</summary><pre>' + esc(b.mailtext) + '</pre><button class="mini" data-a="kopier-text" data-i="' + i + '">Text kopieren</button></details>' : '')
+          + '</div>' : '')
+      + '<div class="aktionen">' + aktionen + '</div>'
+      + '<label class="check gesendet"><input type="checkbox" data-a="status" data-i="' + i + '"' + (gesendet ? ' checked' : '') + '> Als gesendet markieren</label>'
+      + '</article>';
+  }
+  function mailto(b){
+    return "mailto:" + encodeURIComponent(b.empfaenger || "") + "?subject=" + encodeURIComponent(b.betreff || "") + "&body=" + encodeURIComponent(b.mailtext || "");
+  }
+  function alleLaden(b){
+    (b.dateien || []).forEach(function(f, k){
+      setTimeout(function(){ var a = document.createElement("a"); a.href = dateiUrl(f.pfad, f.name); a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove(); }, k * 700);
+    });
+    toast((b.dateien || []).length + " Datei(en) werden heruntergeladen …");
+  }
+  function teilen(b, btn){
+    btn.disabled = true; var alt = btn.textContent; btn.textContent = "Wird vorbereitet …";
+    kopieren(b.empfaenger || "").catch(function(){});
+    Promise.all((b.dateien || []).map(function(f){
+      return fetch(dateiUrl(f.pfad)).then(function(r){ if(!r.ok) throw new Error(); return r.blob(); })
+        .then(function(bl){ return new File([bl], f.name, { type: bl.type || "application/pdf" }); });
+    })).then(function(files){
+      return navigator.share({ files:files, title:b.betreff || "", text:(b.mailtext || "") });
+    }).then(function(){ toast("Empfänger war kopiert – im Feld „An“ einfügen."); })
+      .catch(function(e){ if(e && e.name === "AbortError") return; toast("Teilen nicht möglich – bitte „Unterlagen herunterladen“ nutzen."); })
+      .finally(function(){ btn.disabled = false; btn.textContent = alt; });
+  }
+  $("liste").addEventListener("click", function(ev){
+    var el = ev.target.closest("[data-a]"); if(!el) return;
+    var b = daten.bewerbungen[+el.dataset.i], a = el.dataset.a;
+    if(a === "laden"){ ev.preventDefault(); alleLaden(b); }
+    else if(a === "teilen"){ ev.preventDefault(); teilen(b, el); }
+    else if(a === "mail"){ kopieren(b.empfaenger || "").catch(function(){}); toast("Bitte die heruntergeladenen PDFs anhängen."); }
+    else if(a === "kopier-an"){ kopieren(b.empfaenger).then(function(){ toast("E-Mail-Adresse kopiert"); }); }
+    else if(a === "kopier-text"){ kopieren((b.betreff ? "Betreff: " + b.betreff + "\n\n" : "") + b.mailtext).then(function(){ toast("Text kopiert"); }); }
+  });
+  $("liste").addEventListener("change", function(ev){
+    var el = ev.target; if(el.dataset.a !== "status") return;
+    var i = +el.dataset.i, b = daten.bewerbungen[i], neu = el.checked ? "gesendet" : "offen";
+    var p = DEMO ? Promise.resolve() : rpc("jobsprung_status", { p_email:ich.mail, p_code:ich.code, p_id:b.id, p_status:neu });
+    p.then(function(){
+      b.status = neu; var art = $("b" + i);
+      art.classList.toggle("fertig", neu === "gesendet");
+      art.querySelector(".status").textContent = neu === "gesendet" ? "✓ Gesendet" : "Offen";
+      zaehlen(); toast(neu === "gesendet" ? "Als gesendet markiert" : "Wieder auf offen gesetzt");
+    }).catch(function(){ el.checked = !el.checked; toast("Speichern fehlgeschlagen – bitte erneut versuchen."); });
+  });
+
+  // „Mit Anhängen senden“ nur zeigen, wo das Gerät Dateien teilen kann (meist Handy)
+  function teilenPruefen(){
+    try{
+      var ok = navigator.canShare && navigator.canShare({ files:[ new File(["x"], "t.pdf", { type:"application/pdf" }) ] });
+      if(ok && matchMedia("(pointer: coarse)").matches) document.querySelectorAll('[data-a="teilen"]').forEach(function(b){ b.hidden = false; });
+    }catch(e){}
+  }
+  var _zeigen = zeigen; zeigen = function(){ _zeigen(); teilenPruefen(); };
+
+  // ---------- Start ----------
+  var h = location.hash.match(/code=([A-Za-z0-9-]+)/), hashCode = h ? h[1].toUpperCase() : "";
+  if(h){ $("lCode").value = hashCode; try{ history.replaceState(null, "", location.pathname + location.search); }catch(e){} }
+  if(DEMO){ $("lMail").value = "max@example.com"; $("lCode").value = "DEMO1-DEMO2"; anmelden("max@example.com", "DEMO", false); return; }
+  var gespeichert = null;
+  try{ gespeichert = JSON.parse(localStorage.getItem(KEY) || sessionStorage.getItem(KEY) || "null"); }catch(e){}
+  var norm = function(c){ return String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); };
+  if(gespeichert && gespeichert.mail && (!hashCode || norm(hashCode) === norm(gespeichert.code))){ $("lMail").value = gespeichert.mail; $("lCode").value = gespeichert.code; anmelden(gespeichert.mail, gespeichert.code, !!localStorage.getItem(KEY)); }
+})();
+</script>
+</body>
+</html>

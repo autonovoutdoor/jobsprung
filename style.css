@@ -117,3 +117,59 @@ footer a{color:#fff;text-decoration:none;margin-right:18px}
   header .btn.klein{display:none}
 }
 @media (max-width:520px){ .schritte{grid-template-columns:1fr} }
+
+/* Kundenbereich (konto.html) */
+body.konto{background:var(--bg)}
+.kwrap{max-width:520px;margin:0 auto;padding:48px 20px 60px;min-height:60vh}
+.kwrap.breit{max-width:860px}
+.kbox{background:#fff;border:1px solid var(--linie);border-radius:var(--r);padding:30px;box-shadow:0 10px 30px rgba(20,33,61,.06)}
+.konto h1{font-size:28px;color:var(--navy);margin:0 0 8px;letter-spacing:-.4px}
+.konto .grau{color:var(--grau)}
+.konto .klein{font-size:14px}
+.konto label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+.konto input[type=email],.konto input[type=text]{width:100%;padding:12px 14px;border:1px solid #cfd4de;border-radius:10px;font-size:16px;font-family:inherit}
+.konto label.check{display:flex;gap:9px;align-items:center;font-weight:500;margin:16px 0}
+.konto .fehler{color:var(--rot2);font-weight:600;margin:14px 0 0}
+.btn.rand{border:1.5px solid var(--linie)}
+.kopfzeile{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;margin-bottom:20px}
+.fortschritt{min-width:150px;text-align:right}
+.fortschritt strong{font-size:26px;color:var(--navy);display:block;line-height:1}
+.fortschritt span{font-size:13px;color:var(--grau)}
+.balken{height:8px;background:var(--linie);border-radius:6px;margin-top:6px;overflow:hidden}
+.balken i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.anleitung{background:#fff;border:1px solid var(--linie);border-radius:var(--r);padding:14px 20px;margin-bottom:22px}
+.anleitung summary{font-weight:700;color:var(--navy);cursor:pointer}
+.anleitung ol{margin:10px 0 4px;padding-left:20px;color:var(--grau);font-size:15.5px}
+.anleitung li{margin:6px 0}
+.bew{background:#fff;border:1px solid var(--linie);border-left:5px solid var(--rot);border-radius:var(--r);padding:22px 24px;margin-bottom:18px}
+.bew.fertig{border-left-color:var(--ok)}
+.bkopf{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.bew .nr{font-size:12px;font-weight:700;color:var(--rot);text-transform:uppercase;letter-spacing:.6px}
+.bew h2{font-size:21px;margin:2px 0 4px}
+.bew .firma{color:var(--grau);font-size:15.5px}
+.bew .status{font-size:13px;font-weight:700;padding:4px 11px;border-radius:20px;background:#fdecec;color:var(--rot2);white-space:nowrap}
+.bew.fertig .status{background:#e6f5ec;color:var(--ok)}
+.bteil{margin-top:16px}
+.bteil h3{font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--grau);margin:0 0 8px}
+.dateien{display:flex;flex-wrap:wrap;gap:8px}
+.datei{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--linie);border-radius:9px;text-decoration:none;color:var(--text);font-size:14.5px;background:var(--bg)}
+.datei{max-width:100%;min-width:0;overflow-wrap:anywhere}
+.datei span{flex-shrink:0;background:var(--rot);color:#fff;font-size:10px;font-weight:800;padding:2px 5px;border-radius:4px}
+.bew dl{display:grid;grid-template-columns:70px 1fr;gap:4px 10px;margin:0;font-size:15.5px}
+.bew dt{color:var(--grau)}
+.bew dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.bew details.text{margin-top:8px}
+.bew details.text summary{cursor:pointer;color:var(--navy2);font-size:15px}
+.bew pre{white-space:pre-wrap;font-family:inherit;font-size:15px;background:var(--bg);border-radius:9px;padding:12px 14px;margin:8px 0}
+.mini{border:1px solid var(--linie);background:#fff;border-radius:7px;padding:2px 9px;font-size:13px;cursor:pointer;color:var(--navy2)}
+.aktionen{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.aktionen .btn{padding:11px 18px;font-size:15px}
+.bew label.gesendet{margin:14px 0 0;font-size:15px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 18px;border-radius:10px;font-size:15px;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:90vw;text-align:center}
+@media (max-width:700px){
+  .kopfzeile{flex-direction:column;align-items:stretch}
+  .fortschritt{text-align:left}
+  .bkopf{flex-direction:column-reverse;gap:8px}
+  .aktionen .btn{width:100%;text-align:center}
+  .kbox{padding:22px}
+}
