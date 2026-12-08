@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verwaltung – JobSprung Schweiz</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://nrpwbbepwuauikqpcvxz.supabase.co; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<link rel="stylesheet" href="style.css">
+<style>
+  body{background:var(--bg)}
+  .vw{max-width:1000px;margin:0 auto;padding:26px 18px 60px}
+  .vw h1{color:var(--navy);margin:0 0 4px;font-size:26px}
+  .vw .box{background:#fff;border:1px solid var(--linie);border-radius:12px;padding:20px 22px;margin:16px 0}
+  .vw .schmal{max-width:420px;margin:40px auto}
+  .vw h2{font-size:19px;margin:0 0 12px}
+  .vw label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+  .vw input,.vw select,.vw textarea{width:100%;padding:10px 12px;border:1px solid #cfd4de;border-radius:8px;font-size:15px;font-family:inherit;box-sizing:border-box}
+  .vw textarea{min-height:120px}
+  .vw .zeile{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .vw .zeile > *{flex:1 1 200px}
+  .vw .zeile > .btn,.vw .zeile > button{flex:0 0 auto}
+  .vw table{width:100%;border-collapse:collapse;font-size:14px}
+  .vw th,.vw td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--linie);vertical-align:top}
+  .vw .tw{overflow-x:auto}
+  .vw code{background:var(--bg);padding:2px 6px;border-radius:5px;font-size:13.5px;white-space:nowrap}
+  .vw pre{background:#0f172a;color:#d7e0ef;padding:12px 14px;border-radius:9px;font-size:13px;white-space:pre-wrap;max-height:260px;overflow:auto}
+  .vw .mini{border:1px solid var(--linie);background:#fff;border-radius:7px;padding:4px 9px;font-size:13px;cursor:pointer;margin:2px 2px 2px 0;white-space:nowrap}
+  .vw .mini.rot{color:#b42318;border-color:#f3c4c0}
+  .vw .msg{font-size:14px;margin-top:10px;min-height:1em}
+  .vw .msg.err{color:#b42318}
+  .vw .qr{display:block;width:200px;height:200px;margin:12px auto;background:#fff}
+  .vw .geheim{font-family:monospace;font-size:14px;word-break:break-all;background:var(--bg);padding:8px 10px;border-radius:7px}
+  .vw .code6{font-size:24px;letter-spacing:6px;text-align:center}
+  .vw .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:20px;background:#e8f5ee;color:#1a7f4b}
+  .vw .tag.aus{background:#fde8e6;color:#b42318}
+  .vw .kopf{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="vw">
+
+  <div id="unsicher" class="box schmal" hidden>
+    <h2>Nur über sichere Verbindung</h2>
+    <p>Die Verwaltung funktioniert ausschließlich über <strong>https://</strong>. Die sichere Verbindung für diese Domain wird gerade eingerichtet – bitte später erneut versuchen.</p>
+  </div>
+
+  <!-- Schritt 1: Passwort -->
+  <div id="s1" class="box schmal" hidden>
+    <h1>Verwaltung</h1>
+    <p class="grau" style="margin-top:0">Nur für berechtigte Admins.</p>
+    <form id="f1" autocomplete="on">
+      <label for="aMail">E-Mail</label>
+      <input id="aMail" type="email" autocomplete="username" required>
+      <label for="aPw">Passwort</label>
+      <input id="aPw" type="password" autocomplete="current-password" required>
+      <button class="btn" type="submit" style="width:100%;margin-top:14px">Weiter</button>
+      <div id="m1" class="msg"></div>
+    </form>
+  </div>
+
+  <!-- Schritt 2a: 2FA einrichten -->
+  <div id="s2neu" class="box schmal" hidden>
+    <h2>Zwei-Faktor-Schutz einrichten</h2>
+    <p>Einmalig: Scannen Sie den QR-Code mit einer Authenticator-App (z.&nbsp;B. Google Authenticator, Microsoft Authenticator) und geben Sie den 6-stelligen Code ein.</p>
+    <img id="qr" class="qr" alt="QR-Code für die Authenticator-App">
+    <p class="grau" style="font-size:13px;margin-bottom:4px">Oder Schlüssel manuell eingeben:</p>
+    <div id="secret" class="geheim"></div>
+    <form id="f2neu"><label for="c2neu">6-stelliger Code</label><input id="c2neu" class="code6" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
+      <button class="btn" type="submit" style="width:100%;margin-top:14px">Bestätigen</button><div id="m2neu" class="msg"></div></form>
+  </div>
+
+  <!-- Schritt 2b: 2FA-Code -->
+  <div id="s2" class="box schmal" hidden>
+    <h2>Bestätigungscode</h2>
+    <p>Code aus Ihrer Authenticator-App eingeben.</p>
+    <form id="f2"><input id="c2" class="code6" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
+      <button class="btn" type="submit" style="width:100%;margin-top:14px">Anmelden</button><div id="m2" class="msg"></div></form>
+  </div>
+
+  <!-- App -->
+  <div id="app" hidden>
+    <div class="kopf"><h1>JobSprung – Verwaltung</h1><span><span id="wer" class="grau"></span> <button class="mini" id="abm">Abmelden</button></span></div>
+
+    <div class="box">
+      <h2>Kunden</h2>
+      <div class="tw"><table><thead><tr><th>Name / E-Mail</th><th>Zugangscode</th><th>Bewerbungen</th><th>Letzter Login</th><th>Aktionen</th></tr></thead><tbody id="kliste"></tbody></table></div>
+    </div>
+
+    <div class="box">
+      <h2>Neuen Kunden anlegen</h2>
+      <form id="nf" class="zeile">
+        <input id="nName" placeholder="Vor- und Nachname" required>
+        <input id="nMail" type="email" placeholder="E-Mail des Kunden" required>
+        <button class="btn klein" type="submit">Anlegen</button>
+      </form>
+      <div id="nMsg" class="msg"></div>
+    </div>
+
+    <div class="box">
+      <h2>Bewerbungen hinzufügen</h2>
+      <label for="uKunde">Kunde</label>
+      <select id="uKunde"></select>
+
+      <h3 style="font-size:16px;margin:18px 0 4px">A) Paket hochladen (bewerbungen.json + Dateien)</h3>
+      <p class="grau" style="margin:0 0 6px;font-size:14px">Alle Dateien des Kunden-Ordners auswählen – inklusive <code>bewerbungen.json</code>. Gleiche Dateien (z.&nbsp;B. Lebenslauf) werden nur einmal hochgeladen.</p>
+      <div class="zeile"><input id="uDateien" type="file" multiple accept=".json,.pdf,.docx,.jpg,.jpeg,.png"><button class="btn klein" id="uBtn" type="button">Hochladen</button></div>
+
+      <h3 style="font-size:16px;margin:22px 0 4px">B) Einzelne Bewerbung von Hand</h3>
+      <form id="ef">
+        <div class="zeile"><div><label>Betrieb</label><input id="eFirma" required></div><div><label>Ort</label><input id="eOrt"></div></div>
+        <div class="zeile"><div><label>Stelle</label><input id="eStelle" required></div><div><label>Link zur Stellenanzeige</label><input id="eInserat" type="url"></div></div>
+        <div class="zeile"><div><label>E-Mail des Betriebs</label><input id="eAn" type="email"></div><div><label>Bewerbungsportal (falls kein E-Mail-Versand)</label><input id="ePortal" type="url"></div></div>
+        <label>Betreff</label><input id="eBetreff">
+        <label>E-Mail-Text</label><textarea id="eText"></textarea>
+        <label>Unterlagen (PDF)</label><input id="eDateien" type="file" multiple accept=".pdf,.docx,.jpg,.jpeg,.png">
+        <button class="btn klein" type="submit" style="margin-top:12px">Bewerbung speichern</button>
+      </form>
+      <pre id="log" hidden></pre>
+    </div>
+
+    <div class="box" id="detailBox" hidden>
+      <div class="kopf"><h2 id="dTitel" style="margin:0"></h2><button class="mini" id="dZu">Schließen</button></div>
+      <div class="tw"><table><thead><tr><th>#</th><th>Stelle / Betrieb</th><th>Empfänger</th><th>Dateien</th><th>Status</th><th></th></tr></thead><tbody id="dListe"></tbody></table></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  // Öffentliche Projekt-Adresse + öffentlicher "anon"-Schlüssel (kein Geheimnis: er erlaubt ohne Anmeldung nichts,
+  // alle Admin-Funktionen prüfen serverseitig Anmeldung + 2FA). Es stehen KEINE Zugangsdaten im Code.
+  var SUPA_URL  = "https://nrpwbbepwuauikqpcvxz.supabase.co";
+  var SUPA_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5ycHdiYmVwd3VhdWlrcXBjdnh6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYyMTA3NDIsImV4cCI6MjEwMTc4Njc0Mn0.1ds84MnzcWvSTH4XkTZuGuvU6Uc9XZKiAJzWPOYimjQ";
+  var BUCKET = "jobsprung-unterlagen", TOK = "js_admin", LEERLAUF_MIN = 30;
+  var s = null, kunden = [], faktor = null, letzteAktion = Date.now();
+
+  function $(id){ return document.getElementById(id); }
+  function esc(x){ return String(x == null ? "" : x).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function zeige(id){ ["unsicher","s1","s2neu","s2","app"].forEach(function(x){ $(x).hidden = (x !== id); }); }
+  function msg(id, t, err){ $(id).textContent = t || ""; $(id).classList.toggle("err", !!err); }
+  function log(t){ var l = $("log"); l.hidden = false; l.textContent += t + "\n"; l.scrollTop = l.scrollHeight; }
+
+  // ---- nur über https (lokal: localhost erlaubt) ----
+  var lokal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  if(location.protocol !== "https:" && !lokal){ zeige("unsicher"); return; }
+
+  // ---- Auth-Helfer ----
+  function speichern(j){ j.expires_at = Date.now() + (j.expires_in - 60) * 1000; s = j; sessionStorage.setItem(TOK, JSON.stringify(j)); }
+  async function auth(pfad, opt){
+    var h = { "apikey":SUPA_ANON, "Content-Type":"application/json" };
+    if(s && opt && opt.mitToken) h.Authorization = "Bearer " + s.access_token;
+    var r = await fetch(SUPA_URL + "/auth/v1/" + pfad, { method:(opt && opt.method) || "POST", headers:h, body:opt && opt.body ? JSON.stringify(opt.body) : undefined });
+    var j = await r.json().catch(function(){ return {}; });
+    if(!r.ok) throw new Error(j.error_description || j.msg || j.message || ("Fehler " + r.status));
+    return j;
+  }
+  async function frisch(){ if(s && Date.now() > s.expires_at) speichern(await auth("token?grant_type=refresh_token", { body:{ refresh_token:s.refresh_token } })); }
+  async function rpc(name, body){
+    await frisch(); letzteAktion = Date.now();
+    var r = await fetch(SUPA_URL + "/rest/v1/rpc/" + name, { method:"POST", headers:{ "apikey":SUPA_ANON, "Authorization":"Bearer " + s.access_token, "Content-Type":"application/json" }, body:JSON.stringify(body || {}) });
+    var j = await r.json().catch(function(){ return null; });
+    if(!r.ok) throw new Error((j && j.message) || ("Fehler " + r.status));
+    return j;
+  }
+  async function storage(method, pfad, body, typ){
+    await frisch(); letzteAktion = Date.now();
+    var h = { "apikey":SUPA_ANON, "Authorization":"Bearer " + s.access_token };
+    if(typ) h["Content-Type"] = typ;
+    if(method === "POST" && typ !== "application/json") h["x-upsert"] = "true";
+    var r = await fetch(SUPA_URL + "/storage/v1/" + pfad, { method:method, headers:h, body:body });
+    var t = await r.text(); if(!r.ok) throw new Error("Speicher: " + r.status + " " + t.slice(0,160));
+    try{ return JSON.parse(t); }catch(e){ return t; }
+  }
+  function objPfad(p){ return p.split("/").map(encodeURIComponent).join("/"); }
+  function sauber(n){ return n.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ß/g,"ss").replace(/[^A-Za-z0-9._-]+/g, "_"); }
+  async function abmelden(){
+    try{ if(s) await auth("logout", { mitToken:true }); }catch(e){}
+    sessionStorage.removeItem(TOK); s = null; location.reload();
+  }
+
+  // ---- Ablauf nach Passwort: Berechtigung + 2FA ----
+  async function weiter(){
+    var chk = await rpc("jobsprung_admin_check");
+    if(!chk.berechtigt){ try{ await auth("logout", { mitToken:true }); }catch(e){} sessionStorage.removeItem(TOK); s = null; zeige("s1"); msg("m1", "Dieses Konto hat keinen Admin-Zugang.", true); return; }
+    if(chk.aal === "aal2"){ return start(); }
+    var u = await auth("user", { method:"GET", mitToken:true });
+    var fs = (u.factors || []).filter(function(f){ return f.factor_type === "totp"; });
+    var ok = fs.find(function(f){ return f.status === "verified"; });
+    if(ok){ faktor = ok.id; zeige("s2"); $("c2").focus(); return; }
+    for(var f of fs){ try{ await auth("factors/" + f.id, { method:"DELETE", mitToken:true }); }catch(e){} }
+    var neu = await auth("factors", { mitToken:true, body:{ factor_type:"totp", friendly_name:"JobSprung " + new Date().toISOString().slice(0,10) } });
+    faktor = neu.id; $("qr").src = neu.totp.qr_code; $("secret").textContent = neu.totp.secret;
+    zeige("s2neu"); $("c2neu").focus();
+  }
+  async function bestaetigen(code){
+    var ch = await auth("factors/" + faktor + "/challenge", { mitToken:true, body:{} });
+    var j = await auth("factors/" + faktor + "/verify", { mitToken:true, body:{ challenge_id:ch.id, code:code.replace(/\D/g,"") } });
+    speichern(j); await start();
+  }
+
+  $("f1").addEventListener("submit", async function(e){
+    e.preventDefault(); msg("m1", "…");
+    try{
+      speichern(await auth("token?grant_type=password", { body:{ email:$("aMail").value.trim(), password:$("aPw").value } }));
+      $("aPw").value = ""; msg("m1", ""); await weiter();
+    }catch(x){ $("aPw").value = ""; msg("m1", /invalid/i.test(x.message) ? "Anmeldung fehlgeschlagen." : x.message, true); }
+  });
+  $("f2").addEventListener("submit", async function(e){ e.preventDefault(); msg("m2", "…"); try{ await bestaetigen($("c2").value); }catch(x){ $("c2").value = ""; msg("m2", "Code ungültig – bitte erneut.", true); } });
+  $("f2neu").addEventListener("submit", async function(e){ e.preventDefault(); msg("m2neu", "…"); try{ await bestaetigen($("c2neu").value); }catch(x){ $("c2neu").value = ""; msg("m2neu", "Code ungültig – bitte erneut.", true); } });
+  $("abm").addEventListener("click", abmelden);
+
+  // automatische Abmeldung bei Inaktivität
+  ["click","keydown","touchstart"].forEach(function(ev){ document.addEventListener(ev, function(){ letzteAktion = Date.now(); }, { passive:true }); });
+  setInterval(function(){ if(s && Date.now() - letzteAktion > LEERLAUF_MIN * 60000) abmelden(); }, 30000);
+
+  // ---- App ----
+  function zugangsMail(k){
+    var vor = (k.name || "").split(" ")[0];
+    return "Betreff: Ihre Bewerbungen für die Schweiz sind fertig – Ihr Zugang zum Kundenbereich\n\n"
+      + "Hallo " + vor + ",\n\n"
+      + "Ihre Bewerbungen sind fertig! Sie finden alle Unterlagen, die passenden Stellen und die fertigen E-Mail-Texte in Ihrem persönlichen Kundenbereich:\n\n"
+      + "https://jobsprung-schweiz.de/konto.html#code=" + k.code + "\n\n"
+      + "E-Mail-Adresse: " + k.email + "\n"
+      + "Zugangscode: " + k.code + "\n\n"
+      + "So geht's: Bewerbung öffnen, kurz prüfen und mit einem Tipp absenden – Empfänger, Betreff und Text sind schon ausgefüllt. Antworten der Betriebe kommen direkt in Ihr Postfach.\n\n"
+      + "Bei Fragen oder Änderungswünschen antworten Sie einfach auf diese E-Mail.\n\n"
+      + "Viel Erfolg!\nIvan Antonov\nJobSprung Schweiz\nTel./WhatsApp +49 156 79818872 · info@jobsprung-schweiz.de";
+  }
+  async function laden(){
+    kunden = await rpc("jobsprung_admin_liste");
+    $("kliste").innerHTML = kunden.map(function(k, i){
+      return "<tr><td><strong>" + esc(k.name) + "</strong><br><span class='grau'>" + esc(k.email) + "</span>"
+        + (k.aktiv ? "" : " <span class='tag aus'>gesperrt</span>") + (k.fehlversuche >= 5 ? " <span class='tag aus'>" + k.fehlversuche + " Fehlversuche</span>" : "")
+        + "</td><td><code>" + esc(k.code) + "</code></td><td>" + k.gesendet + " / " + k.anzahl + " gesendet</td><td>"
+        + (k.letzter_login ? new Date(k.letzter_login).toLocaleString("de-DE") : "–") + "</td><td>"
+        + "<button class='mini' data-a='mail' data-i='" + i + "'>Zugangs-Mail kopieren</button>"
+        + "<button class='mini' data-a='zeigen' data-i='" + i + "'>Bewerbungen</button>"
+        + "<button class='mini' data-a='aktiv' data-i='" + i + "'>" + (k.aktiv ? "Sperren" : "Entsperren") + "</button>"
+        + "<button class='mini rot' data-a='loeschen' data-i='" + i + "'>Löschen</button></td></tr>";
+    }).join("") || "<tr><td colspan=5 class='grau'>Noch keine Kunden.</td></tr>";
+    var alt = $("uKunde").value;
+    $("uKunde").innerHTML = kunden.map(function(k){ return "<option value='" + esc(k.id) + "'>" + esc(k.name) + " (" + esc(k.email) + ")</option>"; }).join("");
+    if(alt) $("uKunde").value = alt;
+  }
+  async function start(){
+    zeige("app");
+    try{ var u = await auth("user", { method:"GET", mitToken:true }); $("wer").textContent = u.email || ""; }catch(e){}
+    await laden();
+  }
+
+  async function dateienLoeschen(ordner){
+    var liste = await storage("POST", "object/list/" + BUCKET, JSON.stringify({ prefix:ordner, limit:1000 }), "application/json");
+    var pfade = (liste || []).map(function(o){ return ordner + "/" + o.name; });
+    if(pfade.length) await storage("DELETE", "object/" + BUCKET, JSON.stringify({ prefixes:pfade }), "application/json");
+    return pfade.length;
+  }
+
+  $("kliste").addEventListener("click", async function(e){
+    var b = e.target.closest("[data-a]"); if(!b) return;
+    var k = kunden[+b.dataset.i];
+    try{
+      if(b.dataset.a === "mail"){
+        await navigator.clipboard.writeText(zugangsMail(k)); b.textContent = "kopiert ✓"; setTimeout(function(){ b.textContent = "Zugangs-Mail kopieren"; }, 2000);
+      } else if(b.dataset.a === "zeigen"){ await detail(k);
+      } else if(b.dataset.a === "aktiv"){ await rpc("jobsprung_admin_kunde_aktiv", { p_kunde:k.id, p_aktiv:!k.aktiv }); await laden();
+      } else if(b.dataset.a === "loeschen"){
+        if(!confirm("Kunde „" + k.name + "“ mit allen Bewerbungen und Dateien endgültig löschen? Das kann nicht rückgängig gemacht werden.")) return;
+        var n = await dateienLoeschen(k.ordner);
+        await rpc("jobsprung_admin_kunde_loeschen", { p_kunde:k.id });
+        $("detailBox").hidden = true; await laden(); alert("Gelöscht (" + n + " Dateien).");
+      }
+    }catch(x){ alert(x.message); }
+  });
+
+  var detailKunde = null;
+  async function detail(k){
+    detailKunde = k;
+    var liste = await rpc("jobsprung_admin_bewerbungen", { p_kunde:k.id });
+    $("dTitel").textContent = "Bewerbungen – " + k.name;
+    $("dListe").innerHTML = liste.map(function(b, i){
+      return "<tr><td>" + (i + 1) + "</td><td><strong>" + esc(b.stelle) + "</strong><br>" + esc(b.firma) + (b.ort ? " · " + esc(b.ort) : "") + "</td><td>"
+        + esc(b.empfaenger || (b.portal_url ? "Portal" : "–")) + "</td><td>"
+        + (b.dateien || []).map(function(d){ return esc(d.name); }).join("<br>") + "</td><td>" + (b.status === "gesendet" ? "<span class='tag'>gesendet</span>" : "offen") + "</td>"
+        + "<td><button class='mini rot' data-del='" + esc(b.id) + "'>Entfernen</button></td></tr>";
+    }).join("") || "<tr><td colspan=6 class='grau'>Noch keine Bewerbungen.</td></tr>";
+    $("detailBox").hidden = false; $("detailBox").scrollIntoView({ behavior:"smooth" });
+  }
+  $("dListe").addEventListener("click", async function(e){
+    var b = e.target.closest("[data-del]"); if(!b) return;
+    if(!confirm("Diese Bewerbung aus dem Kundenbereich entfernen?")) return;
+    try{ await rpc("jobsprung_admin_bewerbung_loeschen", { p_id:b.dataset.del }); await detail(detailKunde); await laden(); }catch(x){ alert(x.message); }
+  });
+  $("dZu").addEventListener("click", function(){ $("detailBox").hidden = true; });
+
+  $("nf").addEventListener("submit", async function(e){
+    e.preventDefault(); msg("nMsg", "…");
+    try{
+      var r = await rpc("jobsprung_admin_kunde", { p_name:$("nName").value, p_email:$("nMail").value });
+      msg("nMsg", "Angelegt: " + $("nName").value + " – Zugangscode " + r.code);
+      $("nName").value = ""; $("nMail").value = ""; await laden(); $("uKunde").value = r.id;
+    }catch(x){ msg("nMsg", x.message, true); }
+  });
+
+  function aktKunde(){ var k = kunden.find(function(x){ return x.id === $("uKunde").value; }); if(!k) throw new Error("Bitte zuerst einen Kunden anlegen/auswählen."); return k; }
+  async function hochladen(k, file, schon){
+    var pfad = k.ordner + "/" + sauber(file.name);
+    if(!schon[pfad]){ await storage("POST", "object/" + BUCKET + "/" + objPfad(pfad), file, file.type || "application/pdf"); schon[pfad] = true; log("  ↑ " + file.name); }
+    return { name:file.name, pfad:pfad };
+  }
+
+  $("uBtn").addEventListener("click", async function(){
+    var btn = this; $("log").textContent = "";
+    try{
+      var k = aktKunde(), files = Array.from($("uDateien").files || []);
+      var jf = files.find(function(f){ return /\.json$/i.test(f.name); });
+      if(!jf) throw new Error("bewerbungen.json fehlt in der Auswahl.");
+      btn.disabled = true;
+      var j = JSON.parse(await jf.text()), liste = j.bewerbungen || j;
+      var vorhanden = (await rpc("jobsprung_admin_bewerbungen", { p_kunde:k.id })).length;
+      var nachName = {}; files.forEach(function(f){ nachName[f.name.toLowerCase()] = f; });
+      log("Kunde: " + k.name + " · " + liste.length + " Bewerbung(en)");
+      var schon = {};
+      for(var n = 0; n < liste.length; n++){
+        var b = liste[n], dateien = [];
+        for(var d of (b.dateien || [])){
+          var name = typeof d === "string" ? d : (d.datei || d.name);
+          var f = nachName[String(name).split("/").pop().toLowerCase()];
+          if(!f) throw new Error("Datei nicht ausgewählt: " + name);
+          var info = await hochladen(k, f, schon); if(typeof d !== "string" && d.name) info.name = d.name; dateien.push(info);
+        }
+        var p = Object.assign({}, b, { pos:vorhanden + n + 1, dateien:dateien });
+        await rpc("jobsprung_admin_bewerbung", { p_kunde:k.id, p:p });
+        log("✓ " + (n + 1) + ". " + b.firma + " – " + b.stelle);
+      }
+      log("Fertig. Jetzt „Zugangs-Mail kopieren“ und an den Kunden senden.");
+      $("uDateien").value = ""; await laden();
+    }catch(x){ log("FEHLER: " + x.message); }
+    btn.disabled = false;
+  });
+
+  $("ef").addEventListener("submit", async function(e){
+    e.preventDefault(); $("log").textContent = "";
+    try{
+      var k = aktKunde(), schon = {}, dateien = [];
+      for(var f of Array.from($("eDateien").files || [])) dateien.push(await hochladen(k, f, schon));
+      var vorhanden = (await rpc("jobsprung_admin_bewerbungen", { p_kunde:k.id })).length;
+      await rpc("jobsprung_admin_bewerbung", { p_kunde:k.id, p:{
+        pos:vorhanden + 1, firma:$("eFirma").value, ort:$("eOrt").value, stelle:$("eStelle").value, inserat_url:$("eInserat").value,
+        empfaenger:$("eAn").value, portal_url:$("ePortal").value, betreff:$("eBetreff").value, mailtext:$("eText").value, dateien:dateien } });
+      log("✓ Gespeichert: " + $("eFirma").value + " – " + $("eStelle").value);
+      $("ef").reset(); await laden();
+    }catch(x){ log("FEHLER: " + x.message); }
+  });
+
+  // ---- Start ----
+  try{ s = JSON.parse(sessionStorage.getItem(TOK) || "null"); }catch(e){}
+  if(s){ weiter().catch(function(){ sessionStorage.removeItem(TOK); s = null; zeige("s1"); }); } else zeige("s1");
+})();
+</script>
+</body>
+</html>
