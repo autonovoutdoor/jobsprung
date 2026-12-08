@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jobsprung-schweiz.de/sitemap.xml
