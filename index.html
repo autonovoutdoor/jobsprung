@@ -221,7 +221,6 @@
 (function(){
   // Live nur auf der echten Domain – lokal = Testmodus (nichts wird gesendet)
   var LIVE = /(^|\.)jobsprung-schweiz\.de$/.test(location.hostname);
-  var WEB3FORMS_KEY = "b26a6983-d43b-4a05-908c-f5ba56350c48";
   var SUPA_URL = "https://nrpwbbepwuauikqpcvxz.supabase.co";
   var SUPA_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5ycHdiYmVwd3VhdWlrcXBjdnh6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYyMTA3NDIsImV4cCI6MjEwMTc4Njc0Mn0.1ds84MnzcWvSTH4XkTZuGuvU6Uc9XZKiAJzWPOYimjQ";
   var BUCKET = "jobsprung-cv";
@@ -307,15 +306,7 @@
     // 2) In Datenbank speichern
     try{ await rpc("jobsprung_submit", { p:d }).then(function(r){ track(r.ok ? "db-ok" : "db-fehler-" + r.status); }); }catch(e){ track("db-fehler-netz"); }
 
-    // 3) Benachrichtigung per Mail
-    var cvText = cvPfad ? "hochgeladen → Supabase Storage › " + BUCKET + " › " + cvPfad : (datei ? "Upload FEHLGESCHLAGEN – bitte beim Kunden anfordern" : "reicht er/sie nach");
-    var payload = { access_key:WEB3FORMS_KEY, botcheck:"", subject:"🚀 JobSprung – " + d.wunschberuf + " – " + name + " – " + d.wohnort, from_name:"JobSprung Schweiz – Website",
-      name:name, email:d.email, replyto:d.email, phone:d.telefon,
-      message:["NEUE ANFRAGE JOBSPRUNG SCHWEIZ", "Name: " + name, "E-Mail: " + d.email, "Telefon: " + d.telefon, "Wohnort: " + d.wohnort,
-        "Beruf / Wunschjob: " + d.wunschberuf, "Region CH: " + (d.wunschregion || "-"), "Modell: " + (d.modell || "-"), "Start: " + (d.ab_wann || "-"),
-        "Lebenslauf: " + cvText, "Versicherungs-Kontakt gewünscht: " + (d.versicherung_ok ? "JA (Einwilligung erteilt)" : "nein"), "",
-        "Nachricht: " + (d.nachricht || "-"), "", "Quelle: " + UTM.source + " / " + UTM.campaign + (UTM.content ? " / " + UTM.content : "")].join("\n") };
-    try{ var m = await fetch("https://api.web3forms.com/submit", { method:"POST", headers:{ "Content-Type":"application/json", "Accept":"application/json" }, body:JSON.stringify(payload) }); track(m.ok ? "mail-ok" : "mail-fehler-" + m.status); }catch(e){ track("mail-fehler-netz"); }
+    // 3) Benachrichtigung: kommt automatisch von Supabase an info@jobsprung-schweiz.de
 
     track("gesendet");
     fertig(!cvPfad);
