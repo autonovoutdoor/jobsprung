@@ -47,7 +47,16 @@
   <div id="testhinweis" hidden style="margin:18px 0;padding:16px 18px;border-radius:12px;background:#fff4f5;border:1.5px solid #e3262f">
     <strong style="font-size:17px">Das ist Ihre Gratis-Testbewerbung</strong>
     <p style="margin:6px 0 10px">Sie sehen hier genau, was Sie bei uns bekommen: eine echte, passende Stelle, Lebenslauf im Schweizer Format, Anschreiben und eine fertige E-Mail an den Betrieb. Die Unterlagen sind als <b>MUSTER</b> gekennzeichnet und dienen zur Ansicht. Im Bewerbungspaket erhalten Sie <b>15 Bewerbungen ohne Wasserzeichen</b> – bereit zum Abschicken.</p>
-    <a class="btn" href="https://jobsprung-schweiz.de/#preis" style="display:inline-block">Bewerbungspaket ansehen</a>
+    <a class="btn" href="#shop" style="display:inline-block">Echte Bewerbungen bestellen</a>
+  </div>
+
+  <div id="danke" hidden style="margin:18px 0;padding:16px 18px;border-radius:12px;background:#effaf3;border:1.5px solid #1f9d55">
+    <strong style="font-size:17px">Vielen Dank für Ihre Bestellung!</strong>
+    <p id="dankeText" style="margin:6px 0 0">Ihre Zahlung wird gerade bestätigt. Danach erstellen wir Ihre Bewerbungen automatisch – Sie erhalten eine E-Mail mit der Rechnung.</p>
+  </div>
+  <div id="inArbeit" hidden style="margin:18px 0;padding:14px 18px;border-radius:12px;background:#f3f6fa;border:1.5px solid #c9d3df">
+    <strong>⏳ <span id="inArbeitText"></span></strong>
+    <p class="klein grau" style="margin:4px 0 0">Fertige Bewerbungen erscheinen hier automatisch. Sobald alle fertig sind, bekommen Sie eine E-Mail.</p>
   </div>
 
   <details class="anleitung">
@@ -61,6 +70,33 @@
   </details>
 
   <div id="liste"></div>
+
+  <section id="shop" hidden style="margin:34px 0 10px;padding:22px;border-radius:14px;border:1.5px solid #dfe3e8;background:#fff">
+    <h2 style="margin:0 0 4px">Echte Bewerbungen bestellen</h2>
+    <p class="grau" style="margin:0 0 16px">Ohne Wasserzeichen, bereit zum Abschicken – jede für eine andere passende Stelle in der Schweiz. Wir nutzen Ihren bereits hochgeladenen Lebenslauf.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
+      <label class="paket" style="display:block;border:2px solid #dfe3e8;border-radius:12px;padding:16px;cursor:pointer">
+        <input type="radio" name="paket" value="einzel" style="margin-right:8px"><strong style="font-size:17px">Einzelbewerbung</strong>
+        <div style="font-size:26px;font-weight:800;margin:6px 0" id="pEinzel">30 €</div>
+        <div class="klein grau">1 Bewerbung für eine passende Stelle – ideal zum Ausprobieren. Wird beim Paket später angerechnet.</div>
+      </label>
+      <label class="paket" style="display:block;border:2px solid #e3262f;border-radius:12px;padding:16px;cursor:pointer;position:relative">
+        <span style="position:absolute;top:-11px;right:12px;background:#e3262f;color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:20px">Beliebt</span>
+        <input type="radio" name="paket" value="paket15" checked style="margin-right:8px"><strong style="font-size:17px">Bewerbungspaket</strong>
+        <div style="font-size:26px;font-weight:800;margin:6px 0" id="pPaket">199 €</div>
+        <div class="klein grau">15 Bewerbungen bei 15 verschiedenen Betrieben – Stellensuche, Motivationsschreiben, Lebenslauf und E-Mail-Vorlage.</div>
+      </label>
+    </div>
+    <label class="check" style="margin-top:16px;align-items:flex-start"><input type="checkbox" id="zustimmung" style="margin-top:3px"> <span class="klein">Ich verlange ausdrücklich, dass JobSprung Schweiz vor Ablauf der Widerrufsfrist mit der Leistung beginnt. Mir ist bekannt, dass ich mein Widerrufsrecht bei vollständiger Vertragserfüllung verliere. Es gelten die <a href="agb.html" target="_blank">AGB &amp; Widerrufsbelehrung</a>.</span></label>
+    <button class="btn" id="kaufen" style="width:100%;margin-top:12px;font-size:17px">Zahlungspflichtig bestellen</button>
+    <p id="kaufFehler" class="fehler" hidden></p>
+    <p class="klein grau" style="text-align:center;margin:10px 0 0">Sichere Zahlung über Mollie: PayPal, Klarna, Kreditkarte, Apple Pay · alle Preise inkl. 19 % MwSt.</p>
+  </section>
+
+  <section id="rechnungen" hidden style="margin:24px 0 0">
+    <h3 style="margin:0 0 8px">Ihre Bestellungen &amp; Rechnungen</h3>
+    <div id="rechnungListe"></div>
+  </section>
   <p id="leer" class="grau" hidden>Ihre Bewerbungen werden gerade vorbereitet. Sie erhalten eine E-Mail, sobald sie hier bereitstehen.</p>
   <p class="klein grau" style="margin-top:30px">Fragen oder Änderungswünsche? Schreiben Sie uns an <a href="mailto:info@jobsprung-schweiz.de">info@jobsprung-schweiz.de</a> oder per WhatsApp an +49 156 79818872.</p>
 </main>
@@ -142,7 +178,8 @@
   function zeigen(){
     $("login").hidden = true; $("bereich").hidden = false; $("abmelden").hidden = false;
     $("hallo").textContent = "Hallo " + (daten.name || "") ;
-    $("testhinweis").hidden = daten.paket !== "test";
+    $("testhinweis").hidden = daten.paket !== "test" || (daten.bestellungen || []).some(function(o){ return o.status === "bezahlt"; });
+    shopZeigen();
     var L = daten.bewerbungen || [];
     $("leer").hidden = L.length > 0;
     $("liste").innerHTML = L.map(karte).join("");
@@ -232,6 +269,44 @@
     }catch(e){}
   }
   var _zeigen = zeigen; zeigen = function(){ _zeigen(); teilenPruefen(); };
+
+  // ---------- Shop ----------
+  var SHOP_AKTIV = false;   // erst auf true, wenn der Mollie-Live-Schlüssel aktiv ist
+  var KAUF_URL = SUPA_URL + "/functions/v1/jobsprung-agent?aktion=kaufen";
+  function eur(c){ return (c / 100).toLocaleString("de-DE", { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 }) + " €"; }
+  function shopZeigen(){
+    if(DEMO) return;
+    var pr = daten.preise || {}, n = daten.in_arbeit || 0, best = daten.bestellungen || [];
+    if(pr.einzel) $("pEinzel").textContent = eur(pr.einzel);
+    if(pr.paket15) $("pPaket").innerHTML = pr.anrechnung > 0 ? eur(pr.paket15 - pr.anrechnung) + ' <small style="font-size:14px;font-weight:600;color:#1f9d55">(' + eur(pr.anrechnung) + ' angerechnet)</small>' : eur(pr.paket15);
+    $("shop").hidden = n > 0 || !SHOP_AKTIV;
+    if(!SHOP_AKTIV){ var tb = document.querySelector('#testhinweis a.btn'); if(tb){ tb.href = "mailto:info@jobsprung-schweiz.de?subject=" + encodeURIComponent("Bewerbungspaket bestellen"); tb.textContent = "Paket per E-Mail bestellen"; } }
+    $("inArbeit").hidden = n === 0;
+    $("inArbeitText").textContent = n === 1 ? "Ihre Bewerbung wird gerade erstellt …" : "Wir erstellen gerade noch " + n + " Bewerbungen für Sie …";
+    var bez = best.filter(function(o){ return o.status === "bezahlt" || o.status === "erstattet"; });
+    $("rechnungen").hidden = bez.length === 0;
+    $("rechnungListe").innerHTML = bez.map(function(o){
+      return '<div style="display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #eceff2"><span>' + (o.paket === "einzel" ? "Einzelbewerbung" : "Bewerbungspaket (" + o.anzahl + ")") + ' · ' + eur(o.betrag_cent) + (o.datum ? ' · ' + new Date(o.datum).toLocaleDateString("de-DE") : '') + (o.status === "erstattet" ? ' · erstattet' : '') + '</span>'
+        + (o.rechnung_pfad ? '<a href="' + esc(dateiUrl(o.rechnung_pfad, "Rechnung_" + o.rechnung_nr + ".pdf")) + '" target="_blank" rel="noopener">Rechnung ' + esc(o.rechnung_nr) + '</a>' : '<span class="grau">Rechnung folgt</span>') + '</div>';
+    }).join("");
+    clearTimeout(shopZeigen.t);
+    if(n > 0 || /[?&]bestellung=/.test(location.search) && !bez.length) shopZeigen.t = setTimeout(neuLaden, 30000);
+    if(/[?&]bestellung=/.test(location.search)){ $("danke").hidden = false; if(n > 0 || bez.length) $("dankeText").textContent = "Ihre Zahlung ist eingegangen. Die Rechnung haben wir Ihnen per E-Mail geschickt."; }
+  }
+  function neuLaden(){ rpc("jobsprung_konto", { p_email:ich.mail, p_code:ich.code }).then(function(d){ daten = d; zeigen(); }).catch(function(){}); }
+  $("kaufen").addEventListener("click", function(){
+    var paket = (document.querySelector('input[name="paket"]:checked') || {}).value;
+    $("kaufFehler").hidden = true;
+    if(!$("zustimmung").checked){ $("kaufFehler").textContent = "Bitte bestätigen Sie den Hinweis zum sofortigen Beginn und Widerrufsrecht."; $("kaufFehler").hidden = false; return; }
+    var btn = this; btn.disabled = true; btn.textContent = "Weiter zur Zahlung …";
+    fetch(KAUF_URL, { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ email:ich.mail, code:ich.code, paket:paket, zustimmung:true }) })
+      .then(function(r){ return r.json(); })
+      .then(function(j){ if(j.url){ location.href = j.url; return; } throw new Error(j.fehler || "Fehler"); })
+      .catch(function(e){ $("kaufFehler").textContent = e.message || "Zahlung konnte nicht gestartet werden."; $("kaufFehler").hidden = false; btn.disabled = false; btn.textContent = "Zahlungspflichtig bestellen"; });
+  });
+  document.querySelectorAll('input[name="paket"]').forEach(function(r){ r.addEventListener("change", function(){
+    document.querySelectorAll("label.paket").forEach(function(l){ l.style.borderColor = l.querySelector("input").checked ? "#e3262f" : "#dfe3e8"; });
+  }); });
 
   // ---------- Start ----------
   var h = location.hash.match(/code=([A-Za-z0-9-]+)/), hashCode = h ? h[1].toUpperCase() : "";
