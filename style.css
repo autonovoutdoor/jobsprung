@@ -199,3 +199,59 @@ body.konto{background:var(--bg)}
 .wert p{margin:4px 0 0;color:var(--grau);font-size:15.5px}
 #preis .preisbox{box-shadow:0 14px 34px rgba(20,33,61,.14);border:1px solid var(--linie)}
 @media (max-width:900px){ .preisgrid{grid-template-columns:1fr;gap:28px} .ergebnis{transform:none} }
+
+/* ---- Rechnungsadresse (Formular + Kundenbereich) ---- */
+.reihe.adr{grid-template-columns:1fr 2fr 1.3fr;gap:12px}
+.kadr{display:grid;grid-template-columns:1fr 2fr 1.4fr;gap:8px}
+.konto select,.konto input.adr{width:100%;padding:12px 14px;border:1px solid #cfd4de;border-radius:10px;font-size:16px;font-family:inherit;background:#fff}
+
+/* ---- Fester Knopf unten (nur Handy) ---- */
+.mobilcta{display:none}
+
+/* ---- Handy-Optimierung (17.12.2026) ---- */
+@media (max-width:600px){
+  body{font-size:15.5px;line-height:1.55}
+  .wrap{padding:0 16px}
+  header .wrap{height:56px}
+  .logo{font-size:18px;gap:8px}
+  .logo .zeichen{width:30px;height:30px;font-size:17px}
+  header .btn.klein{display:inline-block;padding:8px 12px;font-size:14px}
+  .hero{padding:26px 0 34px}
+  .hero .wrap{gap:24px}
+  .hero h1{font-size:28px;margin-bottom:12px;letter-spacing:-.5px}
+  .hero p.lead{font-size:16px;margin-bottom:16px}
+  .hero ul.vorteile{margin-bottom:20px}
+  .vorteile li{margin:6px 0;font-size:15px}
+  .hero .btn{display:block;text-align:center}
+  section{padding:36px 0}
+  h2{font-size:23px;margin-bottom:8px}
+  .unter{font-size:15.5px;margin-bottom:20px}
+  /* Karten + Schritte kompakt: Symbol/Nummer links, Text rechts */
+  .karten,.schritte{gap:10px}
+  .karte{display:grid;grid-template-columns:34px 1fr;column-gap:12px;padding:14px 16px;align-items:start}
+  .karte .ic{grid-row:span 2;font-size:24px;margin:0;line-height:1.2}
+  .karte h3,.schritt h3{font-size:16px;margin:0 0 2px}
+  .karte p,.schritt p{font-size:14.5px}
+  .schritt{display:grid;grid-template-columns:30px 1fr;column-gap:12px;padding:14px 16px;align-items:start}
+  .schritt:before{grid-row:span 2;width:30px;height:30px;margin:0;font-size:14px}
+  .ehrlich{padding:14px 16px;font-size:14.5px;margin-top:16px}
+  .preisbox{padding:20px}
+  .preisbox .preis{font-size:38px}
+  .preisbox li{font-size:14.5px;padding:5px 0 5px 24px}
+  .wert>div{padding:12px 14px}
+  .formbox{padding:16px;border-radius:14px}
+  .feld{margin-bottom:12px}
+  .upload{padding:14px}
+  .check{font-size:14px}
+  .reihe.adr{grid-template-columns:1fr 2fr;gap:0 10px}
+  .reihe.adr .feld:last-child{grid-column:1/-1}
+  #send{font-size:16px;padding:14px 10px;white-space:normal;line-height:1.3}
+  details{padding:12px 14px}
+  summary{font-size:15.5px}
+  footer{padding:26px 0 90px;font-size:14px}
+  /* fester Knopf unten */
+  .mobilcta{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;text-align:center;padding:14px;font-size:16px;box-shadow:0 8px 24px rgba(20,33,61,.35);transition:transform .2s,opacity .2s}
+  .mobilcta.weg{transform:translateY(120%);opacity:0;pointer-events:none}
+  .kadr{grid-template-columns:1fr 2fr}
+  .kadr select{grid-column:1/-1}
+}

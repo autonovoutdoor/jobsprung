@@ -8,7 +8,7 @@
 <meta property="og:title" content="JobSprung Schweiz – Bewerbungsservice für Jobs in der Schweiz">
 <meta property="og:description" content="Lebenslauf hochladen – wir erledigen den Rest: Schweizer Lebenslauf, 15 passende Stellen, 15 fertige Bewerbungen. Jetzt 1 Bewerbung gratis testen.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261217">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e3262f'/%3E%3Cpath d='M9 22 L16 10 L23 22' stroke='white' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -177,7 +177,7 @@
         <div id="adrBox" style="display:none;margin:4px 0 10px;padding:14px;border-radius:10px;background:#fff;border:1.5px solid #dfe3e8">
           <div style="font-weight:700;margin-bottom:8px">Rechnungsadresse</div>
           <div class="feld" style="margin-bottom:6px"><label for="fStr">Strasse und Hausnummer <i>*</i></label><input id="fStr" autocomplete="street-address"></div>
-          <div class="reihe" style="grid-template-columns:1fr 2fr 1.3fr">
+          <div class="reihe adr">
             <div class="feld"><label for="fPlz">PLZ <i>*</i></label><input id="fPlz" autocomplete="postal-code" inputmode="numeric"></div>
             <div class="feld"><label for="fOrt">Ort <i>*</i></label><input id="fOrt" autocomplete="address-level2"></div>
             <div class="feld"><label for="fLand">Land <i>*</i></label><select id="fLand" autocomplete="country"><option value="DE">Deutschland</option><option value="CH">Schweiz</option><option value="AT">Österreich</option></select></div>
@@ -219,6 +219,7 @@
     <div><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB &amp; Widerruf</a><a href="konto.html">Kundenbereich</a></div>
   </div>
 </footer>
+<a class="btn mobilcta weg" id="mobilcta" href="#anfrage" data-cta="mobil-unten">Gratis-Testbewerbung anfordern</a>
 
 <script>
 (function(){
@@ -259,6 +260,13 @@
     try{ rpc("funnel_event", { p_session:SID, p_schritt:"js-" + schritt, p_quelle:UTM.source, p_kampagne:UTM.campaign, p_produkt:"jobsprung", p_mobil:matchMedia("(max-width: 700px)").matches }).catch(function(){}); }catch(e){}
   }
   track("geladen");
+  // Handy: fester Knopf unten – erst nach dem Hero sichtbar, ausgeblendet sobald das Formular im Bild ist
+  (function(){ var b = $("mobilcta"), hero = document.querySelector(".hero"), heroWeg = false, formDa = false;
+    function setzen(){ b.classList.toggle("weg", !heroWeg || formDa); }
+    if ("IntersectionObserver" in window && b && hero){
+      new IntersectionObserver(function(e){ heroWeg = !e[0].isIntersecting; setzen(); }).observe(hero);
+      new IntersectionObserver(function(e){ formDa = e[0].isIntersecting; setzen(); }, { threshold:.05 }).observe($("anfrage"));
+    } })();
   document.querySelectorAll("[data-cta]").forEach(function(a){ a.addEventListener("click", function(){ track("klick-" + a.dataset.cta); }); });
   var gestartet = false;
   $("form").addEventListener("input", function(){ if (!gestartet){ gestartet = true; track("formular-start"); } });
