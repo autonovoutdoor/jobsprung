@@ -1,0 +1,3 @@
+Schriften fuer die automatisch erstellten Bewerbungs-PDFs (JobSprung-Agent).
+Montserrat (Julieta Ulanovsky, github.com/JulietaUla/Montserrat) und Source Sans 3 (Adobe, github.com/adobe-fonts/source-sans)
+beide unter der SIL Open Font License 1.1 (openfontlicense.org).
