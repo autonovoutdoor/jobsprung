@@ -44,6 +44,12 @@
     <div class="fortschritt"><strong id="zaehler">0 / 0</strong><span>gesendet</span><div class="balken"><i id="balken"></i></div></div>
   </div>
 
+  <div id="testhinweis" hidden style="margin:18px 0;padding:16px 18px;border-radius:12px;background:#fff4f5;border:1.5px solid #e3262f">
+    <strong style="font-size:17px">Das ist Ihre Gratis-Testbewerbung</strong>
+    <p style="margin:6px 0 10px">Sie sehen hier genau, was Sie bei uns bekommen: eine echte, passende Stelle, Lebenslauf im Schweizer Format, Anschreiben und eine fertige E-Mail an den Betrieb. Die Unterlagen sind als <b>MUSTER</b> gekennzeichnet und dienen zur Ansicht. Im Bewerbungspaket erhalten Sie <b>15 Bewerbungen ohne Wasserzeichen</b> – bereit zum Abschicken.</p>
+    <a class="btn" href="https://jobsprung-schweiz.de/#preis" style="display:inline-block">Bewerbungspaket ansehen</a>
+  </div>
+
   <details class="anleitung">
     <summary>So senden Sie eine Bewerbung ab</summary>
     <ol>
@@ -136,6 +142,7 @@
   function zeigen(){
     $("login").hidden = true; $("bereich").hidden = false; $("abmelden").hidden = false;
     $("hallo").textContent = "Hallo " + (daten.name || "") ;
+    $("testhinweis").hidden = daten.paket !== "test";
     var L = daten.bewerbungen || [];
     $("leer").hidden = L.length > 0;
     $("liste").innerHTML = L.map(karte).join("");
