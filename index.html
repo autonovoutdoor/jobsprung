@@ -30,7 +30,7 @@
         <li>Lebenslauf neu im Schweizer Format – so, wie Schweizer Personaler es erwarten</li>
         <li>15 passende offene Stellen – für Sie recherchiert</li>
         <li>15 fertige Bewerbungen – Sie tippen nur noch auf „Senden“</li>
-        <li><b>1 Bewerbung gratis testen</b> – persönlich für Sie erstellt, für eine echte offene Stelle</li>
+        <li><b>Gratis ansehen</b> – Beispielbewerbung aus Ihrem Lebenslauf, mit Wasserzeichen</li>
       </ul>
       <a class="btn" href="#anfrage" data-cta="hero">Gratis-Testbewerbung anfordern</a>
       <p class="hero-klein">Kostenlos &amp; unverbindlich · in der Regel innerhalb von 24 Stunden in Ihrem Kundenbereich</p>
@@ -66,7 +66,7 @@
     <p class="unter">Sie investieren 1 Minute – den Rest übernehmen wir.</p>
     <div class="schritte">
       <div class="schritt"><h3>Lebenslauf hochladen</h3><p>Name, E-Mail, Lebenslauf – in 1 Minute erledigt.</p></div>
-      <div class="schritt"><h3>Gratis-Testbewerbung</h3><p>Wir erstellen Ihnen eine echte Bewerbung für eine passende offene Stelle – mit Schweizer Lebenslauf, Anschreiben und fertiger E-Mail. Als MUSTER gekennzeichnet, damit Sie genau sehen, was Sie bekommen.</p></div>
+      <div class="schritt"><h3>Gratis-Testbewerbung</h3><p>Aus Ihrem Lebenslauf erstellen wir eine Beispielbewerbung – Deckblatt, Motivationsschreiben und Schweizer Lebenslauf. Ohne echte Firma, mit MUSTER-Wasserzeichen und nicht für den Versand gedacht: So sehen Sie, wie es funktioniert. Oder Sie bestellen gleich echte Bewerbungen.</p></div>
       <div class="schritt"><h3>Sie entscheiden</h3><p>Überzeugt? Dann starten Sie Ihr Bewerbungspaket mit 15 Bewerbungen ohne Wasserzeichen. Vorher entstehen keine Kosten – und keine Verpflichtung.</p></div>
       <div class="schritt"><h3>In 48 Stunden fertig</h3><p>Ihre 15 Bewerbungen liegen in Ihrem persönlichen Kundenbereich – Empfänger, Betreff und Text sind ausgefüllt, Sie senden mit einem Klick.</p></div>
     </div>
@@ -104,7 +104,7 @@
       <div class="label">Bewerbungspaket Schweiz</div>
       <div class="aktion">Einführungsaktion bis 31.12.2026</div>
       <div class="preis"><s class="alt">299 €</s> 199 € <small>inkl. MwSt.</small></div>
-      <div style="color:var(--grau);font-size:15px">Einmaliger Festpreis – erst nach Ihrer Gratis-Testbewerbung</div>
+      <div style="color:var(--grau);font-size:15px">Einmaliger Festpreis – vorher gratis ansehen oder direkt bestellen</div>
       <ul>
         <li>Lebenslauf im Schweizer Format</li>
         <li>Individuelle Motivationsschreiben</li>
@@ -113,6 +113,7 @@
         <li>Versand mit einem Klick</li>
       </ul>
       <a class="btn" href="#anfrage" data-cta="preisbox">Erst gratis testen</a>
+      <a class="btn kaufnur" href="#anfrage" data-cta="preisbox-kauf" data-wahl="paket15" style="display:none;margin-top:10px;background:#fff;color:var(--rot);border:2px solid var(--rot)">Direkt bestellen</a>
       <p class="hinweis">Kostenlos &amp; unverbindlich – Sie entscheiden nach Ihrer Testbewerbung.<br>Bezahlung per PayPal, Kreditkarte, Apple Pay oder Klarna.</p>
       <p class="hinweis" style="margin-top:10px;padding-top:10px;border-top:1px solid #e5e7eb"><b>Lieber erst eine echte Bewerbung?</b> Einzelbewerbung für 30 € – wird beim Paket voll angerechnet.</p>
     </div>
@@ -121,10 +122,17 @@
 
 <section class="grau" id="anfrage">
   <div class="wrap">
-    <h2 style="text-align:center">Ihre Gratis-Testbewerbung anfordern</h2>
-    <p class="unter" style="text-align:center;margin-left:auto;margin-right:auto">Name, E-Mail und Lebenslauf – mehr brauchen wir nicht. Wir erstellen Ihnen eine persönliche Bewerbung für eine passende offene Stelle in der Schweiz. Sie ist als MUSTER gekennzeichnet und zeigt Ihnen genau, was Sie im Paket bekommen. Eine Testbewerbung pro Person.</p>
+    <h2 style="text-align:center" id="formTitel">Ihre Gratis-Testbewerbung anfordern</h2>
+    <p class="unter" style="text-align:center;margin-left:auto;margin-right:auto">Name, E-Mail und Lebenslauf – mehr brauchen wir nicht. Die Gratis-Testbewerbung ist ein Beispiel ohne echte Firma, mit MUSTER-Wasserzeichen – nicht für den Versand geeignet, nur um zu sehen, wie es funktioniert. Echte Bewerbungen für passende offene Stellen in der Schweiz erstellen wir bei der Einzelbewerbung und im Paket. Eine Testbewerbung pro Person.</p>
     <div class="formbox" id="wrap">
       <form id="form" novalidate>
+        <div class="feld kaufnur" style="display:none"><label>Was möchten Sie?</label>
+          <div style="display:grid;gap:8px">
+            <label class="wahl" style="display:flex;gap:10px;align-items:flex-start;border:2px solid var(--rot);border-radius:10px;padding:10px 12px;cursor:pointer;background:#fff"><input type="radio" name="art" value="test" checked style="width:18px;height:18px;flex:none;margin:3px 0 0;padding:0"><span style="flex:1"><b>Gratis-Testbewerbung</b><br><span style="font-size:13px;color:var(--grau)">Beispiel mit Wasserzeichen – nur zum Ansehen, nicht für den Versand</span></span><b style="white-space:nowrap">0 €</b></label>
+            <label class="wahl" style="display:flex;gap:10px;align-items:flex-start;border:2px solid #dfe3e8;border-radius:10px;padding:10px 12px;cursor:pointer;background:#fff"><input type="radio" name="art" value="einzel" style="width:18px;height:18px;flex:none;margin:3px 0 0;padding:0"><span style="flex:1"><b>Einzelbewerbung</b><br><span style="font-size:13px;color:var(--grau)">1 echte Bewerbung für eine passende offene Stelle</span></span><b style="white-space:nowrap">30 €</b></label>
+            <label class="wahl" style="display:flex;gap:10px;align-items:flex-start;border:2px solid #dfe3e8;border-radius:10px;padding:10px 12px;cursor:pointer;background:#fff"><input type="radio" name="art" value="paket15" style="width:18px;height:18px;flex:none;margin:3px 0 0;padding:0"><span style="flex:1"><b>Bewerbungspaket</b><br><span style="font-size:13px;color:var(--grau)">15 echte Bewerbungen bei 15 verschiedenen Betrieben</span></span><b style="white-space:nowrap">199 €</b></label>
+          </div>
+        </div>
         <div class="reihe">
           <div class="feld"><label for="fVor">Vorname <i>*</i></label><input id="fVor" autocomplete="given-name"></div>
           <div class="feld"><label for="fNach">Nachname <i>*</i></label><input id="fNach" autocomplete="family-name"></div>
@@ -166,9 +174,10 @@
         <label class="check" id="okBox"><input type="checkbox" id="fOk"> <span>Ich bin einverstanden, dass meine Angaben und mein Lebenslauf zur Erstellung meiner Bewerbung gespeichert und – auch mithilfe von KI-Software – verarbeitet werden. Details in der <a href="datenschutz.html" target="_blank">Datenschutzerklärung</a>. <i style="color:var(--rot);font-style:normal">*</i></span></label>
         <label class="check"><input type="checkbox" id="fVers"> <span>Optional: Ich möchte, dass meine Kontaktdaten an einen Versicherungsfachmann für Grenzgänger weitergegeben werden, der sich bei mir meldet.</span></label>
 
+        <label class="check" id="widBox" style="display:none"><input type="checkbox" id="fWid"> <span>Ich verlange ausdrücklich, dass JobSprung Schweiz vor Ablauf der Widerrufsfrist mit der Leistung beginnt. Mir ist bekannt, dass ich mein Widerrufsrecht bei vollständiger Vertragserfüllung verliere. Es gelten die <a href="agb.html" target="_blank">AGB &amp; Widerrufsbelehrung</a>. <i style="color:var(--rot);font-style:normal">*</i></span></label>
         <div class="fehlerbox" id="err"></div>
         <button class="btn" id="send" type="submit">Gratis-Testbewerbung anfordern</button>
-        <p style="font-size:13px;color:var(--grau);text-align:center;margin:12px 0 0">Kostenlos &amp; unverbindlich. Erst wenn Sie danach bestellen, entstehen Kosten (Einzelbewerbung 30 € oder Paket mit 15 Bewerbungen für 199 € statt 299 €, inkl. MwSt.).</p>
+        <p id="formHinweis" style="font-size:13px;color:var(--grau);text-align:center;margin:12px 0 0">Kostenlos &amp; unverbindlich. Erst wenn Sie danach bestellen, entstehen Kosten (Einzelbewerbung 30 € oder Paket mit 15 Bewerbungen für 199 € statt 299 €, inkl. MwSt.).</p>
       </form>
       <div class="danke" id="danke">
         <div class="gross">✅</div>
@@ -183,12 +192,12 @@
 <section id="faq">
   <div class="wrap" style="max-width:820px">
     <h2>Häufige Fragen</h2>
-    <details><summary>Was ist die Gratis-Testbewerbung?</summary><p>Wir erstellen Ihnen kostenlos eine komplette Bewerbung für eine echte, passende offene Stelle in der Schweiz: Lebenslauf im Schweizer Format, Anschreiben und eine fertige E-Mail an den Betrieb – mit Ihrem Namen und Ihrer Erfahrung. Die Unterlagen sind als MUSTER gekennzeichnet und dienen zur Ansicht. So sehen Sie genau, was Sie im Paket bekommen. Pro Person gibt es eine Testbewerbung.</p></details>
+    <details><summary>Was ist die Gratis-Testbewerbung?</summary><p>Aus Ihrem Lebenslauf erstellen wir kostenlos eine Beispielbewerbung: Deckblatt, Motivationsschreiben und Lebenslauf im Schweizer Format – mit Ihrem Namen und Ihrer Erfahrung. Sie ist ein Beispiel ohne echte Firma, mit MUSTER-Wasserzeichen – nicht für den Versand geeignet, nur um zu sehen, wie es funktioniert. Echte, passende offene Stellen suchen wir bei der Einzelbewerbung und im Paket. Pro Person gibt es eine Testbewerbung.</p></details>
     <details><summary>Was kostet das genau?</summary><p>Das Bewerbungspaket kostet einmalig 299 € inkl. MwSt. Bei Auftrag bis zum 31.12.2026 zahlen Sie nur unseren Einführungspreis von 199 € inkl. MwSt. Möchten Sie erst eine einzelne echte Bewerbung, kostet diese 30 € – den Betrag rechnen wir Ihnen voll an, wenn Sie danach das Paket bestellen. Die Testbewerbung vorher ist kostenlos. Bezahlt wird bequem im Kundenbereich per PayPal, Kreditkarte, Apple Pay oder Klarna. Es gibt keine Provision, keine Abo-Kosten und keine Zahlung an uns, wenn Sie später eine Stelle bekommen.</p></details>
     <details><summary>Garantieren Sie mir einen Job?</summary><p>Nein – und das kann auch niemand seriös versprechen. Ob Sie eingestellt werden, entscheidet der Arbeitgeber. Wir sorgen für professionelle Unterlagen und passende Bewerbungen, damit Ihre Chancen so gut wie möglich sind.</p></details>
     <details><summary>Für welche Berufe lohnt sich das?</summary><p>Besonders gefragt sind in der Schweiz Fachkräfte mit abgeschlossener Ausbildung, z. B. in Handwerk, Technik, Industrie, Logistik, Pflege und Gesundheit. Mit der kostenlosen Testbewerbung sehen Sie selbst, wie es in Ihrem Beruf aussieht.</p></details>
     <details><summary>Muss ich in die Schweiz ziehen?</summary><p>Nein. Viele arbeiten als Grenzgänger: Sie wohnen weiter in Deutschland und pendeln täglich in die Schweiz. Sie können aber auch einen Umzug planen – wir richten die Bewerbungen danach aus.</p></details>
-    <details><summary>Wie kann ich bezahlen?</summary><p>Per Überweisung. Sie zahlen erst, wenn Sie sich nach Ihrer kostenlosen Testbewerbung für das Bewerbungspaket entschieden haben – dann erhalten Sie von uns die Rechnung mit unserer Bankverbindung.</p></details>
+    <details><summary>Wie kann ich bezahlen?</summary><p>Bei der Bestellung bezahlen Sie sicher über unseren Zahlungsdienstleister Mollie, z.&nbsp;B. per PayPal, Kreditkarte, Apple Pay oder Klarna. Die Rechnung erhalten Sie automatisch per E-Mail. Auf Wunsch ist auch Überweisung möglich – schreiben Sie uns einfach.</p></details>
     <details><summary>Wie lange dauert es?</summary><p>Nach Beauftragung und Zahlungseingang erhalten Sie Ihre Unterlagen und Bewerbungen in der Regel innerhalb von 48 Stunden – fertig in Ihrem persönlichen Kundenbereich.</p></details>
     <details><summary>Was passiert mit meinem Lebenslauf?</summary><p>Ihr Lebenslauf wird verschlüsselt übertragen und in einem nicht öffentlichen Speicher auf Servern in Frankfurt am Main abgelegt. Wir nutzen ihn nur für Ihre Bewerbungen – dabei setzen wir auch KI-Software ein (Details in der Datenschutzerklärung) – und löschen ihn auf Wunsch jederzeit.</p></details>
     <details><summary>Wer steckt hinter JobSprung Schweiz?</summary><p>JobSprung Schweiz ist ein Angebot von Ivan Antonov aus Waldshut-Tiengen – direkt an der Schweizer Grenze. Wir kennen den Schweizer Arbeitsmarkt aus der Region und aus eigener Erfahrung.</p></details>
@@ -206,13 +215,31 @@
 (function(){
   // Live nur auf der echten Domain – lokal = Testmodus (nichts wird gesendet)
   var LIVE = /(^|\.)jobsprung-schweiz\.de$/.test(location.hostname);
+  var SHOP_AKTIV = false;   // erst auf true, wenn der Mollie-Live-Schlüssel aktiv ist
   var SUPA_URL = "https://nrpwbbepwuauikqpcvxz.supabase.co";
   var SUPA_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5ycHdiYmVwd3VhdWlrcXBjdnh6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYyMTA3NDIsImV4cCI6MjEwMTc4Njc0Mn0.1ds84MnzcWvSTH4XkTZuGuvU6Uc9XZKiAJzWPOYimjQ";
   var BUCKET = "jobsprung-cv";
   var $ = function(id){ return document.getElementById(id); };
   var q; try{ q = new URLSearchParams(location.search); }catch(e){ q = { get:function(){ return null; } }; }
   var UTM = { source:q.get("utm_source")||"direkt", campaign:q.get("utm_campaign")||"js-website", content:q.get("utm_content")||"" };
-  if (!LIVE) $("testmodus").style.display = "block";
+  if (!LIVE && q.get("shop") === "1") SHOP_AKTIV = true;          // lokaler Testkauf
+  var ECHT = LIVE || (location.hostname === "localhost" && q.get("echt") === "1");
+  if (!ECHT) $("testmodus").style.display = "block";
+  var KAUF = { einzel:{ titel:"Einzelbewerbung bestellen", btn:"Zahlungspflichtig bestellen – 30 €" }, paket15:{ titel:"Bewerbungspaket bestellen", btn:"Zahlungspflichtig bestellen – 199 €" } };
+  function art(){ var r = document.querySelector('input[name="art"]:checked'); return r ? r.value : "test"; }
+  function artZeigen(){
+    var a = art(), k = KAUF[a];
+    document.querySelectorAll("label.wahl").forEach(function(l){ l.style.borderColor = l.querySelector("input").checked ? "var(--rot)" : "#dfe3e8"; });
+    $("widBox").style.display = k ? "flex" : "none";
+    $("send").textContent = k ? k.btn : "Gratis-Testbewerbung anfordern";
+    $("formTitel").textContent = k ? k.titel : "Ihre Gratis-Testbewerbung anfordern";
+    $("formHinweis").textContent = k ? "Nach dem Hochladen geht es zur sicheren Zahlung (PayPal, Kreditkarte, Apple Pay, Klarna). Danach erstellen wir Ihre Bewerbungen automatisch – Zugang und Rechnung kommen per E-Mail. Preise inkl. 19 % MwSt." : "Kostenlos & unverbindlich. Erst wenn Sie danach bestellen, entstehen Kosten (Einzelbewerbung 30 € oder Paket mit 15 Bewerbungen für 199 € statt 299 €, inkl. MwSt.).";
+  }
+  if (SHOP_AKTIV){
+    document.querySelectorAll(".kaufnur").forEach(function(e){ e.style.display = ""; });
+    document.querySelectorAll('input[name="art"]').forEach(function(r){ r.addEventListener("change", function(){ artZeigen(); track("wahl-" + art()); }); });
+    document.querySelectorAll("[data-wahl]").forEach(function(a){ a.addEventListener("click", function(){ var r = document.querySelector('input[name="art"][value="' + a.dataset.wahl + '"]'); if (r){ r.checked = true; artZeigen(); } }); });
+  }
   var SID = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
   var H = { "apikey":SUPA_ANON, "Authorization":"Bearer " + SUPA_ANON };
 
@@ -250,6 +277,7 @@
   });
   ["fVor","fNach","fMail"].forEach(function(id){ $(id).addEventListener("input", function(){ $(id).closest(".feld").classList.remove("fehlt"); }); });
   $("fOk").addEventListener("change", function(){ $("okBox").classList.remove("fehlt"); });
+  $("fWid").addEventListener("change", function(){ $("widBox").classList.remove("fehlt"); });
 
   function uuid(){ return (crypto.randomUUID ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2))); }
   function sauber(n){ return n.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9._-]+/g, "_").slice(-80); }
@@ -274,8 +302,10 @@
       .forEach(function(f){ $(f[0]).closest(".feld").classList.toggle("fehlt", !f[1]); if (!f[1]) fehlt.push(FN[f[0]]); });
     var cvOk = !!datei; $("cvFeld").classList.toggle("fehlt", !cvOk); if (!cvOk) fehlt.push("Lebenslauf");
     var ok = $("fOk").checked; $("okBox").classList.toggle("fehlt", !ok);
-    if (fehlt.length || !ok){
-      $("err").textContent = (fehlt.length ? "Bitte noch ausfüllen: " + fehlt.join(", ") + "." : "") + (!ok ? (fehlt.length ? " " : "") + "Bitte das Häkchen beim Datenschutz setzen." : "");
+    var kauf = SHOP_AKTIV && KAUF[art()] ? art() : null;
+    var wid = !kauf || $("fWid").checked; $("widBox").classList.toggle("fehlt", !wid);
+    if (fehlt.length || !ok || !wid){
+      $("err").textContent = (fehlt.length ? "Bitte noch ausfüllen: " + fehlt.join(", ") + "." : "") + (!ok ? (fehlt.length ? " " : "") + "Bitte das Häkchen beim Datenschutz setzen." : "") + (!wid ? " Bitte den Hinweis zum Widerrufsrecht bestätigen." : "");
       $("err").style.display = "block"; track("formular-unvollstaendig");
       try{ document.querySelector(".fehlt").scrollIntoView({ behavior:"smooth", block:"center" }); }catch(e){}
       return;
@@ -286,7 +316,7 @@
     track("absenden");
     var name = d.vorname + " " + d.nachname;
 
-    if (!LIVE){ console.log("[Test] Anfrage NICHT gesendet:", d, datei ? datei.name : "(kein CV)"); setTimeout(function(){ fertig(!datei); }, 500); return; }
+    if (!ECHT){ console.log("[Test] Anfrage NICHT gesendet:", d, datei ? datei.name : "(kein CV)"); setTimeout(function(){ fertig(!datei); }, 500); return; }
 
     // 1) Lebenslauf in privaten Speicher hochladen
     var cvPfad = null, ordner = uuid();
@@ -307,10 +337,27 @@
       if (ff && ff.size <= MAX){ var fp = await hoch(ff, "foto_" + sauber(ff.name)); if (fp) d.unterlagen.push({ pfad:fp, art:"foto" }); }
     }
     d.cv_pfad = cvPfad;
+    if (kauf){
+      if (!cvPfad){ $("err").textContent = "Der Lebenslauf konnte nicht hochgeladen werden. Bitte versuchen Sie es erneut oder schreiben Sie uns an info@jobsprung-schweiz.de."; $("err").style.display = "block"; btn.disabled = false; artZeigen(); return; }
+      d.kauf = kauf;
+    }
     d.utm_source = UTM.source; d.utm_campaign = UTM.campaign; d.utm_content = UTM.content; d.landing = location.pathname;
 
     // 2) In Datenbank speichern
-    try{ await rpc("jobsprung_submit", { p:d }).then(function(r){ track(r.ok ? "db-ok" : "db-fehler-" + r.status); }); }catch(e){ track("db-fehler-netz"); }
+    var anfrageId = null;
+    try{ await rpc("jobsprung_submit", { p:d }).then(async function(r){ track(r.ok ? "db-ok" : "db-fehler-" + r.status); if (r.ok) anfrageId = await r.json(); }); }catch(e){ track("db-fehler-netz"); }
+    if (kauf){
+      btn.textContent = "Weiter zur Zahlung …";
+      try{
+        var j = await fetch(SUPA_URL + "/functions/v1/jobsprung-agent?aktion=direkt", { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ anfrage:anfrageId, zustimmung:true }) }).then(function(r){ return r.json(); });
+        if (j.url){ track("zur-zahlung-" + kauf); location.href = j.url; return; }
+        throw new Error(j.fehler || "Fehler");
+      }catch(e){
+        track("zahlung-fehler");
+        $("err").textContent = (e.message && e.message !== "Failed to fetch" ? e.message : "Die Zahlung konnte nicht gestartet werden.") + " Ihre Unterlagen sind angekommen – wir melden uns bei Ihnen.";
+        $("err").style.display = "block"; btn.disabled = false; artZeigen(); return;
+      }
+    }
 
     // 3) Benachrichtigung: kommt automatisch von Supabase an info@jobsprung-schweiz.de
 

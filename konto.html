@@ -19,6 +19,7 @@
 <!-- Anmeldung -->
 <main id="login" class="kwrap">
   <div class="kbox">
+    <div id="dankeLogin" hidden style="margin:0 0 16px;padding:14px 16px;border-radius:12px;background:#effaf3;border:1.5px solid #1f9d55"><strong>Vielen Dank für Ihre Bestellung!</strong><br><span style="font-size:15px">Sobald Ihre Zahlung bestätigt ist, erhalten Sie per E-Mail Ihre Rechnung und Ihren <b>Zugangscode</b>. Ihre Bewerbungen erstellen wir automatisch – Sie bekommen eine E-Mail, sobald sie fertig sind.</span></div>
     <h1>Ihr Kundenbereich</h1>
     <p class="grau">Hier finden Sie Ihre fertigen Bewerbungen. Bitte melden Sie sich mit Ihrer E-Mail-Adresse und dem Zugangscode aus unserer E-Mail an.</p>
     <form id="lform" novalidate>
@@ -46,7 +47,7 @@
 
   <div id="testhinweis" hidden style="margin:18px 0;padding:16px 18px;border-radius:12px;background:#fff4f5;border:1.5px solid #e3262f">
     <strong style="font-size:17px">Das ist Ihre Gratis-Testbewerbung</strong>
-    <p style="margin:6px 0 10px">Sie sehen hier genau, was Sie bei uns bekommen: eine echte, passende Stelle, Lebenslauf im Schweizer Format, Anschreiben und eine fertige E-Mail an den Betrieb. Die Unterlagen sind als <b>MUSTER</b> gekennzeichnet und dienen zur Ansicht. Im Bewerbungspaket erhalten Sie <b>15 Bewerbungen ohne Wasserzeichen</b> – bereit zum Abschicken.</p>
+    <p style="margin:6px 0 10px">Sie sehen hier, wie Ihre Unterlagen bei uns aussehen: Deckblatt, Motivationsschreiben und Lebenslauf im Schweizer Format. Die Testbewerbung ist ein <b>Beispiel ohne echte Firma</b>, trägt ein <b>MUSTER</b>-Wasserzeichen und ist <b>nicht für den Versand geeignet</b> – sie zeigt nur, wie es funktioniert. Bei der Einzelbewerbung und im Paket (<b>15 Bewerbungen</b>) suchen wir echte, passende offene Stellen und liefern alles ohne Wasserzeichen – bereit zum Abschicken.</p>
     <a class="btn" href="#shop" style="display:inline-block">Echte Bewerbungen bestellen</a>
   </div>
 
@@ -309,6 +310,7 @@
   }); });
 
   // ---------- Start ----------
+  if(/[?&]bestellung=/.test(location.search)) $("dankeLogin").hidden = false;
   var h = location.hash.match(/code=([A-Za-z0-9-]+)/), hashCode = h ? h[1].toUpperCase() : "";
   if(h){ $("lCode").value = hashCode; try{ history.replaceState(null, "", location.pathname + location.search); }catch(e){} }
   if(DEMO){ $("lMail").value = "max@example.com"; $("lCode").value = "DEMO1-DEMO2"; anmelden("max@example.com", "DEMO", false); return; }
