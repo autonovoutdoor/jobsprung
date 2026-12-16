@@ -97,7 +97,7 @@
     <label class="check" style="margin-top:16px;align-items:flex-start"><input type="checkbox" id="zustimmung" style="margin-top:3px"> <span class="klein">Ich verlange ausdrücklich, dass JobSprung Schweiz vor Ablauf der Widerrufsfrist mit der Leistung beginnt. Mir ist bekannt, dass ich mein Widerrufsrecht bei vollständiger Vertragserfüllung verliere. Es gelten die <a href="agb.html" target="_blank">AGB &amp; Widerrufsbelehrung</a>.</span></label>
     <button class="btn" id="kaufen" style="width:100%;margin-top:12px;font-size:17px">Zahlungspflichtig bestellen</button>
     <p id="kaufFehler" class="fehler" hidden></p>
-    <p class="klein grau" style="text-align:center;margin:10px 0 0">Sichere Zahlung über Mollie: Kreditkarte, Apple Pay, Sofortüberweisung · alle Preise inkl. 19 % MwSt.</p>
+    <p class="klein grau" style="text-align:center;margin:10px 0 0">Sichere Zahlung über Mollie: Kreditkarte, Sofortüberweisung, Überweisung · alle Preise inkl. 19 % MwSt.</p>
   </section>
 
   <section id="rechnungen" hidden style="margin:24px 0 0">
@@ -278,7 +278,7 @@
   var _zeigen = zeigen; zeigen = function(){ _zeigen(); teilenPruefen(); };
 
   // ---------- Shop ----------
-  var SHOP_AKTIV = false;   // erst auf true, wenn der Mollie-Live-Schlüssel aktiv ist
+  var SHOP_AKTIV = true;    // Mollie-Live-Schlüssel aktiv seit 17.12.2026
   var KAUF_URL = SUPA_URL + "/functions/v1/jobsprung-agent?aktion=kaufen";
   function eur(c){ return (c / 100).toLocaleString("de-DE", { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 }) + " €"; }
   function shopZeigen(){
