@@ -88,10 +88,16 @@
         <div class="klein grau">15 Bewerbungen bei 15 verschiedenen Betrieben – Stellensuche, Motivationsschreiben, Lebenslauf und E-Mail-Vorlage.</div>
       </label>
     </div>
+    <div style="margin-top:16px"><strong>Rechnungsadresse</strong>
+      <div style="display:grid;gap:8px;margin-top:8px">
+        <input id="kStr" placeholder="Strasse und Hausnummer" autocomplete="street-address">
+        <div style="display:grid;grid-template-columns:1fr 2fr 1.4fr;gap:8px"><input id="kPlz" placeholder="PLZ" autocomplete="postal-code" inputmode="numeric"><input id="kOrt" placeholder="Ort" autocomplete="address-level2"><select id="kLand" autocomplete="country"><option value="DE">Deutschland</option><option value="CH">Schweiz</option><option value="AT">Österreich</option></select></div>
+      </div>
+    </div>
     <label class="check" style="margin-top:16px;align-items:flex-start"><input type="checkbox" id="zustimmung" style="margin-top:3px"> <span class="klein">Ich verlange ausdrücklich, dass JobSprung Schweiz vor Ablauf der Widerrufsfrist mit der Leistung beginnt. Mir ist bekannt, dass ich mein Widerrufsrecht bei vollständiger Vertragserfüllung verliere. Es gelten die <a href="agb.html" target="_blank">AGB &amp; Widerrufsbelehrung</a>.</span></label>
     <button class="btn" id="kaufen" style="width:100%;margin-top:12px;font-size:17px">Zahlungspflichtig bestellen</button>
     <p id="kaufFehler" class="fehler" hidden></p>
-    <p class="klein grau" style="text-align:center;margin:10px 0 0">Sichere Zahlung über Mollie: PayPal, Klarna, Kreditkarte, Apple Pay · alle Preise inkl. 19 % MwSt.</p>
+    <p class="klein grau" style="text-align:center;margin:10px 0 0">Sichere Zahlung über Mollie: Kreditkarte, Apple Pay, Sofortüberweisung · alle Preise inkl. 19 % MwSt.</p>
   </section>
 
   <section id="rechnungen" hidden style="margin:24px 0 0">
@@ -298,9 +304,11 @@
   $("kaufen").addEventListener("click", function(){
     var paket = (document.querySelector('input[name="paket"]:checked') || {}).value;
     $("kaufFehler").hidden = true;
+    var adresse = { strasse:$("kStr").value.trim(), plz:$("kPlz").value.trim(), ort:$("kOrt").value.trim(), land:$("kLand").value };
+    if(adresse.strasse.length < 3 || adresse.plz.length < 4 || adresse.ort.length < 2){ $("kaufFehler").textContent = "Bitte geben Sie Ihre vollständige Rechnungsadresse an."; $("kaufFehler").hidden = false; return; }
     if(!$("zustimmung").checked){ $("kaufFehler").textContent = "Bitte bestätigen Sie den Hinweis zum sofortigen Beginn und Widerrufsrecht."; $("kaufFehler").hidden = false; return; }
     var btn = this; btn.disabled = true; btn.textContent = "Weiter zur Zahlung …";
-    fetch(KAUF_URL, { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ email:ich.mail, code:ich.code, paket:paket, zustimmung:true }) })
+    fetch(KAUF_URL, { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ email:ich.mail, code:ich.code, paket:paket, zustimmung:true, adresse:adresse }) })
       .then(function(r){ return r.json(); })
       .then(function(j){ if(j.url){ location.href = j.url; return; } throw new Error(j.fehler || "Fehler"); })
       .catch(function(e){ $("kaufFehler").textContent = e.message || "Zahlung konnte nicht gestartet werden."; $("kaufFehler").hidden = false; btn.disabled = false; btn.textContent = "Zahlungspflichtig bestellen"; });
