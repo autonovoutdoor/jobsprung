@@ -41,10 +41,10 @@
       <form id="form" novalidate>
         <div class="feld"><label>Was möchten Sie?</label>
           <div style="display:grid;gap:8px">
-            <label class="paket wahl"><input type="radio" name="art" value="paket15" checked><span class="pk"><span class="titel"><b>Bewerbungspaket – 15 Bewerbungen</b><b class="pr"><s>299 €</s>199 €</b></span>
-              <span class="aktion-klein">Einführungspreis bis 31.12.2026</span>
+            <label class="paket wahl"><input type="radio" name="art" value="paket15" checked><span class="pk"><span class="titel"><b>Bewerbungspaket – 15 Bewerbungen</b><b class="pr"><s data-nur-aktion>299 €</s><span data-nach="299">199</span> €</b></span>
+              <span class="aktion-klein" data-nur-aktion>Einführungspreis bis 31.12.2026</span>
               <ul><li>Lebenslauf im Schweizer Format</li><li>15 passende Betriebe in der Schweiz für Sie recherchiert</li><li>15 fertige Bewerbungen mit eigenem Motivationsschreiben</li><li>Versand mit einem Klick, auch vom Handy</li></ul></span></label>
-            <label class="paket wahl"><input type="radio" name="art" value="einzel"><span class="pk"><span class="titel"><b>Einzelbewerbung</b><b class="pr">30 €</b></span>
+            <label class="paket wahl"><input type="radio" name="art" value="einzel"><span class="pk"><span class="titel"><b>Einzelbewerbung</b><b class="pr"><span data-nach="39">30</span> €</b></span>
               <span style="display:block;font-size:13px;color:var(--grau)">1 echte Bewerbung bei einem passenden Betrieb – wird beim Paket voll angerechnet</span></span></label>
           </div>
         </div>
@@ -155,7 +155,14 @@
     }).catch(function(){});
   }
 
-  var BTN = { paket15:"Zahlungspflichtig bestellen – 199 €", einzel:"Zahlungspflichtig bestellen – 30 €" };
+  // Einführungspreise bis 31.12.2026, ab 1.1.2027 (Mitternacht dt. Zeit) Paket 299 € / Einzel 39 € – Server (jobsprung_preis) stellt gleichzeitig um
+  var AKTION = Date.now() < Date.parse("2027-01-01T00:00:00+01:00");
+  if (!LIVE && q.get("preistest") === "2027") AKTION = false;   // lokale Vorschau der neuen Preise
+  if (!AKTION){
+    document.querySelectorAll("[data-nur-aktion]").forEach(function(e){ e.parentNode.removeChild(e); });
+    document.querySelectorAll("[data-nach]").forEach(function(e){ e.textContent = e.getAttribute("data-nach"); });
+  }
+  var BTN = { paket15:"Zahlungspflichtig bestellen – " + (AKTION ? "199 €" : "299 €"), einzel:"Zahlungspflichtig bestellen – " + (AKTION ? "30 €" : "39 €") };
   function art(){ var r = document.querySelector('input[name="art"]:checked'); return r ? r.value : "paket15"; }
   function artZeigen(){
     document.querySelectorAll("label.wahl").forEach(function(l){ l.style.borderColor = l.querySelector("input").checked ? "var(--rot)" : "#dfe3e8"; });

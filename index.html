@@ -97,13 +97,13 @@
       <div class="wert">
         <div><b>⏱ Ihre Zeit</b><p>Statt wochenlang Abende mit Recherche und Anschreiben zu verbringen, haben Sie in 48 Stunden alles fertig.</p></div>
         <div><b>🛡 Ihr Risiko</b><p>Erst kommt Ihre kostenlose Testbewerbung. Sie zahlen nur, wenn Sie danach überzeugt sind.</p></div>
-        <div><b>💶 Pro Bewerbung</b><p>Umgerechnet weniger als 14 € pro fertiger Bewerbung – inklusive Stellensuche und Schweizer Lebenslauf.</p></div>
+        <div><b>💶 Pro Bewerbung</b><p>Umgerechnet weniger als <span data-nach="20">14</span> € pro fertiger Bewerbung – inklusive Stellensuche und Schweizer Lebenslauf.</p></div>
       </div>
     </div>
     <div class="preisbox">
       <div class="label">Bewerbungspaket Schweiz</div>
-      <div class="aktion">Einführungsaktion bis 31.12.2026</div>
-      <div class="preis"><s class="alt">299 €</s> 199 € <small>inkl. MwSt.</small></div>
+      <div class="aktion" data-nur-aktion>Einführungsaktion bis 31.12.2026</div>
+      <div class="preis"><s class="alt" data-nur-aktion>299 €</s> <span data-nach="299">199</span> € <small>inkl. MwSt.</small></div>
       <div style="color:var(--grau);font-size:15px">Einmaliger Festpreis – vorher gratis ansehen oder direkt bestellen</div>
       <ul>
         <li>Lebenslauf im Schweizer Format</li>
@@ -115,7 +115,7 @@
       <a class="btn" href="#anfrage" data-cta="preisbox">Erst gratis testen</a>
       <a class="btn kaufnur" href="#anfrage" data-cta="preisbox-kauf" data-wahl="paket15" style="display:none;margin-top:10px;background:#fff;color:var(--rot);border:2px solid var(--rot)">Direkt bestellen</a>
       <p class="hinweis">Kostenlos &amp; unverbindlich – Sie entscheiden nach Ihrer Testbewerbung.<br>Bezahlung per Kreditkarte, Apple Pay, Sofortüberweisung oder Überweisung.</p>
-      <p class="hinweis" style="margin-top:10px;padding-top:10px;border-top:1px solid #e5e7eb"><b>Lieber erst eine echte Bewerbung?</b> Einzelbewerbung für 30 € – wird beim Paket voll angerechnet.</p>
+      <p class="hinweis" style="margin-top:10px;padding-top:10px;border-top:1px solid #e5e7eb"><b>Lieber erst eine echte Bewerbung?</b> Einzelbewerbung für <span data-nach="39">30</span> € – wird beim Paket voll angerechnet.</p>
     </div>
   </div>
 </section>
@@ -129,8 +129,8 @@
         <div class="feld kaufnur" style="display:none"><label>Was möchten Sie?</label>
           <div style="display:grid;gap:8px">
             <label class="wahl" style="display:flex;gap:10px;align-items:flex-start;border:2px solid var(--rot);border-radius:10px;padding:10px 12px;cursor:pointer;background:#fff"><input type="radio" name="art" value="test" checked style="width:18px;height:18px;flex:none;margin:3px 0 0;padding:0"><span style="flex:1"><b>Gratis-Testbewerbung</b><br><span style="font-size:13px;color:var(--grau)">Beispiel mit Wasserzeichen – nur zum Ansehen, nicht für den Versand</span></span><b style="white-space:nowrap">0 €</b></label>
-            <label class="wahl" style="display:flex;gap:10px;align-items:flex-start;border:2px solid #dfe3e8;border-radius:10px;padding:10px 12px;cursor:pointer;background:#fff"><input type="radio" name="art" value="einzel" style="width:18px;height:18px;flex:none;margin:3px 0 0;padding:0"><span style="flex:1"><b>Einzelbewerbung</b><br><span style="font-size:13px;color:var(--grau)">1 echte Bewerbung für eine passende offene Stelle</span></span><b style="white-space:nowrap">30 €</b></label>
-            <label class="wahl" style="display:flex;gap:10px;align-items:flex-start;border:2px solid #dfe3e8;border-radius:10px;padding:10px 12px;cursor:pointer;background:#fff"><input type="radio" name="art" value="paket15" style="width:18px;height:18px;flex:none;margin:3px 0 0;padding:0"><span style="flex:1"><b>Bewerbungspaket</b><br><span style="font-size:13px;color:var(--grau)">15 echte Bewerbungen bei 15 verschiedenen Betrieben</span></span><b style="white-space:nowrap">199 €</b></label>
+            <label class="wahl" style="display:flex;gap:10px;align-items:flex-start;border:2px solid #dfe3e8;border-radius:10px;padding:10px 12px;cursor:pointer;background:#fff"><input type="radio" name="art" value="einzel" style="width:18px;height:18px;flex:none;margin:3px 0 0;padding:0"><span style="flex:1"><b>Einzelbewerbung</b><br><span style="font-size:13px;color:var(--grau)">1 echte Bewerbung für eine passende offene Stelle</span></span><b style="white-space:nowrap"><span data-nach="39">30</span> €</b></label>
+            <label class="wahl" style="display:flex;gap:10px;align-items:flex-start;border:2px solid #dfe3e8;border-radius:10px;padding:10px 12px;cursor:pointer;background:#fff"><input type="radio" name="art" value="paket15" style="width:18px;height:18px;flex:none;margin:3px 0 0;padding:0"><span style="flex:1"><b>Bewerbungspaket</b><br><span style="font-size:13px;color:var(--grau)">15 echte Bewerbungen bei 15 verschiedenen Betrieben</span></span><b style="white-space:nowrap"><span data-nach="299">199</span> €</b></label>
           </div>
         </div>
         <div class="reihe">
@@ -186,7 +186,7 @@
         <label class="check" id="widBox" style="display:none"><input type="checkbox" id="fWid"> <span>Ich verlange ausdrücklich, dass JobSprung Schweiz vor Ablauf der Widerrufsfrist mit der Leistung beginnt. Mir ist bekannt, dass ich mein Widerrufsrecht bei vollständiger Vertragserfüllung verliere. Es gelten die <a href="agb.html" target="_blank">AGB &amp; Widerrufsbelehrung</a>. <i style="color:var(--rot);font-style:normal">*</i></span></label>
         <div class="fehlerbox" id="err"></div>
         <button class="btn" id="send" type="submit">Gratis-Testbewerbung anfordern</button>
-        <p id="formHinweis" style="font-size:13px;color:var(--grau);text-align:center;margin:12px 0 0">Kostenlos &amp; unverbindlich. Erst wenn Sie danach bestellen, entstehen Kosten (Einzelbewerbung 30 € oder Paket mit 15 Bewerbungen für 199 € statt 299 €, inkl. MwSt.).</p>
+        <p id="formHinweis" style="font-size:13px;color:var(--grau);text-align:center;margin:12px 0 0">Kostenlos &amp; unverbindlich. Erst wenn Sie danach bestellen, entstehen Kosten (Einzelbewerbung <span data-nach="39">30</span> € oder Paket mit 15 Bewerbungen für <span data-nach="299 €">199 € statt 299 €</span>, inkl. MwSt.).</p>
       </form>
       <div class="danke" id="danke">
         <div class="gross">✅</div>
@@ -202,7 +202,7 @@
   <div class="wrap" style="max-width:820px">
     <h2>Häufige Fragen</h2>
     <details><summary>Was ist die Gratis-Testbewerbung?</summary><p>Aus Ihrem Lebenslauf erstellen wir kostenlos eine Beispielbewerbung: Deckblatt, Motivationsschreiben und Lebenslauf im Schweizer Format – mit Ihrem Namen und Ihrer Erfahrung. Sie ist ein Beispiel ohne echte Firma, mit MUSTER-Wasserzeichen – nicht für den Versand geeignet, nur um zu sehen, wie es funktioniert. Echte, passende offene Stellen suchen wir bei der Einzelbewerbung und im Paket. Pro Person gibt es eine Testbewerbung.</p></details>
-    <details><summary>Was kostet das genau?</summary><p>Das Bewerbungspaket kostet einmalig 299 € inkl. MwSt. Bei Auftrag bis zum 31.12.2026 zahlen Sie nur unseren Einführungspreis von 199 € inkl. MwSt. Möchten Sie erst eine einzelne echte Bewerbung, kostet diese 30 € – den Betrag rechnen wir Ihnen voll an, wenn Sie danach das Paket bestellen. Die Testbewerbung vorher ist kostenlos. Bezahlt wird bequem im Kundenbereich per Kreditkarte, Apple Pay, Sofortüberweisung oder Überweisung. Es gibt keine Provision, keine Abo-Kosten und keine Zahlung an uns, wenn Sie später eine Stelle bekommen.</p></details>
+    <details><summary>Was kostet das genau?</summary><p>Das Bewerbungspaket kostet einmalig 299 € inkl. MwSt.<span data-nur-aktion> Bei Auftrag bis zum 31.12.2026 zahlen Sie nur unseren Einführungspreis von 199 € inkl. MwSt.</span> Möchten Sie erst eine einzelne echte Bewerbung, kostet diese <span data-nach="39">30</span> € – den Betrag rechnen wir Ihnen voll an, wenn Sie danach das Paket bestellen. Die Testbewerbung vorher ist kostenlos. Bezahlt wird bequem im Kundenbereich per Kreditkarte, Apple Pay, Sofortüberweisung oder Überweisung. Es gibt keine Provision, keine Abo-Kosten und keine Zahlung an uns, wenn Sie später eine Stelle bekommen.</p></details>
     <details><summary>Garantieren Sie mir einen Job?</summary><p>Nein – und das kann auch niemand seriös versprechen. Ob Sie eingestellt werden, entscheidet der Arbeitgeber. Wir sorgen für professionelle Unterlagen und passende Bewerbungen, damit Ihre Chancen so gut wie möglich sind.</p></details>
     <details><summary>Für welche Berufe lohnt sich das?</summary><p>Besonders gefragt sind in der Schweiz Fachkräfte mit abgeschlossener Ausbildung, z. B. in Handwerk, Technik, Industrie, Logistik, Pflege und Gesundheit. Mit der kostenlosen Testbewerbung sehen Sie selbst, wie es in Ihrem Beruf aussieht.</p></details>
     <details><summary>Muss ich in die Schweiz ziehen?</summary><p>Nein. Viele arbeiten als Grenzgänger: Sie wohnen weiter in Deutschland und pendeln täglich in die Schweiz. Sie können aber auch einen Umzug planen – wir richten die Bewerbungen danach aus.</p></details>
@@ -235,7 +235,15 @@
   if (!LIVE && q.get("shop") === "1") SHOP_AKTIV = true;          // lokaler Testkauf
   var ECHT = LIVE || (location.hostname === "localhost" && q.get("echt") === "1");
   if (!ECHT) $("testmodus").style.display = "block";
-  var KAUF = { einzel:{ titel:"Einzelbewerbung bestellen", btn:"Zahlungspflichtig bestellen – 30 €" }, paket15:{ titel:"Bewerbungspaket bestellen", btn:"Zahlungspflichtig bestellen – 199 €" } };
+  // Einführungspreis 199 € bis 31.12.2026, ab 1.1.2027 (Mitternacht dt. Zeit) automatisch 299 € – Server (jobsprung_preis) stellt gleichzeitig um
+  var AKTION = Date.now() < Date.parse("2027-01-01T00:00:00+01:00");
+  if (!LIVE && q.get("preistest") === "2027") AKTION = false;   // lokale Vorschau des neuen Preises
+  var PAKET_PREIS = AKTION ? "199 €" : "299 €", PAKET_TXT = AKTION ? "199 € statt 299 €" : "299 €", EINZEL_PREIS = AKTION ? "30 €" : "39 €";
+  if (!AKTION){
+    document.querySelectorAll("[data-nur-aktion]").forEach(function(e){ e.parentNode.removeChild(e); });
+    document.querySelectorAll("[data-nach]").forEach(function(e){ e.textContent = e.getAttribute("data-nach"); });
+  }
+  var KAUF = { einzel:{ titel:"Einzelbewerbung bestellen", btn:"Zahlungspflichtig bestellen – " + EINZEL_PREIS }, paket15:{ titel:"Bewerbungspaket bestellen", btn:"Zahlungspflichtig bestellen – " + PAKET_PREIS } };
   function art(){ var r = document.querySelector('input[name="art"]:checked'); return r ? r.value : "test"; }
   function artZeigen(){
     var a = art(), k = KAUF[a];
@@ -244,7 +252,7 @@
     $("adrBox").style.display = k ? "block" : "none";
     $("send").textContent = k ? k.btn : "Gratis-Testbewerbung anfordern";
     $("formTitel").textContent = k ? k.titel : "Ihre Gratis-Testbewerbung anfordern";
-    $("formHinweis").textContent = k ? "Nach dem Hochladen geht es zur sicheren Zahlung (Kreditkarte, Apple Pay, Sofortüberweisung, Überweisung). Danach erstellen wir Ihre Bewerbungen automatisch – Zugang und Rechnung kommen per E-Mail. Preise inkl. 19 % MwSt." : "Kostenlos & unverbindlich. Erst wenn Sie danach bestellen, entstehen Kosten (Einzelbewerbung 30 € oder Paket mit 15 Bewerbungen für 199 € statt 299 €, inkl. MwSt.).";
+    $("formHinweis").textContent = k ? "Nach dem Hochladen geht es zur sicheren Zahlung (Kreditkarte, Apple Pay, Sofortüberweisung, Überweisung). Danach erstellen wir Ihre Bewerbungen automatisch – Zugang und Rechnung kommen per E-Mail. Preise inkl. 19 % MwSt." : "Kostenlos & unverbindlich. Erst wenn Sie danach bestellen, entstehen Kosten (Einzelbewerbung " + EINZEL_PREIS + " oder Paket mit 15 Bewerbungen für " + PAKET_TXT + ", inkl. MwSt.).";
   }
   if (SHOP_AKTIV){
     document.querySelectorAll(".kaufnur").forEach(function(e){ e.style.display = ""; });
