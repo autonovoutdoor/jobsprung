@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ihre Bewerbungen für die Schweiz – Unterlagen hochladen | JobSprung Schweiz</title>
+<link rel="stylesheet" href="style.css?v=20261217">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e3262f'/%3E%3Cpath d='M9 22 L16 10 L23 22' stroke='white' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  .kopfzeile{padding:26px 0 8px}
+  .kopfzeile h1{font-size:clamp(26px,5vw,36px);margin:0 0 8px}
+  .kopfzeile p{color:var(--grau);margin:0}
+  .paket{display:flex;gap:10px;align-items:flex-start;border:2px solid #dfe3e8;border-radius:10px;padding:12px 14px;cursor:pointer;background:#fff}
+  .feld label.paket{display:flex}
+  .paket input{width:18px;height:18px;flex:none;margin:3px 0 0;padding:0}
+  .paket ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--grau)}
+  .paket s{color:var(--grau);font-weight:400;font-size:13px;margin-right:4px}
+  .paket .pk{flex:1;display:block;min-width:0}
+  .paket .titel{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .paket .pr{white-space:nowrap}
+  .paket .aktion-klein{display:block;font-size:12px;color:var(--rot);font-weight:600;margin-top:2px}
+</style>
+</head>
+<body>
+<div id="testmodus">Testmodus (lokale Vorschau) – es wird nichts gesendet.</div>
+
+<header>
+  <div class="wrap">
+    <span class="logo"><span class="zeichen">↗</span>JobSprung <small>Schweiz</small></span>
+  </div>
+</header>
+
+<section class="grau" id="anfrage" style="padding-top:10px">
+  <div class="wrap" style="max-width:760px">
+    <div class="kopfzeile">
+      <h1 id="hallo">Ihre Bewerbungen für die Schweiz</h1>
+      <p>Laden Sie hier Ihre Unterlagen hoch – den Rest übernehmen wir. In der Regel ist alles innerhalb von 48 Stunden nach Zahlungseingang fertig.</p>
+    </div>
+    <div class="formbox" id="wrap">
+      <form id="form" novalidate>
+        <div class="feld"><label>Was möchten Sie?</label>
+          <div style="display:grid;gap:8px">
+            <label class="paket wahl"><input type="radio" name="art" value="paket15" checked><span class="pk"><span class="titel"><b>Bewerbungspaket – 15 Bewerbungen</b><b class="pr"><s>299 €</s>199 €</b></span>
+              <span class="aktion-klein">Einführungspreis bis 31.12.2026</span>
+              <ul><li>Lebenslauf im Schweizer Format</li><li>15 passende Betriebe in der Schweiz für Sie recherchiert</li><li>15 fertige Bewerbungen mit eigenem Motivationsschreiben</li><li>Versand mit einem Klick, auch vom Handy</li></ul></span></label>
+            <label class="paket wahl"><input type="radio" name="art" value="einzel"><span class="pk"><span class="titel"><b>Einzelbewerbung</b><b class="pr">30 €</b></span>
+              <span style="display:block;font-size:13px;color:var(--grau)">1 echte Bewerbung bei einem passenden Betrieb – wird beim Paket voll angerechnet</span></span></label>
+          </div>
+        </div>
+
+        <div class="reihe">
+          <div class="feld"><label for="fVor">Vorname <i>*</i></label><input id="fVor" autocomplete="given-name"></div>
+          <div class="feld"><label for="fNach">Nachname <i>*</i></label><input id="fNach" autocomplete="family-name"></div>
+        </div>
+        <div class="reihe">
+          <div class="feld"><label for="fMail">E-Mail <i>*</i></label><input id="fMail" type="email" autocomplete="email"></div>
+          <div class="feld"><label for="fTel">Telefon / WhatsApp <span style="font-weight:400;color:var(--grau)">(optional)</span></label><input id="fTel" type="tel" autocomplete="tel"></div>
+        </div>
+
+        <div class="feld" id="cvFeld"><label>Ihr Lebenslauf <i>*</i></label>
+          <label class="upload" for="fCv">
+            <strong>📎 Datei auswählen</strong><br>
+            <span style="font-size:14px;color:var(--grau)">PDF, Word oder Foto – max. 10 MB</span>
+            <div class="datei" id="cvName"></div>
+            <input id="fCv" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg,image/png">
+          </label>
+        </div>
+
+        <div class="reihe">
+          <div class="feld"><label>Zeugnisse &amp; Diplome <span style="font-weight:400;color:var(--grau)">(optional)</span></label>
+            <label class="upload" for="fZeug" style="padding:14px">
+              <strong>📎 Dateien auswählen</strong><br>
+              <span style="font-size:13px;color:var(--grau)">mehrere möglich – PDF oder Foto</span>
+              <div class="datei" id="zeugName"></div>
+              <input id="fZeug" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
+            </label></div>
+          <div class="feld"><label>Bewerbungsfoto <span style="font-weight:400;color:var(--grau)">(optional)</span></label>
+            <label class="upload" for="fFoto" style="padding:14px">
+              <strong>🖼️ Foto auswählen</strong><br>
+              <span style="font-size:13px;color:var(--grau)">JPG oder PNG</span>
+              <div class="datei" id="fotoName"></div>
+              <input id="fFoto" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+            </label></div>
+        </div>
+
+        <div class="reihe">
+          <div class="feld"><label for="fBeruf">Wunschjob <span style="font-weight:400;color:var(--grau)">(optional)</span></label><input id="fBeruf" placeholder="leer = Ihr Beruf laut Lebenslauf"></div>
+          <div class="feld"><label for="fRegion">Wunschregion in der Schweiz <span style="font-weight:400;color:var(--grau)">(optional)</span></label><input id="fRegion" placeholder="z. B. Basel, Zürich, Thurgau"></div>
+        </div>
+        <div class="feld"><label for="fMsg">Was sollen wir noch wissen? <span style="font-weight:400;color:var(--grau)">(optional)</span></label><textarea id="fMsg" rows="3" placeholder="z. B. ab wann Sie starten können, Führerscheinklassen, Pendeln oder Umzug"></textarea></div>
+
+        <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div id="adrBox" style="margin:4px 0 10px;padding:14px;border-radius:10px;background:#fff;border:1.5px solid #dfe3e8">
+          <div style="font-weight:700;margin-bottom:8px">Rechnungsadresse</div>
+          <div class="feld" style="margin-bottom:6px"><label for="fStr">Strasse und Hausnummer <i>*</i></label><input id="fStr" autocomplete="street-address"></div>
+          <div class="reihe adr">
+            <div class="feld"><label for="fPlz">PLZ <i>*</i></label><input id="fPlz" autocomplete="postal-code" inputmode="numeric"></div>
+            <div class="feld"><label for="fOrt">Ort <i>*</i></label><input id="fOrt" autocomplete="address-level2"></div>
+            <div class="feld"><label for="fLand">Land <i>*</i></label><select id="fLand" autocomplete="country"><option value="DE">Deutschland</option><option value="CH">Schweiz</option><option value="AT">Österreich</option></select></div>
+          </div>
+        </div>
+
+        <label class="check" id="okBox"><input type="checkbox" id="fOk"> <span>Ich bin einverstanden, dass meine Angaben und mein Lebenslauf zur Erstellung meiner Bewerbungen gespeichert und – auch mithilfe von KI-Software – verarbeitet werden. Details in der <a href="datenschutz.html" target="_blank">Datenschutzerklärung</a>. <i style="color:var(--rot);font-style:normal">*</i></span></label>
+        <label class="check" id="widBox"><input type="checkbox" id="fWid"> <span>Ich verlange ausdrücklich, dass JobSprung Schweiz vor Ablauf der Widerrufsfrist mit der Leistung beginnt. Mir ist bekannt, dass ich mein Widerrufsrecht bei vollständiger Vertragserfüllung verliere. Es gelten die <a href="agb.html" target="_blank">AGB &amp; Widerrufsbelehrung</a>. <i style="color:var(--rot);font-style:normal">*</i></span></label>
+        <label class="check"><input type="checkbox" id="fVers"> <span>Optional: Ich möchte, dass meine Kontaktdaten an einen Versicherungsfachmann für Grenzgänger weitergegeben werden, der sich bei mir meldet.</span></label>
+        <div class="fehlerbox" id="err"></div>
+        <button class="btn" id="send" type="submit">Zahlungspflichtig bestellen – 199 €</button>
+        <p style="font-size:13px;color:var(--grau);text-align:center;margin:12px 0 0">Nach dem Hochladen geht es zur sicheren Zahlung (Kreditkarte, Apple Pay, Sofortüberweisung, Überweisung). Danach erstellen wir Ihre Bewerbungen automatisch – Zugang und Rechnung kommen per E-Mail. Preise inkl. 19 % MwSt. Kein Abo, keine Provision.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><strong style="color:#fff">JobSprung Schweiz</strong><br>Bewerbungsservice für Jobs in der Schweiz<br><a href="mailto:info@jobsprung-schweiz.de">info@jobsprung-schweiz.de</a> · +49 156 79818872</div>
+    <div><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB &amp; Widerruf</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Eigene Bestell-Seite für die Angebots-Mail (21.12.2026): nur Einzel/Paket, KEINE Gratis-Testbewerbung, nicht verlinkt.
+  // Link: bestellen.html?t=<nachreich_token>  (Token = geheim, nur für die persönliche Begrüssung)
+  var LIVE = /(^|\.)jobsprung-schweiz\.de$/.test(location.hostname);
+  var SUPA_URL = "https://nrpwbbepwuauikqpcvxz.supabase.co";
+  var SUPA_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5ycHdiYmVwd3VhdWlrcXBjdnh6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYyMTA3NDIsImV4cCI6MjEwMTc4Njc0Mn0.1ds84MnzcWvSTH4XkTZuGuvU6Uc9XZKiAJzWPOYimjQ";
+  var BUCKET = "jobsprung-cv";
+  var $ = function(id){ return document.getElementById(id); };
+  var q; try{ q = new URLSearchParams(location.search); }catch(e){ q = { get:function(){ return null; } }; }
+  var UTM = { source:q.get("utm_source")||"angebot-mail", campaign:q.get("utm_campaign")||"js-angebot", content:q.get("utm_content")||"" };
+  var ECHT = LIVE || (location.hostname === "localhost" && q.get("echt") === "1");
+  if (!ECHT) $("testmodus").style.display = "block";
+  var H = { "apikey":SUPA_ANON, "Authorization":"Bearer " + SUPA_ANON };
+  function rpc(name, body){ return fetch(SUPA_URL + "/rest/v1/rpc/" + name, { method:"POST", keepalive:true, headers:Object.assign({ "Content-Type":"application/json" }, H), body:JSON.stringify(body) }); }
+  var SID = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+  function track(schritt){
+    if (!LIVE){ console.log("[Test] Schritt:", schritt); return; }
+    try{ rpc("funnel_event", { p_session:SID, p_schritt:"jb-" + schritt, p_quelle:UTM.source, p_kampagne:UTM.campaign, p_produkt:"jobsprung", p_mobil:matchMedia("(max-width: 700px)").matches }).catch(function(){}); }catch(e){}
+  }
+  track("geladen");
+
+  // Persönliche Begrüssung (nur Vorname, über geheimen Token)
+  var T = q.get("t");
+  if (T && /^[0-9a-f-]{36}$/i.test(T) && ECHT){
+    rpc("jobsprung_cv_info", { p_token:T }).then(function(r){ return r.json(); }).then(function(j){
+      if (j && j.ok && j.vorname){
+        var vn = String(j.vorname).trim();
+        if (vn === vn.toUpperCase()) vn = vn.charAt(0) + vn.slice(1).toLowerCase();
+        $("hallo").textContent = "Guten Tag " + vn + " – Ihre Bewerbungen für die Schweiz";
+        if (!$("fVor").value && vn.indexOf(" ") < 0) $("fVor").value = vn;
+      }
+    }).catch(function(){});
+  }
+
+  var BTN = { paket15:"Zahlungspflichtig bestellen – 199 €", einzel:"Zahlungspflichtig bestellen – 30 €" };
+  function art(){ var r = document.querySelector('input[name="art"]:checked'); return r ? r.value : "paket15"; }
+  function artZeigen(){
+    document.querySelectorAll("label.wahl").forEach(function(l){ l.style.borderColor = l.querySelector("input").checked ? "var(--rot)" : "#dfe3e8"; });
+    $("send").textContent = BTN[art()];
+  }
+  document.querySelectorAll('input[name="art"]').forEach(function(r){ r.addEventListener("change", function(){ artZeigen(); track("wahl-" + art()); }); });
+  artZeigen();
+
+  var gestartet = false;
+  $("form").addEventListener("input", function(){ if (!gestartet){ gestartet = true; track("formular-start"); } });
+
+  var MAX = 10 * 1024 * 1024;
+  $("fCv").addEventListener("change", function(){
+    var f = this.files[0];
+    if (!f){ $("cvName").textContent = ""; return; }
+    if (f.size > MAX){ $("cvName").style.color = "var(--rot)"; $("cvName").textContent = "Datei zu groß (max. 10 MB)"; this.value = ""; return; }
+    $("cvName").style.color = ""; $("cvName").textContent = "✓ " + f.name;
+    $("cvFeld").classList.remove("fehlt"); track("cv-gewaehlt");
+  });
+  $("fZeug").addEventListener("change", function(){
+    var ok = [].filter.call(this.files, function(f){ return f.size <= MAX; }).slice(0, 10);
+    $("zeugName").style.color = ok.length < this.files.length ? "var(--rot)" : "";
+    $("zeugName").textContent = ok.length ? "✓ " + ok.length + " Datei(en)" + (ok.length < this.files.length ? " (zu große/zu viele weggelassen)" : "") : "";
+  });
+  $("fFoto").addEventListener("change", function(){
+    var f = this.files[0];
+    if (f && f.size > MAX){ $("fotoName").style.color = "var(--rot)"; $("fotoName").textContent = "Datei zu groß (max. 10 MB)"; this.value = ""; return; }
+    $("fotoName").style.color = ""; $("fotoName").textContent = f ? "✓ " + f.name : "";
+  });
+  ["fVor","fNach","fMail","fStr","fPlz","fOrt"].forEach(function(id){ $(id).addEventListener("input", function(){ $(id).closest(".feld").classList.remove("fehlt"); }); });
+  $("fOk").addEventListener("change", function(){ $("okBox").classList.remove("fehlt"); });
+  $("fWid").addEventListener("change", function(){ $("widBox").classList.remove("fehlt"); });
+
+  function uuid(){ return (crypto.randomUUID ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2))); }
+  function sauber(n){ return n.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9._-]+/g, "_").slice(-80); }
+  function fehler(t){ $("err").textContent = t; $("err").style.display = "block"; }
+
+  $("form").addEventListener("submit", async function(ev){
+    ev.preventDefault();
+    var v = function(id){ return $(id).value.trim(); };
+    var d = { vorname:v("fVor"), nachname:v("fNach"), email:v("fMail"), telefon:v("fTel"), wohnort:"", wunschberuf:v("fBeruf"),
+      wunschregion:v("fRegion"), modell:"", ab_wann:"", nachricht:v("fMsg"), cv_spaeter:false, versicherung_ok:$("fVers").checked };
+    var datei = $("fCv").files[0];
+    var adresse = { strasse:v("fStr"), plz:v("fPlz"), ort:v("fOrt"), land:$("fLand").value };
+    var fehlt = [];
+    [["fVor", !!d.vorname, "Vorname"], ["fNach", !!d.nachname, "Nachname"], ["fMail", /.+@.+\..+/.test(d.email), "E-Mail"],
+     ["fStr", adresse.strasse.length >= 3, "Strasse"], ["fPlz", adresse.plz.length >= 4, "PLZ"], ["fOrt", adresse.ort.length >= 2, "Ort"]]
+      .forEach(function(f){ $(f[0]).closest(".feld").classList.toggle("fehlt", !f[1]); if (!f[1]) fehlt.push(f[2]); });
+    $("cvFeld").classList.toggle("fehlt", !datei); if (!datei) fehlt.push("Lebenslauf");
+    var ok = $("fOk").checked, wid = $("fWid").checked;
+    $("okBox").classList.toggle("fehlt", !ok); $("widBox").classList.toggle("fehlt", !wid);
+    if (fehlt.length || !ok || !wid){
+      fehler((fehlt.length ? "Bitte noch ausfüllen: " + fehlt.join(", ") + "." : "") + (!ok ? " Bitte das Häkchen beim Datenschutz setzen." : "") + (!wid ? " Bitte den Hinweis zum Widerrufsrecht bestätigen." : ""));
+      track("formular-unvollstaendig");
+      try{ document.querySelector(".fehlt").scrollIntoView({ behavior:"smooth", block:"center" }); }catch(e){}
+      return;
+    }
+    $("err").style.display = "none";
+    if ($("hp").value) return;
+    var btn = $("send"); btn.disabled = true; btn.textContent = "Lebenslauf wird hochgeladen …";
+    track("absenden");
+    if (!ECHT){ console.log("[Test] Bestellung NICHT gesendet:", art(), d, adresse, datei.name); setTimeout(function(){ btn.textContent = "Testmodus – nichts gesendet"; }, 500); return; }
+
+    var ordner = uuid();
+    async function hoch(f, name){
+      var pf = ordner + "/" + name;
+      try{
+        var r = await fetch(SUPA_URL + "/storage/v1/object/" + BUCKET + "/" + pf, { method:"POST", headers:Object.assign({ "Content-Type":f.type || "application/octet-stream", "x-upsert":"false" }, H), body:f });
+        return r.ok ? pf : (track("upload-fehler-" + r.status), null);
+      }catch(e){ track("upload-fehler-netz"); return null; }
+    }
+    var cvPfad = await hoch(datei, sauber(datei.name || "lebenslauf"));
+    if (!cvPfad){ fehler("Der Lebenslauf konnte nicht hochgeladen werden. Bitte versuchen Sie es erneut oder schreiben Sie uns an info@jobsprung-schweiz.de."); btn.disabled = false; artZeigen(); return; }
+    d.unterlagen = [];
+    var zf = [].filter.call($("fZeug").files, function(f){ return f.size <= MAX; }).slice(0, 10);
+    for (var i = 0; i < zf.length; i++){ btn.textContent = "Unterlagen werden hochgeladen (" + (i + 1) + "/" + zf.length + ") …"; var zp = await hoch(zf[i], "zeugnis_" + String(i + 1).padStart(2, "0") + "_" + sauber(zf[i].name)); if (zp) d.unterlagen.push({ pfad:zp, art:"zeugnis" }); }
+    var ff = $("fFoto").files[0];
+    if (ff && ff.size <= MAX){ var fp = await hoch(ff, "foto_" + sauber(ff.name)); if (fp) d.unterlagen.push({ pfad:fp, art:"foto" }); }
+    d.cv_pfad = cvPfad; d.kauf = art();
+    d.utm_source = UTM.source; d.utm_campaign = UTM.campaign; d.utm_content = UTM.content; d.landing = location.pathname;
+
+    var anfrageId = null;
+    try{ await rpc("jobsprung_submit", { p:d }).then(async function(r){ track(r.ok ? "db-ok" : "db-fehler-" + r.status); if (r.ok) anfrageId = await r.json(); }); }catch(e){ track("db-fehler-netz"); }
+    btn.textContent = "Weiter zur Zahlung …";
+    try{
+      var j = await fetch(SUPA_URL + "/functions/v1/jobsprung-agent?aktion=direkt", { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ anfrage:anfrageId, zustimmung:true, adresse:adresse }) }).then(function(r){ return r.json(); });
+      if (j.url){ track("zur-zahlung-" + d.kauf); location.href = j.url; return; }
+      throw new Error(j.fehler || "Fehler");
+    }catch(e){
+      track("zahlung-fehler");
+      fehler((e.message && e.message !== "Failed to fetch" ? e.message : "Die Zahlung konnte nicht gestartet werden.") + " Ihre Unterlagen sind angekommen – wir melden uns bei Ihnen.");
+      btn.disabled = false; artZeigen();
+    }
+  });
+})();
+</script>
+</body>
+</html>
