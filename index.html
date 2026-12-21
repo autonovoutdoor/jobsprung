@@ -241,15 +241,15 @@
     document.querySelectorAll("[data-nach]").forEach(function(e){ e.textContent = e.getAttribute("data-nach"); });
   }
   var KAUF = { einzel:{ titel:"Einzelbewerbung bestellen", btn:"Zahlungspflichtig bestellen – " + EINZEL_PREIS }, paket15:{ titel:"Bewerbungspaket bestellen", btn:"Zahlungspflichtig bestellen – " + PAKET_PREIS } };
-  // Seit 21.12.2026 (Ivan): keine Gratis-Testbewerbung mehr auf der Startseite – nur Einzelbewerbung oder Paket
+  // Seit 21.12.2026 (Ivan): Startseite nur noch Einzelbewerbung oder Paket (kein Gratis-Test mehr)
   function art(){ var r = document.querySelector('input[name="art"]:checked'); return r ? r.value : "paket15"; }
   function artZeigen(){
     var a = art(), k = KAUF[a];
     document.querySelectorAll("label.wahl").forEach(function(l){ l.style.borderColor = l.querySelector("input").checked ? "var(--rot)" : "#dfe3e8"; });
     $("widBox").style.display = k ? "flex" : "none";
     $("adrBox").style.display = k ? "block" : "none";
-    $("send").textContent = k ? k.btn : "Gratis-Testbewerbung anfordern";
-    $("formTitel").textContent = k ? k.titel : "Ihre Gratis-Testbewerbung anfordern";
+    $("send").textContent = k ? k.btn : "Zahlungspflichtig bestellen";
+    $("formTitel").textContent = k ? k.titel : "Bewerbungen bestellen";
     $("formHinweis").textContent = k ? "Nach dem Hochladen geht es zur sicheren Zahlung (Kreditkarte, Apple Pay, Sofortüberweisung, Überweisung). Danach erstellen wir Ihre Bewerbungen automatisch – Zugang und Rechnung kommen per E-Mail. Preise inkl. 19 % MwSt." : "Kostenlos & unverbindlich. Erst wenn Sie danach bestellen, entstehen Kosten (Einzelbewerbung " + EINZEL_PREIS + " oder Paket mit 15 Bewerbungen für " + PAKET_TXT + ", inkl. MwSt.).";
   }
   if (SHOP_AKTIV){
