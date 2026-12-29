@@ -158,8 +158,9 @@
             <div class="feld"><label for="fNach">Nachname</label><input id="fNach" autocomplete="family-name"></div>
           </div>
           <div class="feld"><label for="fMail">E-Mail-Adresse</label><input id="fMail" type="email" autocomplete="email"></div>
+          <div class="feld"><label for="fTel">Telefon / WhatsApp</label><input id="fTel" type="tel" autocomplete="tel" placeholder="z. B. 0151 …"></div>
           <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <label class="check" id="okBox"><input type="checkbox" id="fOk"> <span>Ich bin einverstanden, dass JobSprung Schweiz mir das Ergebnis, den Ratgeber und Informationen zu seinem Bewerbungsservice per E-Mail schickt. Abmeldung jederzeit möglich – <a href="datenschutz.html" target="_blank">Datenschutz</a>.</span></label>
+          <label class="check" id="okBox"><input type="checkbox" id="fOk"> <span>Ich bin einverstanden, dass JobSprung Schweiz mir das Ergebnis und den Ratgeber per E-Mail schickt und mich per E-Mail und Telefon zu seinen Angeboten rund um den Job in der Schweiz kontaktiert. Widerruf jederzeit möglich – <a href="datenschutz.html" target="_blank">Datenschutz</a>.</span></label>
           <div class="fehlerbox" id="err"></div>
           <button class="btn" id="send" type="submit">Ergebnis anzeigen →</button>
           <p class="lr-sicher">🔒 Kostenlos, kein Abo. Wir geben Ihre Daten nicht weiter.</p>
@@ -322,15 +323,15 @@
   // ---------- Freischalten ----------
   var gestartet = false;
   $("form").addEventListener("input", function(){ if (!gestartet){ gestartet = true; track("formular-start"); } });
-  ["fVor","fNach","fMail"].forEach(function(id){ $(id).addEventListener("input", function(){ $(id).closest(".feld").classList.remove("fehlt"); }); });
+  ["fVor","fNach","fMail","fTel"].forEach(function(id){ $(id).addEventListener("input", function(){ $(id).closest(".feld").classList.remove("fehlt"); }); });
   $("fOk").addEventListener("change", function(){ $("okBox").classList.remove("fehlt"); });
 
   $("form").addEventListener("submit", async function(ev){
     ev.preventDefault();
     var v = function(id){ return $(id).value.trim(); };
-    var d = { vorname:v("fVor"), nachname:v("fNach"), email:v("fMail") };
-    var N = { fVor:"Vorname", fNach:"Nachname", fMail:"E-Mail" }, fehlt = [];
-    [["fVor", d.vorname.length >= 2], ["fNach", d.nachname.length >= 2], ["fMail", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)]]
+    var d = { vorname:v("fVor"), nachname:v("fNach"), email:v("fMail"), telefon:v("fTel") };
+    var N = { fVor:"Vorname", fNach:"Nachname", fMail:"E-Mail", fTel:"Telefon" }, fehlt = [];
+    [["fVor", d.vorname.length >= 2], ["fNach", d.nachname.length >= 2], ["fMail", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)], ["fTel", d.telefon.replace(/\D/g, "").length >= 7]]
       .forEach(function(f){ $(f[0]).closest(".feld").classList.toggle("fehlt", !f[1]); if (!f[1]) fehlt.push(N[f[0]]); });
     var ok = $("fOk").checked; $("okBox").classList.toggle("fehlt", !ok);
     if (fehlt.length || !ok){
