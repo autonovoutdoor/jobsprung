@@ -126,7 +126,6 @@
         <div class="feld"><label for="fKirche">Kirchensteuer</label>
           <select id="fKirche"><option value="0">nein</option><option value="0.08">ja (BW/Bayern 8 %)</option><option value="0.09">ja (andere 9 %)</option></select></div>
       </div>
-      <div class="feld"><label for="fKv">Krankenversicherung pro Monat in € <span style="font-weight:400;color:var(--grau)">(optional)</span></label><input id="fKv" inputmode="numeric" placeholder="falls schon bekannt, z. B. 450"></div>
       <p class="lr-hinweis">* verheiratet: gerechnet mit Ehegattensplitting, Partner ohne eigenes Einkommen. Kurs: 1 CHF = <span id="kursTxt"></span> € (EZB-Referenzkurs vom 23.12.2026).</p>
     </div>
 
@@ -144,11 +143,10 @@
         <div class="lr-zeile"><span>Quellensteuer Schweiz 4,5 %</span><span id="zQst"></span></div>
         <div class="lr-zeile"><span>Deutsche Einkommensteuer*</span><span id="zEst"></span></div>
         <div class="lr-zeile sub" id="zKiRow"><span>davon Soli + Kirchensteuer</span><span id="zKi"></span></div>
-        <div class="lr-zeile" id="zKvRow"><span>Krankenversicherung</span><span id="zKv"></span></div>
+        <div class="lr-zeile"><span>Krankenversicherung</span><span>–</span></div>
         <div class="lr-zeile sum"><span>Netto pro Jahr</span><span id="zNetto"></span></div>
-        <div class="lr-info" id="kvHinweis">⚠️ <b>Noch ohne Krankenversicherung:</b> Grenzgänger zahlen sie selbst – Sie können zwischen einer Schweizer und einer deutschen Krankenversicherung wählen.</div>
+        <div class="lr-info">ℹ️ <b>Krankenversicherung:</b> Als Grenzgänger versichern Sie sich selbst. Die Kosten hängen von Ihrer Situation ab – ein individuelles Angebot erhalten Sie auf Wunsch über unseren Versicherungspartner.</div>
         <div class="lr-danke" id="danke">✅ <b>Ergebnis freigeschaltet!</b> Eine Zusammenfassung und unseren Grenzgänger-Ratgeber 2027 (PDF) schicken wir Ihnen gleich an <span id="dankeMail"></span>.</div>
-        <div class="lr-weiter" id="weiter"><a class="btn" href="index.html?utm_source=lohnrechner&amp;utm_campaign=js-lohnrechner" data-cta="ergebnis-job">Jetzt den passenden Job in der Schweiz finden →</a></div>
       </div>
 
       <div class="lr-tor" id="tor">
@@ -169,7 +167,7 @@
       </div>
     </div>
   </div>
-  <p class="lr-quelle">* Unverbindliche Schätzung, keine Steuer- oder Rechtsberatung. Schweiz: Werte 2027 (AHV/IV/EO, ALV bis CHF 148'200, BVG-Mindestvorsorge, Quellensteuer 4,5 % nach DBA). Deutschland: Einkommensteuertarif 2026 (§ 32a EStG, der Tarif 2027 ist noch nicht beschlossen), Fahrtkosten 0,38 €/km bei 220 Arbeitstagen, Schweizer Vorsorgebeiträge als Sonderausgaben, Quellensteuer angerechnet. Nicht berücksichtigt: Kinder, Krankentaggeld, Pensionskassen mit höheren Beiträgen, weitere Abzüge. Ihre tatsächlichen Abzüge können abweichen.</p>
+  <p class="lr-quelle">* Unverbindliche Schätzung, keine Steuer- oder Rechtsberatung. Schweiz: Werte 2027 (AHV/IV/EO, ALV bis CHF 148'200, BVG-Mindestvorsorge, Quellensteuer 4,5 % nach DBA). Deutschland: Einkommensteuertarif 2026 (§ 32a EStG, der Tarif 2027 ist noch nicht beschlossen), Fahrtkosten 0,38 €/km bei 220 Arbeitstagen, Schweizer Vorsorgebeiträge als Sonderausgaben, Quellensteuer angerechnet. Nicht berücksichtigt: Krankenversicherung, Kinder, Krankentaggeld, Pensionskassen mit höheren Beiträgen, weitere Abzüge. Ihre tatsächlichen Abzüge können abweichen.</p>
 </div>
 
 <section>
@@ -195,7 +193,7 @@
         <li>Fertige Bewerbungen mit eigenem Motivationsschreiben für jeden Betrieb</li>
         <li>Versand mit einem Klick – auch vom Handy</li>
       </ul>
-      <a class="btn" href="index.html?utm_source=lohnrechner&amp;utm_campaign=js-lohnrechner" data-cta="job">So funktioniert JobSprung</a>
+      <a class="btn" href="#rechner" data-cta="job">Jetzt Netto berechnen</a>
     </div>
     <div class="karte"><div class="ic">📍</div><h3>Direkt an der Grenze</h3><p>JobSprung Schweiz sitzt in Waldshut-Tiengen, direkt an der Schweizer Grenze – wir kennen den Weg in den Schweizer Job aus erster Hand.</p></div>
   </div>
@@ -206,7 +204,7 @@
     <h2 style="text-align:center">Häufige Fragen</h2>
     <details><summary>Wer gilt als Grenzgänger?</summary><p>Wer in Deutschland wohnt, in der Schweiz arbeitet und in der Regel jeden Arbeitstag nach Hause zurückkehrt. Für die Arbeitserlaubnis (Ausweis G) reicht als EU-Bürger die Rückkehr mindestens einmal pro Woche – den Ausweis beantragt in der Regel Ihr Arbeitgeber.</p></details>
     <details><summary>Was ist die 60-Tage-Regel?</summary><p>Übernachten Sie an mehr als 60 Arbeitstagen im Jahr beruflich bedingt nicht zu Hause, verlieren Sie den steuerlichen Grenzgänger-Status. Dann wird der Lohn in der Schweiz besteuert statt mit 4,5 % Quellensteuer.</p></details>
-    <details><summary>Warum ist die Krankenversicherung nicht automatisch dabei?</summary><p>Grenzgänger müssen sich selbst versichern und haben die Wahl zwischen einer Schweizer Krankenversicherung und einer deutschen. Die Wahl müssen Sie innerhalb von 3 Monaten nach Arbeitsbeginn treffen. Die Kosten hängen stark von Ihrer Wahl und Ihrem Einkommen ab – deshalb können Sie den Betrag oben selbst eintragen.</p></details>
+    <details><summary>Warum ist die Krankenversicherung nicht automatisch dabei?</summary><p>Grenzgänger müssen sich selbst versichern und haben die Wahl zwischen einer Schweizer Krankenversicherung und einer deutschen. Die Wahl müssen Sie innerhalb von 3 Monaten nach Arbeitsbeginn treffen. Die Kosten hängen stark von Ihrer Wahl und Ihrer Situation ab – deshalb ist sie im Ergebnis nicht enthalten. Ein individuelles Angebot erhalten Sie auf Wunsch über unseren Versicherungspartner.</p></details>
     <details><summary>Warum rechnet der Rechner mit Euro?</summary><p>Weil Ihr Lohn in Deutschland in Euro versteuert wird und Sie Ihre Ausgaben meist in Euro haben. Der Rechner nutzt einen festen Kurs (EZB-Referenzkurs). Steigt oder fällt der Franken, ändert sich Ihr Netto in Euro.</p></details>
     <details><summary>Wie genau ist das Ergebnis?</summary><p>Es ist eine gute Orientierung, aber keine Steuerberatung. Pensionskassen verlangen oft mehr als das gesetzliche Minimum, die Unfallversicherung schwankt je nach Betrieb, und persönliche Abzüge (Kinder, weitere Werbungskosten) sind nicht enthalten.</p></details>
     <p style="text-align:center;margin-top:28px"><a class="btn" href="#rechner" data-cta="faq">Jetzt Netto berechnen</a></p>
@@ -268,7 +266,7 @@
   }
 
   function rechne(){
-    var b = zahl($("fBrutto").value), alter = zahl($("fAlter").value), km = zahl($("fKm").value), kvM = zahl($("fKv").value);
+    var b = zahl($("fBrutto").value), alter = zahl($("fAlter").value), km = zahl($("fKm").value);
     var verh = $("fStand").value === "verh", kiSatz = parseFloat($("fKirche").value);
     var jahr = ZEIT === "monat" ? b * LOEHNE : b;
     // Schweiz (CHF)
@@ -280,17 +278,17 @@
     }
     var qst = jahr * CH.qst, sozial = ahv + alv + nbu + bvg;
     // Deutschland (EUR)
-    var bE = jahr * KURS, kvJ = kvM * 12;
+    var bE = jahr * KURS;
     var wk = Math.max(1230, km * 0.38 * 220);
     var basis = (ahv + bvg) * KURS;                                   // Altersvorsorge
-    var sonst = Math.max(kvJ, Math.min(kvJ + (alv + nbu) * KURS, 1900)); // sonstige Vorsorge
+    var sonst = Math.min((alv + nbu) * KURS, 1900);           // sonstige Vorsorge (ohne Krankenversicherung)
     var zve = bE - wk - basis - sonst - (verh ? 72 : 36);
     var st = verh ? 2 * est(zve / 2) : est(zve);
     var stNach = Math.max(0, st - qst * KURS);                        // Anrechnung Quellensteuer
     var nebensteuern = soli(stNach, verh) + stNach * kiSatz;
     var deTotal = stNach + nebensteuern;
-    var nettoE = bE - (sozial + qst) * KURS - deTotal - kvJ;
-    LETZT = { brutto_jahr_chf: Math.round(jahr), netto_jahr_eur: Math.round(nettoE), netto_monat_eur: Math.round(nettoE / 12), alter: alter, loehne: LOEHNE, stand: verh ? "verheiratet" : "ledig", kv_monat: kvM };
+    var nettoE = bE - (sozial + qst) * KURS - deTotal;
+    LETZT = { brutto_jahr_chf: Math.round(jahr), netto_jahr_eur: Math.round(nettoE), netto_monat_eur: Math.round(nettoE / 12), alter: alter, loehne: LOEHNE, stand: verh ? "verheiratet" : "ledig" };
     $("nMonat").textContent = eur(nettoE / 12);
     $("nMonatChf").textContent = "ca. " + chf(nettoE / 12 / KURS);
     $("zBrutto").textContent = chf(jahr) + " · " + eur(bE);
@@ -299,8 +297,6 @@
     $("zQst").textContent = minus(qst, chf);
     $("zEst").textContent = minus(deTotal, eur);
     $("zKiRow").style.display = nebensteuern > 0.5 ? "" : "none"; $("zKi").textContent = eur(nebensteuern);
-    $("zKvRow").style.display = kvJ > 0 ? "" : "none"; $("zKv").textContent = minus(kvJ, eur);
-    $("kvHinweis").style.display = kvJ > 0 ? "none" : "";
     $("zNetto").textContent = eur(nettoE);
   }
   function tabs(id, cb){
@@ -317,7 +313,7 @@
   });
   tabs("tabsLoehne", function(v){ LOEHNE = parseInt(v, 10); });
   var rechnerGenutzt = false;
-  ["fBrutto","fAlter","fKm","fKv","fStand","fKirche"].forEach(function(id){
+  ["fBrutto","fAlter","fKm","fStand","fKirche"].forEach(function(id){
     $(id).addEventListener("input", function(){ rechne(); if (!rechnerGenutzt){ rechnerGenutzt = true; track("rechner-start"); } });
     $(id).addEventListener("change", rechne);
   });
@@ -364,7 +360,7 @@
     OFFEN = true;
     $("box").classList.remove("lr-zu");
     $("dankeMail").textContent = $("fMail").value.trim();
-    $("danke").style.display = "block"; $("weiter").style.display = "block";
+    $("danke").style.display = "block";
     if (matchMedia("(max-width: 860px)").matches) $("ausgabe").scrollIntoView({ behavior:"smooth", block:"start" });
   }
 })();
