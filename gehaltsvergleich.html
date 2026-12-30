@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gehaltsvergleich Deutschland – Schweiz für Ihren Beruf | JobSprung Schweiz</title>
+<meta name="description" content="Was verdient Ihr Beruf in der Schweiz – und was in Deutschland? Kostenloser Gehaltsvergleich für alle 7 Schweizer Regionen aus den amtlichen Lohnstatistiken, per E-Mail.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Gehaltsvergleich Deutschland – Schweiz für Ihren Beruf">
+<meta property="og:description" content="Ihr Beruf in Deutschland und in allen 7 Regionen der Schweiz im direkten Vergleich – amtliche Zahlen, kostenlos per E-Mail.">
+<link rel="stylesheet" href="style.css?v=20261217">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e3262f'/%3E%3Cpath d='M9 22 L16 10 L23 22' stroke='white' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+.gv-hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:40px 0 120px}
+.gv-badge{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:30px;padding:5px 14px;font-size:14px;font-weight:700;margin-bottom:16px}
+.gv-hero h1{font-size:42px;line-height:1.12;margin:0 0 14px;letter-spacing:-.6px;max-width:800px}
+.gv-hero h1 span{color:#ff6b72}
+.gv-hero .lead{font-size:18.5px;opacity:.92;margin:0 0 18px;max-width:720px}
+.gv-liste{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px 26px}
+.gv-liste li{position:relative;padding-left:28px;font-size:16px}
+.gv-liste li:before{content:"✓";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:var(--rot);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.gv-box{margin-top:-90px;background:#fff;border-radius:20px;box-shadow:0 18px 44px rgba(20,33,61,.18);display:grid;grid-template-columns:1.05fr .95fr;overflow:hidden}
+.gv-ein{padding:26px 28px 22px}
+.gv-ein h2{font-size:22px;margin:0 0 4px}
+.gv-schritte{display:flex;gap:6px;margin:0 0 18px}
+.gv-schritte span{flex:1;height:6px;border-radius:4px;background:var(--linie)}
+.gv-schritte span.an{background:var(--rot)}
+.gv-stufe{display:none}
+.gv-stufe.an{display:block}
+.gv-stufe .titel{font-size:14px;font-weight:700;color:var(--grau);text-transform:uppercase;letter-spacing:.6px;margin:0 0 14px}
+.gv-ein .feld{margin-bottom:14px}
+.gv-ein .zwei{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gv-eur{position:relative}
+.gv-eur input{padding-left:40px}
+.gv-eur:before{content:"€";position:absolute;left:15px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--grau);font-size:16px}
+.gv-hinweis{font-size:13px;color:var(--grau);margin:4px 0 0}
+.gv-knoepfe{display:flex;gap:10px;align-items:center;margin-top:6px}
+.gv-knoepfe .btn{flex:1;font-size:17px;padding:14px}
+.gv-zurueck{background:none;border:0;color:var(--grau);font:inherit;font-size:15px;cursor:pointer;padding:10px 6px;text-decoration:underline}
+.gv-ein .check{font-size:12.5px;margin:6px 0 12px;line-height:1.45}
+.gv-sicher{font-size:12.5px;color:var(--grau);text-align:center;margin:8px 0 0}
+.gv-aus{background:var(--navy);color:#fff;padding:26px 26px 22px;position:relative}
+.gv-aus h2{color:#fff;font-size:15px;text-transform:uppercase;letter-spacing:.8px;opacity:.8;margin:0 0 4px}
+.gv-beruf{font-size:22px;font-weight:800;margin:0 0 14px;min-height:30px}
+.gv-zeile{display:grid;grid-template-columns:1fr 110px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:14.5px}
+.gv-zeile .name small{display:block;opacity:.6;font-size:12px}
+.gv-zeile .wert{font-weight:800;text-align:right;filter:blur(6px);user-select:none}
+.gv-balken{grid-column:1 / -1;height:7px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:-2px}
+.gv-balken i{display:block;height:100%;border-radius:4px;background:#ff6b72}
+.gv-zeile.de .gv-balken i{background:#9fb3d9}
+.gv-schloss{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);background:#fff;color:var(--navy);border-radius:14px;padding:14px 18px;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.35);width:78%;max-width:300px}
+.gv-schloss b{display:block;font-size:17px;margin-bottom:2px}
+.gv-schloss span{font-size:13.5px;color:var(--grau)}
+.gv-danke{display:none;padding:26px 28px}
+.gv-danke h2{font-size:24px;margin:0 0 10px}
+.gv-danke p{margin:0 0 12px;font-size:16px}
+.gv-danke .box{background:#e9f7ef;border:1px solid #bfe5cf;color:#14532d;border-radius:12px;padding:12px 14px;font-size:15px}
+.gv-quelle{font-size:13px;color:var(--grau);max-width:900px;margin:18px auto 0;text-align:center}
+.gv-faq details{background:#fff}
+.gv-mehr{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.gv-mehr ul{list-style:none;padding:0;margin:0 0 20px}
+.gv-mehr li{position:relative;padding-left:28px;margin:0 0 9px}
+.gv-mehr li:before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:800}
+@media (max-width:860px){
+  .gv-hero{padding:24px 0 100px}
+  .gv-hero h1{font-size:30px}
+  .gv-hero .lead{font-size:16.5px}
+  .gv-liste li{font-size:15px}
+  .gv-box{grid-template-columns:1fr;margin-top:-80px;border-radius:16px}
+  .gv-ein{padding:20px 18px 16px}
+  .gv-aus{padding:20px 18px 18px;order:-1}
+  .gv-aus .gv-zeile:nth-child(n+5){display:none}
+  .gv-beruf{font-size:19px;margin-bottom:8px}
+  .gv-schloss{top:62%;padding:10px 14px}
+  .gv-mehr{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="testmodus">Testmodus (lokale Vorschau) – Anfragen werden nicht gesendet.</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="zeichen">↗</span>JobSprung <small>Schweiz</small></a>
+    <a class="btn klein" href="#vergleich" data-cta="kopf">Gehalt vergleichen</a>
+  </div>
+</header>
+
+<section class="gv-hero" id="top">
+  <div class="wrap">
+    <div class="gv-badge">📊 Gehaltsvergleich Deutschland – Schweiz · amtliche Lohnstatistik</div>
+    <h1>Was verdient Ihr Beruf in der Schweiz – <span>und was in Deutschland?</span></h1>
+    <p class="lead">Geben Sie Ihren Beruf ein und erhalten Sie kostenlos Ihren persönlichen Gehaltsvergleich: Ihr Bundesland gegen alle 7 Regionen der Schweiz – passend zu Ihrem Abschluss und Ihrem Alter.</p>
+    <ul class="gv-liste">
+      <li><b>Amtliche Zahlen</b> – Bundesagentur für Arbeit &amp; Bundesamt für Statistik</li>
+      <li><b>Alle 7 Regionen</b> – von Zürich bis Tessin</li>
+      <li><b>Kostenlos</b> – per E-Mail</li>
+    </ul>
+  </div>
+</section>
+
+<div class="wrap" id="vergleich">
+  <div class="gv-box" id="box">
+    <div class="gv-ein" id="eingabe">
+      <h2>Ihr persönlicher Vergleich</h2>
+      <p class="gv-hinweis" style="margin:0 0 12px">3 kurze Schritte · kostenlos</p>
+      <div class="gv-schritte"><span class="an"></span><span></span><span></span></div>
+      <form id="form" novalidate>
+        <div class="gv-stufe an" data-stufe="1">
+          <p class="titel">1 · Ihr Beruf</p>
+          <div class="feld"><label for="fBeruf">Welchen Beruf üben Sie aus?</label>
+            <input id="fBeruf" list="berufeListe" autocomplete="organization-title" placeholder="z. B. Elektroniker, Pflegefachfrau, Lkw-Fahrer"></div>
+          <datalist id="berufeListe">
+            <option value="Elektroniker/in"><option value="Elektroinstallateur/in"><option value="Mechatroniker/in"><option value="Industriemechaniker/in"><option value="Zerspanungsmechaniker/in"><option value="Anlagenmechaniker/in SHK"><option value="Schreiner/in (Tischler/in)"><option value="Zimmerer/Zimmerin"><option value="Maurer/in"><option value="Maler/in und Lackierer/in"><option value="Dachdecker/in"><option value="Kfz-Mechatroniker/in"><option value="Berufskraftfahrer/in (Lkw)"><option value="Lagerlogistiker/in"><option value="Pflegefachfrau / Pflegefachmann"><option value="Altenpfleger/in"><option value="Medizinische/r Fachangestellte/r"><option value="Erzieher/in"><option value="Koch / Köchin"><option value="Kaufmann/-frau für Büromanagement"><option value="Industriekaufmann/-frau"><option value="Buchhalter/in"><option value="Softwareentwickler/in"><option value="IT-Systemadministrator/in"><option value="Bauingenieur/in"><option value="Maschinenbauingenieur/in"><option value="Verkäufer/in im Einzelhandel"><option value="Friseur/in">
+          </datalist>
+          <div class="feld"><label for="fAbschluss">Ihr höchster Abschluss</label>
+            <select id="fAbschluss">
+              <option value="">Bitte wählen …</option>
+              <option value="ohne">Ohne Berufsabschluss</option>
+              <option value="lehre">Abgeschlossene Berufsausbildung (Lehre)</option>
+              <option value="meister">Meister, Techniker, Fachwirt</option>
+              <option value="fh">Bachelor / Fachhochschule</option>
+              <option value="uni">Master / Diplom / Universität</option>
+            </select></div>
+          <div class="zwei">
+            <div class="feld"><label for="fErfahrung">Jahre im Beruf</label>
+              <select id="fErfahrung">
+                <option value="">Bitte wählen …</option>
+                <option value="0-2">unter 3 Jahre</option>
+                <option value="3-5">3–5 Jahre</option>
+                <option value="6-10">6–10 Jahre</option>
+                <option value="11-20">11–20 Jahre</option>
+                <option value="21+">über 20 Jahre</option>
+              </select></div>
+            <div class="feld"><label for="fAlter">Alter</label><input id="fAlter" inputmode="numeric" maxlength="2" placeholder="z. B. 34"></div>
+          </div>
+          <div class="gv-knoepfe"><button class="btn" type="button" data-weiter="2">Weiter →</button></div>
+        </div>
+
+        <div class="gv-stufe" data-stufe="2">
+          <p class="titel">2 · Ihre Situation heute</p>
+          <div class="zwei">
+            <div class="feld"><label for="fPlz">PLZ</label><input id="fPlz" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="z. B. 79761"></div>
+            <div class="feld"><label for="fOrt">Wohnort</label><input id="fOrt" autocomplete="address-level2" placeholder="z. B. Waldshut"></div>
+          </div>
+          <div class="feld"><label for="fGehalt">Ihr Bruttogehalt heute (pro Monat)</label>
+            <div class="gv-eur"><input id="fGehalt" inputmode="numeric" placeholder="z. B. 3.400" autocomplete="off"></div>
+            <p class="gv-hinweis">Damit zeigen wir Ihnen, wo Sie heute stehen und wie viel Sie in der Schweiz mehr verdienen könnten. Bei Vollzeit, ohne Zuschläge.</p></div>
+          <div class="feld"><label for="fGeschlecht">Geschlecht <span style="font-weight:400;color:var(--grau)">(die Schweizer Statistik unterscheidet danach)</span></label>
+            <select id="fGeschlecht"><option value="">keine Angabe</option><option value="m">männlich</option><option value="w">weiblich</option></select></div>
+          <div class="gv-knoepfe"><button class="gv-zurueck" type="button" data-weiter="1">← zurück</button><button class="btn" type="button" data-weiter="3">Weiter →</button></div>
+        </div>
+
+        <div class="gv-stufe" data-stufe="3">
+          <p class="titel">3 · Wohin dürfen wir Ihren Vergleich schicken?</p>
+          <div class="zwei">
+            <div class="feld"><label for="fVor">Vorname</label><input id="fVor" autocomplete="given-name"></div>
+            <div class="feld"><label for="fNach">Nachname</label><input id="fNach" autocomplete="family-name"></div>
+          </div>
+          <div class="feld"><label for="fMail">E-Mail-Adresse</label><input id="fMail" type="email" autocomplete="email"></div>
+          <div class="feld"><label for="fTel">Telefon / WhatsApp</label><input id="fTel" type="tel" autocomplete="tel" placeholder="z. B. 0151 …"></div>
+          <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="check" id="okBox"><input type="checkbox" id="fOk"> <span>Ich bin einverstanden, dass JobSprung Schweiz mir den Gehaltsvergleich per E-Mail schickt und mich per E-Mail und Telefon zu seinen Angeboten rund um den Job in der Schweiz kontaktiert. Widerruf jederzeit möglich – <a href="datenschutz.html" target="_blank">Datenschutz</a>.</span></label>
+          <div class="fehlerbox" id="err3"></div>
+          <div class="gv-knoepfe"><button class="gv-zurueck" type="button" data-weiter="2">← zurück</button><button class="btn" id="send" type="submit">Vergleich kostenlos anfordern →</button></div>
+          <p class="gv-sicher">🔒 Kostenlos, kein Abo. Wir geben Ihre Daten nicht weiter.</p>
+        </div>
+        <div class="fehlerbox" id="err"></div>
+      </form>
+    </div>
+
+    <div class="gv-danke" id="danke">
+      <h2>✅ Vielen Dank, <span id="dankeName"></span>!</h2>
+      <p>Wir stellen jetzt Ihren persönlichen Gehaltsvergleich für <b id="dankeBeruf"></b> zusammen – aus den amtlichen Lohnstatistiken von Deutschland und der Schweiz.</p>
+      <div class="box">📧 Sie erhalten ihn per E-Mail an <b id="dankeMail"></b>. Bitte schauen Sie auch im Spam-Ordner nach.</div>
+      <p style="margin-top:16px;font-size:15px">Schon neugierig, was vom Schweizer Lohn netto übrig bleibt? <a href="lohnrechner.html" data-cta="danke-lohnrechner">Zum Brutto-Netto-Rechner für Grenzgänger →</a></p>
+    </div>
+
+    <div class="gv-aus" id="ausgabe">
+      <h2>Ihr Gehaltsvergleich</h2>
+      <div class="gv-beruf" id="vorschauBeruf">Ihr Beruf</div>
+      <div id="zeilen"></div>
+      <div class="gv-schloss">🔒 <b>Ihre echten Zahlen</b><span>kommen kostenlos per E-Mail – für Ihren Beruf, Ihren Abschluss und Ihr Alter.</span></div>
+    </div>
+  </div>
+  <p class="gv-quelle">Quellen: Entgeltatlas der Bundesagentur für Arbeit (Median-Bruttomonatsentgelt sozialversicherungspflichtig Vollzeitbeschäftigter) und Salarium – statistischer Lohnrechner des Bundesamts für Statistik auf Basis der Schweizerischen Lohnstrukturerhebung 2024. Statistische Werte, keine Lohnzusage. Die Vorschau oben ist ein Platzhalter, nicht Ihr Ergebnis.</p>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2 style="text-align:center">So entsteht Ihr Vergleich</h2>
+    <p class="unter" style="text-align:center;margin-left:auto;margin-right:auto">Keine Schätzung aus dem Bauch – wir nehmen die offiziellen Lohnstatistiken beider Länder.</p>
+    <div class="karten">
+      <div class="karte"><div class="ic">🔎</div><h3>Beruf zuordnen</h3><p>Wir ordnen Ihren Beruf der amtlichen Berufsgruppe in Deutschland und in der Schweiz zu.</p></div>
+      <div class="karte"><div class="ic">📊</div><h3>Amtliche Daten abfragen</h3><p>Deutschland: Entgeltatlas der Bundesagentur für Arbeit, für Ihr Bundesland. Schweiz: Lohnstatistik des Bundesamts für Statistik, für alle 7 Regionen – passend zu Abschluss und Alter.</p></div>
+      <div class="karte"><div class="ic">📧</div><h3>Per E-Mail erhalten</h3><p>Sie bekommen den Vergleich übersichtlich als Tabelle: Median und typische Spanne, in Franken und umgerechnet in Euro – neben Ihrem heutigen Gehalt.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="grau">
+  <div class="wrap gv-mehr">
+    <div>
+      <h2>Brutto ist nicht netto</h2>
+      <p class="unter" style="margin-bottom:18px">In der Schweiz sind die Abzüge niedriger als in Deutschland – aber als Grenzgänger zahlen Sie die Steuer in Deutschland. Was wirklich übrig bleibt, rechnet unser kostenloser Brutto-Netto-Rechner für Grenzgänger aus.</p>
+      <ul>
+        <li>Schweizer Sozialabzüge 2027</li>
+        <li>4,5 % Quellensteuer und deutsche Einkommensteuer</li>
+        <li>Ergebnis in Euro – pro Monat und pro Jahr</li>
+      </ul>
+      <a class="btn" href="lohnrechner.html" data-cta="lohnrechner">Zum Brutto-Netto-Rechner</a>
+    </div>
+    <div class="karte"><div class="ic">📍</div><h3>Direkt an der Grenze</h3><p>JobSprung Schweiz sitzt in Waldshut-Tiengen, direkt an der Schweizer Grenze – wir kennen den Weg in den Schweizer Job aus erster Hand.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap gv-faq" style="max-width:820px">
+    <h2 style="text-align:center">Häufige Fragen</h2>
+    <details><summary>Ist der Gehaltsvergleich wirklich kostenlos?</summary><p>Ja. Sie zahlen nichts und schließen kein Abo ab. Wir melden uns gerne einmal telefonisch bei Ihnen, wenn Sie Fragen zum Job in der Schweiz haben – das können Sie jederzeit ablehnen.</p></details>
+    <details><summary>Woher kommen die Zahlen?</summary><p>Für Deutschland aus dem Entgeltatlas der Bundesagentur für Arbeit (Median des Bruttomonatsentgelts von Vollzeitbeschäftigten in Ihrem Beruf und Bundesland). Für die Schweiz aus Salarium, dem statistischen Lohnrechner des Bundesamts für Statistik, der auf der Schweizerischen Lohnstrukturerhebung 2024 beruht. Wir erfinden keine Zahlen.</p></details>
+    <details><summary>Warum Regionen und nicht einzelne Kantone?</summary><p>Die amtliche Schweizer Lohnstatistik weist Löhne nach Beruf für 7 Grossregionen aus, zum Beispiel „Nordwestschweiz“ mit Basel-Stadt, Basel-Landschaft und Aargau oder „Ostschweiz“ mit Schaffhausen, Thurgau und St. Gallen. Für einzelne Kantone gibt es keine verlässlichen Zahlen pro Beruf.</p></details>
+    <details><summary>Warum bekomme ich das Ergebnis per E-Mail?</summary><p>Weil wir Ihren Beruf zuerst sauber den amtlichen Berufsgruppen zuordnen und die Daten passend zu Abschluss und Alter abfragen. So erhalten Sie einen Vergleich, den Sie in Ruhe ansehen und aufheben können.</p></details>
+    <details><summary>Wie genau ist der Vergleich?</summary><p>Es sind statistische Werte: der Median (die Hälfte verdient mehr, die Hälfte weniger) und die typische Spanne. Ihr tatsächliches Gehalt hängt vom Betrieb, der Branche und Ihrer Verhandlung ab. Der Vergleich ist eine gute Orientierung, aber keine Lohnzusage.</p></details>
+    <p style="text-align:center;margin-top:28px"><a class="btn" href="#vergleich" data-cta="faq">Jetzt Gehalt vergleichen</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><strong style="color:#fff">JobSprung Schweiz</strong><br>Rund um den Job in der Schweiz<br><a href="mailto:info@jobsprung-schweiz.de">info@jobsprung-schweiz.de</a></div>
+    <div><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="lohnrechner.html">Lohnrechner</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var LIVE = /(^|\.)jobsprung-schweiz\.de$/.test(location.hostname);
+  var SUPA_URL = "https://nrpwbbepwuauikqpcvxz.supabase.co";
+  var SUPA_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5ycHdiYmVwd3VhdWlrcXBjdnh6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYyMTA3NDIsImV4cCI6MjEwMTc4Njc0Mn0.1ds84MnzcWvSTH4XkTZuGuvU6Uc9XZKiAJzWPOYimjQ";
+  var $ = function(id){ return document.getElementById(id); };
+  var q; try{ q = new URLSearchParams(location.search); }catch(e){ q = { get:function(){ return null; } }; }
+  var UTM = { source:q.get("utm_source")||"direkt", campaign:q.get("utm_campaign")||"js-gehaltsvergleich", content:q.get("utm_content")||"" };
+  var ECHT = LIVE || (location.hostname === "localhost" && q.get("echt") === "1");
+  if (!ECHT) $("testmodus").style.display = "block";
+  var SID = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+  var H = { "apikey":SUPA_ANON, "Authorization":"Bearer " + SUPA_ANON, "Content-Type":"application/json" };
+  function rpc(name, body){ return fetch(SUPA_URL + "/rest/v1/rpc/" + name, { method:"POST", keepalive:true, headers:H, body:JSON.stringify(body) }); }
+  function track(schritt){
+    if (!LIVE){ console.log("[Test] Schritt:", schritt); return; }
+    try{ rpc("funnel_event", { p_session:SID, p_schritt:"gv-" + schritt, p_quelle:UTM.source, p_kampagne:UTM.campaign, p_produkt:"jobsprung", p_mobil:matchMedia("(max-width: 700px)").matches }).catch(function(){}); }catch(e){}
+  }
+  track("geladen");
+  document.querySelectorAll("[data-cta]").forEach(function(a){ a.addEventListener("click", function(){ track("klick-" + a.dataset.cta); }); });
+
+  // ---------- Vorschau (Platzhalter, verschwommen – KEINE echten Zahlen) ----------
+  var REG = [
+    ["Ihr Bundesland", "Deutschland", 46, true],
+    ["Zürich", "ZH", 82], ["Nordwestschweiz", "BS, BL, AG", 79], ["Zentralschweiz", "LU, ZG, SZ, UR, OW, NW", 78],
+    ["Ostschweiz", "SH, TG, SG, GR, GL, AR, AI", 76], ["Espace Mittelland", "BE, SO, FR, NE, JU", 75],
+    ["Genferseeregion", "GE, VD, VS", 77], ["Tessin", "TI", 66]
+  ];
+  $("zeilen").innerHTML = REG.map(function(r){
+    return '<div class="gv-zeile' + (r[3] ? ' de' : '') + '"><div class="name">' + (r[3] ? '🇩🇪 ' : '🇨🇭 ') + r[0] + '<small>' + r[1] + '</small></div>' +
+      '<div class="wert">' + (r[3] ? '€ 0.000' : "CHF 0'000") + '</div><div class="gv-balken"><i style="width:' + r[2] + '%"></i></div></div>';
+  }).join("");
+  $("fBeruf").addEventListener("input", function(){ var b = this.value.trim(); $("vorschauBeruf").textContent = b ? b : "Ihr Beruf"; });
+
+  // ---------- Schritte ----------
+  var STUFE = 1, gestartet = false, erreicht = { 1:true };
+  function feld(id, ok){ $(id).closest(".feld").classList.toggle("fehlt", !ok); return ok; }
+  function zahl(s){ var n = parseFloat(String(s).replace(/[’'\s.]/g, "").replace(",", ".")); return isFinite(n) ? n : 0; }
+  function pruefe(n){
+    var N = [], f = function(id, ok, name){ if (!feld(id, ok)) N.push(name); };
+    if (n === 1){
+      f("fBeruf", $("fBeruf").value.trim().length >= 3, "Beruf");
+      f("fAbschluss", !!$("fAbschluss").value, "Abschluss");
+      f("fErfahrung", !!$("fErfahrung").value, "Jahre im Beruf");
+      var al = zahl($("fAlter").value); f("fAlter", al >= 16 && al <= 67, "Alter");
+    }
+    if (n === 2){
+      f("fPlz", /^\d{5}$/.test($("fPlz").value.trim()), "PLZ");
+      f("fOrt", $("fOrt").value.trim().length >= 2, "Wohnort");
+      var g = zahl($("fGehalt").value); f("fGehalt", g >= 300 && g <= 50000, "Bruttogehalt");
+    }
+    if (n === 3){
+      f("fVor", $("fVor").value.trim().length >= 2, "Vorname");
+      f("fNach", $("fNach").value.trim().length >= 2, "Nachname");
+      f("fMail", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("fMail").value.trim()), "E-Mail");
+      f("fTel", $("fTel").value.replace(/\D/g, "").length >= 7, "Telefon");
+    }
+    return N;
+  }
+  function zeige(n){
+    STUFE = n;
+    document.querySelectorAll(".gv-stufe").forEach(function(s){ s.classList.toggle("an", +s.dataset.stufe === n); });
+    document.querySelectorAll(".gv-schritte span").forEach(function(s, i){ s.classList.toggle("an", i < n); });
+    $("err").style.display = "none";
+    if (!erreicht[n]){ erreicht[n] = true; track("schritt-" + n); }
+    if (matchMedia("(max-width: 860px)").matches) $("eingabe").scrollIntoView({ behavior:"smooth", block:"start" });
+  }
+  document.querySelectorAll("[data-weiter]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var ziel = +b.dataset.weiter;
+      if (ziel > STUFE){
+        var N = pruefe(STUFE);
+        if (N.length){ $("err").textContent = "Bitte noch ausfüllen: " + N.join(", ") + "."; $("err").style.display = "block"; track(("fehlt-" + STUFE + "-" + N.join("-")).toLowerCase().replace(/\s+/g, "_")); return; }
+      }
+      zeige(ziel);
+    });
+  });
+  $("form").addEventListener("input", function(e){
+    if (!gestartet){ gestartet = true; track("formular-start"); }
+    var fe = e.target.closest(".feld"); if (fe) fe.classList.remove("fehlt");
+  });
+  $("form").addEventListener("change", function(e){ var fe = e.target.closest(".feld"); if (fe) fe.classList.remove("fehlt"); });
+  $("fOk").addEventListener("change", function(){ $("okBox").classList.remove("fehlt"); });
+  $("form").addEventListener("keydown", function(e){
+    if (e.key === "Enter" && STUFE < 3 && e.target.tagName === "INPUT"){ e.preventDefault(); document.querySelector('.gv-stufe.an .btn[data-weiter]').click(); }
+  });
+
+  // ---------- Absenden ----------
+  $("form").addEventListener("submit", async function(ev){
+    ev.preventDefault();
+    if (STUFE < 3) return;
+    var N = pruefe(3), ok = $("fOk").checked; $("okBox").classList.toggle("fehlt", !ok);
+    if (N.length || !ok){
+      $("err3").textContent = (N.length ? "Bitte noch ausfüllen: " + N.join(", ") + "." : "") + (!ok ? (N.length ? " " : "") + "Bitte das Häkchen setzen." : "");
+      $("err3").style.display = "block"; track("fehlt-3-" + (N.join("-").toLowerCase().replace(/\s+/g, "_") || "haken"));
+      return;
+    }
+    $("err3").style.display = "none";
+    if ($("hp").value){ fertig(); return; }
+    var v = function(id){ return $(id).value.trim(); };
+    var d = {
+      vorname:v("fVor"), nachname:v("fNach"), email:v("fMail"), telefon:v("fTel"),
+      beruf:v("fBeruf"), wohnort:(v("fPlz") + " " + v("fOrt")).trim(),
+      gv:{ beruf:v("fBeruf"), abschluss:$("fAbschluss").value, erfahrung:$("fErfahrung").value, alter:zahl(v("fAlter")),
+           plz:v("fPlz"), ort:v("fOrt"), gehalt_eur:zahl(v("fGehalt")), geschlecht:$("fGeschlecht").value },
+      utm_source:UTM.source, utm_campaign:UTM.campaign, utm_content:UTM.content, landing:location.pathname
+    };
+    var btn = $("send"); btn.disabled = true; btn.textContent = "Einen Moment …";
+    track("absenden");
+    if (!ECHT){ console.log("[Test] Lead NICHT gesendet:", d); setTimeout(fertig, 400); return; }
+    try{
+      var r = await rpc("jobsprung_gehaltsvergleich_lead", { p:d });
+      track(r.ok ? "gesendet" : "fehler-" + r.status);
+      if (!r.ok) throw new Error(r.status);
+      fertig();
+    }catch(e){
+      btn.disabled = false; btn.textContent = "Vergleich kostenlos anfordern →";
+      $("err3").textContent = "Das hat leider nicht geklappt. Bitte versuchen Sie es erneut oder schreiben Sie uns an info@jobsprung-schweiz.de.";
+      $("err3").style.display = "block";
+    }
+  });
+  function fertig(){
+    $("dankeName").textContent = $("fVor").value.trim();
+    $("dankeBeruf").textContent = $("fBeruf").value.trim();
+    $("dankeMail").textContent = $("fMail").value.trim();
+    $("eingabe").style.display = "none";
+    $("danke").style.display = "block";
+    $("danke").scrollIntoView({ behavior:"smooth", block:"start" });
+  }
+})();
+</script>
+</body>
+</html>
