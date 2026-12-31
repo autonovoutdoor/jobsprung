@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CRM – JobSprung Schweiz</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#14213d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="JobSprung CRM">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://nrpwbbepwuauikqpcvxz.supabase.co; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<style>
+:root{--navy:#14213d;--navy2:#1f3160;--rot:#e3262f;--rot2:#c81e27;--bg:#f3f5f9;--text:#1c2333;--grau:#5b6475;--linie:#e2e5ec;--ok:#1d8a4e}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--text);background:var(--bg);font-size:15px;line-height:1.45;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.grau{color:var(--grau)}
+/* Kopf */
+.kopf{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff;padding:env(safe-area-inset-top) 0 0}
+.kopf .in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 16px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;white-space:nowrap}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--rot);display:grid;place-items:center;font-style:normal;font-weight:900}
+.logo small{font-weight:600;opacity:.75}
+.tabs{display:flex;gap:4px;margin-left:8px}
+.tabs button{background:transparent;border:0;color:#cbd3e6;padding:7px 12px;border-radius:8px;cursor:pointer;font-weight:600}
+.tabs button.an{background:rgba(255,255,255,.14);color:#fff}
+.kopf .rechts{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13.5px;color:#cbd3e6}
+.kopf .rechts button{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:8px;padding:6px 10px;cursor:pointer}
+.haupt{max-width:1280px;margin:0 auto;padding:16px}
+/* Login */
+.box{background:#fff;border:1px solid var(--linie);border-radius:14px;padding:22px}
+.schmal{max-width:400px;margin:8vh auto 0}
+.schmal h1{font-size:22px;margin:0 0 4px;color:var(--navy)}
+label{display:block;font-weight:600;font-size:13.5px;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cfd4de;border-radius:9px;background:#fff;font-size:16px}
+textarea{min-height:86px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--rot);color:#fff;font-weight:700;padding:11px 18px;border-radius:10px;border:0;cursor:pointer;text-decoration:none;font-size:15px}
+.btn:hover{background:var(--rot2)}
+.btn.voll{width:100%;margin-top:16px}
+.btn.navy{background:var(--navy)}
+.btn.hell{background:#fff;color:var(--navy);border:1px solid var(--linie)}
+.btn:disabled{opacity:.6;cursor:default}
+.link{background:none;border:0;color:var(--navy2);text-decoration:underline;cursor:pointer;padding:0;font-size:13.5px}
+.msg{font-size:13.5px;margin-top:10px;min-height:1em}
+.msg.err{color:#b42318}
+.code6{font-size:24px;letter-spacing:6px;text-align:center}
+.qr{display:block;width:190px;height:190px;margin:10px auto}
+.geheim{font-family:monospace;font-size:13px;word-break:break-all;background:var(--bg);padding:8px 10px;border-radius:7px}
+/* Leiste */
+.leiste{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{border:1px solid var(--linie);background:#fff;border-radius:20px;padding:7px 13px;cursor:pointer;white-space:nowrap;font-weight:600;font-size:13.5px;color:var(--grau)}
+.chip.an{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip b{font-weight:800;margin-left:3px}
+.suche{flex:0 1 240px;padding:8px 12px;font-size:14.5px}
+/* Layout Liste + Detail */
+.split{display:grid;grid-template-columns:minmax(320px,420px) 1fr;gap:14px;align-items:start}
+.liste{display:flex;flex-direction:column;gap:8px}
+.karte{background:#fff;border:1px solid var(--linie);border-radius:12px;padding:12px 14px;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 10px;transition:border-color .1s}
+.karte:hover{border-color:#b9c1d3}
+.karte.aktiv{border-color:var(--navy);box-shadow:0 0 0 2px rgba(20,33,61,.12)}
+.karte .n{font-weight:700;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.karte .z{font-size:12.5px;color:var(--grau);text-align:right;white-space:nowrap}
+.karte .u{font-size:13px;color:var(--grau);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.karte .s{text-align:right}
+.karte .neu-punkt{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--rot);margin-right:6px;vertical-align:1px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.st-neu{background:#e7eefc;color:#1f4fb4}
+.st-nicht_erreicht{background:#fff1e0;color:#a85a00}
+.st-rueckruf{background:#f0e9ff;color:#6a3fc1}
+.st-interessiert{background:#e3f6ec;color:#1d8a4e}
+.st-abschluss{background:#1d8a4e;color:#fff}
+.st-kein_interesse,.st-ungueltig{background:#eceef2;color:#5b6475}
+.faellig{color:#b42318;font-weight:700}
+.leer{text-align:center;color:var(--grau);padding:40px 10px;background:#fff;border:1px dashed var(--linie);border-radius:12px}
+/* Detail */
+.detail{background:#fff;border:1px solid var(--linie);border-radius:14px;padding:18px 20px;position:sticky;top:70px;max-height:calc(100vh - 86px);overflow:auto}
+.detail .zu{display:none}
+.detail > .leer{border:0;padding:30px 10px}
+.dkopf{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.dkopf h2{margin:0;font-size:21px;color:var(--navy)}
+.dkopf .grau{font-size:13.5px}
+.kontakt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 6px}
+.kontakt a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:11px 6px;border-radius:11px;text-decoration:none;font-weight:700;font-size:14px;color:#fff}
+.kontakt a span{font-size:11.5px;font-weight:500;opacity:.9}
+.k-tel{background:var(--rot)}
+.k-wa{background:#1fa855}
+.k-mail{background:var(--navy2)}
+.kontakt a.aus{background:#d5d9e2;pointer-events:none}
+.hinweis{font-size:12.5px;color:var(--grau);margin:2px 0 0}
+.abschnitt{margin-top:18px}
+.abschnitt h3{font-size:12.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--grau);margin:0 0 8px}
+.daten{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:14.5px}
+.daten dt{color:var(--grau)}
+.daten dd{margin:0;font-weight:600;word-break:break-word}
+.zahlen{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.zahlen div{background:var(--bg);border-radius:10px;padding:9px 11px}
+.zahlen b{display:block;font-size:17px;color:var(--navy)}
+.zahlen span{font-size:12.5px;color:var(--grau)}
+.zahlen .gut{background:#e3f6ec}
+.zahlen .gut b{color:#14532d}
+.aktionen{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.aktionen button{border:1px solid var(--linie);background:#fff;border-radius:11px;padding:10px 4px;cursor:pointer;font-weight:700;font-size:13.5px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.aktionen button i{font-style:normal;font-size:19px}
+.aktionen button:hover{border-color:#9aa5bd}
+.aktionen button.an{border-color:var(--navy);background:#eef1f7}
+.rr{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.rr input{flex:1 1 180px;width:auto}
+.rr .schnell{display:flex;gap:6px;flex-wrap:wrap}
+.rr .schnell button{border:1px solid var(--linie);background:#fff;border-radius:8px;padding:6px 9px;cursor:pointer;font-size:13px}
+.notiz-zeile{display:flex;gap:8px;margin-top:8px}
+.verlauf{list-style:none;margin:0;padding:0;font-size:13.5px}
+.verlauf li{padding:8px 0;border-bottom:1px solid var(--linie)}
+.verlauf li:last-child{border-bottom:0}
+.verlauf .wann{color:var(--grau);font-size:12.5px}
+.verlauf .txt{white-space:pre-wrap;margin-top:2px}
+.gefahr{margin-top:22px;padding-top:14px;border-top:1px solid var(--linie)}
+.gefahr button{background:none;border:1px solid #f3c4c0;color:#b42318;border-radius:8px;padding:7px 11px;cursor:pointer;font-size:13px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;z-index:80;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.toast.err{background:#b42318}
+/* Übersicht / Team */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--linie);border-radius:12px;padding:14px}
+.kpi b{display:block;font-size:26px;color:var(--navy);line-height:1.15}
+.kpi span{font-size:13px;color:var(--grau)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--linie);vertical-align:top}
+th{font-size:12.5px;color:var(--grau);font-weight:700}
+.tw{overflow-x:auto}
+.raster2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box h2{font-size:17px;margin:0 0 10px;color:var(--navy)}
+.zeile{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.zeile > div{flex:1 1 180px}
+.mini{border:1px solid var(--linie);background:#fff;border-radius:7px;padding:5px 9px;font-size:13px;cursor:pointer;margin:2px 4px 2px 0;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:20px;background:#e3f6ec;color:#1d8a4e;font-weight:600}
+.tag.aus{background:#fde8e6;color:#b42318}
+.linkbox{margin-top:10px;background:var(--bg);border-radius:9px;padding:10px 12px;font-size:13px;word-break:break-all}
+/* Handy */
+@media (max-width:860px){
+  .kopf .in{flex-wrap:wrap;gap:8px 10px;padding:8px 12px}
+  .tabs{order:3;width:100%;margin:0}
+  .tabs button{flex:1}
+  .kopf .rechts #wer{display:none}
+  .haupt{padding:12px}
+  .split{grid-template-columns:1fr}
+  .suche{flex:1 1 100%}
+  .detail{position:fixed;inset:0;top:0;max-height:none;border-radius:0;border:0;z-index:60;padding:calc(14px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
+  .detail .zu{display:inline-flex}
+  .detail.leer-d{display:none}
+  .raster2{grid-template-columns:1fr}
+  body.offen{overflow:hidden}
+}
+</style>
+</head>
+<body>
+
+<div id="unsicher" class="box schmal" hidden>
+  <h1>Nur über sichere Verbindung</h1>
+  <p>Das CRM funktioniert nur über <strong>https://</strong>.</p>
+</div>
+
+<!-- Anmelden -->
+<div id="s1" class="box schmal" hidden>
+  <h1>JobSprung CRM</h1>
+  <p class="grau" style="margin:0">Anmeldung für das Team</p>
+  <form id="f1" autocomplete="on">
+    <label for="aMail">E-Mail</label>
+    <input id="aMail" type="email" autocomplete="username" required>
+    <label for="aPw">Passwort</label>
+    <input id="aPw" type="password" autocomplete="current-password" required>
+    <button class="btn voll" type="submit">Anmelden</button>
+    <div id="m1" class="msg"></div>
+  </form>
+  <button class="link" id="zuVergessen" type="button">Passwort vergessen?</button>
+</div>
+
+<!-- Passwort vergessen -->
+<div id="sVergessen" class="box schmal" hidden>
+  <h1>Passwort vergessen</h1>
+  <p class="grau" style="margin:0">Wir schicken Ihnen einen Link, mit dem Sie ein neues Passwort festlegen.</p>
+  <form id="fVergessen">
+    <label for="vMail">E-Mail</label>
+    <input id="vMail" type="email" autocomplete="username" required>
+    <button class="btn voll" type="submit">Link schicken</button>
+    <div id="mVergessen" class="msg"></div>
+  </form>
+  <button class="link" id="zurueck1" type="button">Zurück zur Anmeldung</button>
+</div>
+
+<!-- Passwort festlegen (nach Einladung / Link) -->
+<div id="sPw" class="box schmal" hidden>
+  <h1>Passwort festlegen</h1>
+  <p class="grau" style="margin:0">Mindestens 10 Zeichen. Am besten ein Satz, den Sie sich gut merken können.</p>
+  <form id="fPw">
+    <input type="email" id="pwMail" autocomplete="username" hidden>
+    <label for="pw1">Neues Passwort</label>
+    <input id="pw1" type="password" autocomplete="new-password" minlength="10" required>
+    <label for="pw2">Passwort wiederholen</label>
+    <input id="pw2" type="password" autocomplete="new-password" minlength="10" required>
+    <button class="btn voll" type="submit">Speichern und loslegen</button>
+    <div id="mPw" class="msg"></div>
+  </form>
+</div>
+
+<!-- 2FA einrichten (nur Admin) -->
+<div id="s2neu" class="box schmal" hidden>
+  <h1>Zwei-Faktor-Schutz</h1>
+  <p>Für den Admin-Zugang einmalig: QR-Code mit einer Authenticator-App scannen und den 6-stelligen Code eingeben.</p>
+  <img id="qr" class="qr" alt="QR-Code für die Authenticator-App">
+  <div id="secret" class="geheim"></div>
+  <form id="f2neu"><label for="c2neu">6-stelliger Code</label><input id="c2neu" class="code6" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
+    <button class="btn voll" type="submit">Bestätigen</button><div id="m2neu" class="msg"></div></form>
+</div>
+
+<!-- 2FA-Code (nur Admin) -->
+<div id="s2" class="box schmal" hidden>
+  <h1>Bestätigungscode</h1>
+  <p>Code aus Ihrer Authenticator-App eingeben.</p>
+  <form id="f2"><input id="c2" class="code6" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
+    <button class="btn voll" type="submit">Anmelden</button><div id="m2" class="msg"></div></form>
+</div>
+
+<!-- App -->
+<div id="app" hidden>
+  <div class="kopf"><div class="in">
+    <div class="logo"><i>J</i>JobSprung <small>CRM</small></div>
+    <nav class="tabs" id="tabs">
+      <button data-tab="leads" class="an">Leads</button>
+      <button data-tab="uebersicht" data-admin hidden>Übersicht</button>
+      <button data-tab="team" data-admin hidden>Team</button>
+    </nav>
+    <div class="rechts"><span id="wer"></span><button id="neuLaden" title="Aktualisieren">↻</button><button id="abm">Abmelden</button></div>
+  </div></div>
+
+  <main class="haupt">
+    <!-- Leads -->
+    <section id="t-leads">
+      <div class="leiste">
+        <div class="chips" id="chips"></div>
+        <input class="suche" id="suche" type="search" placeholder="Suchen: Name, Telefon, Beruf …">
+      </div>
+      <label id="testWahl" data-admin hidden style="font-weight:500;margin:-4px 0 10px;display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox" id="zeigeTests" style="width:auto"> Testeinträge zeigen</label>
+      <div class="split">
+        <div class="liste" id="liste"></div>
+        <div class="detail leer-d" id="detail"><div class="leer">Lead links anklicken</div></div>
+      </div>
+    </section>
+
+    <!-- Übersicht (Admin) -->
+    <section id="t-uebersicht" hidden>
+      <div class="kpis" id="kpis"></div>
+      <div class="raster2">
+        <div class="box"><h2>Nach Quelle</h2><div class="tw"><table><thead><tr><th>Quelle</th><th>Leads</th><th>Erreicht</th><th>Interessiert</th><th>Abschluss</th></tr></thead><tbody id="tQuelle"></tbody></table></div></div>
+        <div class="box"><h2>Letzte Aktivität</h2><ul class="verlauf" id="tAkt"></ul></div>
+      </div>
+    </section>
+
+    <!-- Team (Admin) -->
+    <section id="t-team" hidden>
+      <div class="box">
+        <h2>Zugänge</h2>
+        <div class="tw"><table><thead><tr><th>Name</th><th>Rolle</th><th>Status</th><th>Letzte Anmeldung</th><th>Aktionen 7 Tage</th><th></th></tr></thead><tbody id="tTeam"></tbody></table></div>
+      </div>
+      <div class="box" style="margin-top:14px">
+        <h2>Neuen Zugang anlegen</h2>
+        <p class="grau" style="margin:0 0 6px">Die Person bekommt eine E-Mail mit einem Link und legt ihr Passwort selbst fest.</p>
+        <form id="nf" class="zeile">
+          <div><label for="nName">Name</label><input id="nName" required placeholder="Vor- und Nachname"></div>
+          <div><label for="nMail">E-Mail</label><input id="nMail" type="email" required></div>
+          <div style="flex:0 1 160px"><label for="nRolle">Rolle</label><select id="nRolle"><option value="closer">Closer</option><option value="admin">Admin</option></select></div>
+          <div style="flex:0 0 auto"><button class="btn" type="submit">Zugang anlegen</button></div>
+        </form>
+        <div id="nMsg" class="msg"></div>
+        <div id="nLink" class="linkbox" hidden></div>
+        <p class="grau" style="font-size:13px;margin:12px 0 0"><b>Closer</b>: sieht und bearbeitet alle Leads. <b>Admin</b>: zusätzlich Übersicht, Team, Testeinträge und Löschen (nur mit Authenticator-Code).</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script>
+(function(){
+  "use strict";
+  // Öffentliche Projekt-Adresse + öffentlicher anon-Schlüssel (kein Geheimnis). Alle Daten nur nach Anmeldung,
+  // die Rechte prüft die Datenbank selbst (Funktionen jobsprung_crm_*).
+  var SUPA_URL  = "https://nrpwbbepwuauikqpcvxz.supabase.co";
+  var SUPA_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5ycHdiYmVwd3VhdWlrcXBjdnh6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYyMTA3NDIsImV4cCI6MjEwMTc4Njc0Mn0.1ds84MnzcWvSTH4XkTZuGuvU6Uc9XZKiAJzWPOYimjQ";
+  var FN = SUPA_URL + "/functions/v1/jobsprung-crm";
+  var TOK = "js_crm", LEERLAUF_H = 12, TZ = "Europe/Berlin";
+  var s = null, ich = null, leads = [], aktivId = null, filter = "todo", faktor = null, letzteAktion = Date.now(), verlaufCache = {};
+  var lokal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  var DEMO = lokal && /[?&]demo\b/.test(location.search);
+
+  function $(id){ return document.getElementById(id); }
+  function esc(x){ return String(x == null ? "" : x).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function zeige(id){ ["unsicher","s1","sVergessen","sPw","s2neu","s2","app"].forEach(function(x){ $(x).hidden = (x !== id); }); }
+  function msg(id, t, err){ $(id).textContent = t || ""; $(id).classList.toggle("err", !!err); }
+  var toastT; function toast(t, err){ var e = $("toast"); e.textContent = t; e.classList.toggle("err", !!err); e.hidden = false; clearTimeout(toastT); toastT = setTimeout(function(){ e.hidden = true; }, 2600); }
+
+  if(location.protocol !== "https:" && !lokal){ zeige("unsicher"); return; }
+
+  // ---------- Auth ----------
+  function speichern(j){ j.expires_at = Date.now() + (j.expires_in - 60) * 1000; s = j; localStorage.setItem(TOK, JSON.stringify(j)); }
+  async function auth(pfad, opt){
+    var h = { "apikey":SUPA_ANON, "Content-Type":"application/json" };
+    if(s && opt && opt.mitToken) h.Authorization = "Bearer " + s.access_token;
+    var r = await fetch(SUPA_URL + "/auth/v1/" + pfad, { method:(opt && opt.method) || "POST", headers:h, body:opt && opt.body ? JSON.stringify(opt.body) : undefined });
+    var j = await r.json().catch(function(){ return {}; });
+    if(!r.ok) throw new Error(j.error_description || j.msg || j.message || ("Fehler " + r.status));
+    return j;
+  }
+  async function frisch(){ if(s && Date.now() > s.expires_at) speichern(await auth("token?grant_type=refresh_token", { body:{ refresh_token:s.refresh_token } })); }
+  async function rpc(name, body){
+    if(DEMO) return demoRpc(name, body);
+    await frisch(); letzteAktion = Date.now();
+    var r = await fetch(SUPA_URL + "/rest/v1/rpc/" + name, { method:"POST", headers:{ "apikey":SUPA_ANON, "Authorization":"Bearer " + s.access_token, "Content-Type":"application/json" }, body:JSON.stringify(body || {}) });
+    var j = await r.json().catch(function(){ return null; });
+    if(r.status === 401){ abmelden(); throw new Error("Bitte neu anmelden."); }
+    if(!r.ok) throw new Error((j && j.message) || ("Fehler " + r.status));
+    return j;
+  }
+  async function fn(aktion, body, mitToken){
+    if(mitToken) await frisch();
+    var h = { "Content-Type":"application/json", "apikey":SUPA_ANON };
+    if(mitToken) h.Authorization = "Bearer " + s.access_token;
+    var r = await fetch(FN + "?aktion=" + aktion, { method:"POST", headers:h, body:JSON.stringify(body || {}) });
+    var j = await r.json().catch(function(){ return {}; });
+    if(!r.ok) throw new Error(j.fehler || ("Fehler " + r.status));
+    return j;
+  }
+  async function abmelden(){
+    try{ if(s && !DEMO) await auth("logout", { mitToken:true }); }catch(e){}
+    localStorage.removeItem(TOK); s = null; location.replace(location.pathname);
+  }
+
+  async function weiter(){
+    var st = await rpc("jobsprung_crm_start");
+    ich = st;
+    if(st.admin_moeglich && st.aal !== "aal2"){
+      // Admin braucht 2-Faktor
+      var u = await auth("user", { method:"GET", mitToken:true });
+      var fs = (u.factors || []).filter(function(f){ return f.factor_type === "totp"; });
+      var ok = fs.find(function(f){ return f.status === "verified"; });
+      if(ok){ faktor = ok.id; zeige("s2"); $("c2").focus(); return; }
+      for(var f of fs){ try{ await auth("factors/" + f.id, { method:"DELETE", mitToken:true }); }catch(e){} }
+      var neu = await auth("factors", { mitToken:true, body:{ factor_type:"totp", friendly_name:"JobSprung CRM " + new Date().toISOString().slice(0,10) } });
+      faktor = neu.id; $("qr").src = neu.totp.qr_code; $("secret").textContent = neu.totp.secret;
+      zeige("s2neu"); $("c2neu").focus(); return;
+    }
+    if(!st.rolle){
+      try{ await auth("logout", { mitToken:true }); }catch(e){}
+      localStorage.removeItem(TOK); s = null; zeige("s1"); msg("m1", "Dieses Konto hat keinen Zugang zum CRM.", true); return;
+    }
+    start();
+  }
+  async function bestaetigen(code){
+    var ch = await auth("factors/" + faktor + "/challenge", { mitToken:true, body:{} });
+    var j = await auth("factors/" + faktor + "/verify", { mitToken:true, body:{ challenge_id:ch.id, code:code.replace(/\D/g,"") } });
+    speichern(j); await weiter();
+  }
+
+  $("f1").addEventListener("submit", async function(e){
+    e.preventDefault(); msg("m1", "…");
+    try{
+      speichern(await auth("token?grant_type=password", { body:{ email:$("aMail").value.trim(), password:$("aPw").value } }));
+      $("aPw").value = ""; msg("m1", ""); await weiter();
+    }catch(x){ $("aPw").value = ""; msg("m1", /invalid/i.test(x.message) ? "E-Mail oder Passwort falsch." : x.message, true); }
+  });
+  $("zuVergessen").addEventListener("click", function(){ $("vMail").value = $("aMail").value; zeige("sVergessen"); });
+  $("zurueck1").addEventListener("click", function(){ zeige("s1"); });
+  $("fVergessen").addEventListener("submit", async function(e){
+    e.preventDefault(); msg("mVergessen", "…");
+    try{ await fn("passwort_vergessen", { email:$("vMail").value.trim() }); msg("mVergessen", "Wenn die Adresse einen Zugang hat, ist der Link unterwegs. Bitte auch im Spam-Ordner schauen."); }
+    catch(x){ msg("mVergessen", x.message, true); }
+  });
+  $("fPw").addEventListener("submit", async function(e){
+    e.preventDefault();
+    var a = $("pw1").value, b = $("pw2").value;
+    if(a.length < 10) return msg("mPw", "Bitte mindestens 10 Zeichen.", true);
+    if(a !== b) return msg("mPw", "Die Passwörter sind nicht gleich.", true);
+    msg("mPw", "…");
+    try{ await auth("user", { method:"PUT", mitToken:true, body:{ password:a } }); $("pw1").value = $("pw2").value = ""; msg("mPw", ""); await weiter(); }
+    catch(x){ msg("mPw", /weak|short|characters/i.test(x.message) ? "Passwort zu schwach – bitte länger oder mit Zahlen/Zeichen." : x.message, true); }
+  });
+  $("f2").addEventListener("submit", async function(e){ e.preventDefault(); msg("m2", "…"); try{ await bestaetigen($("c2").value); }catch(x){ $("c2").value = ""; msg("m2", "Code ungültig – bitte erneut.", true); } });
+  $("f2neu").addEventListener("submit", async function(e){ e.preventDefault(); msg("m2neu", "…"); try{ await bestaetigen($("c2neu").value); }catch(x){ $("c2neu").value = ""; msg("m2neu", "Code ungültig – bitte erneut.", true); } });
+  $("abm").addEventListener("click", abmelden);
+  ["click","keydown","touchstart"].forEach(function(ev){ document.addEventListener(ev, function(){ letzteAktion = Date.now(); }, { passive:true }); });
+  setInterval(function(){ if(s && !DEMO && Date.now() - letzteAktion > LEERLAUF_H * 3600000) abmelden(); }, 60000);
+
+  // ---------- Hilfen ----------
+  var STATUS = {
+    neu:{ t:"Neu", i:"🆕" }, nicht_erreicht:{ t:"Nicht erreicht", i:"📵" }, rueckruf:{ t:"Rückruf", i:"📅" },
+    interessiert:{ t:"Interessiert", i:"👍" }, abschluss:{ t:"Abschluss", i:"✅" }, kein_interesse:{ t:"Kein Interesse", i:"👎" }, ungueltig:{ t:"Ungültig", i:"🚫" }
+  };
+  var FILTER = [
+    ["todo","Zu tun", function(l){ return ["neu","nicht_erreicht","rueckruf"].indexOf(l.status) >= 0; }],
+    ["neu","Neu", function(l){ return l.status === "neu"; }],
+    ["rueckruf","Rückruf", function(l){ return l.status === "rueckruf"; }],
+    ["interessiert","Interessiert", function(l){ return l.status === "interessiert"; }],
+    ["abschluss","Abschluss", function(l){ return l.status === "abschluss"; }],
+    ["erledigt","Erledigt", function(l){ return l.status === "kein_interesse" || l.status === "ungueltig"; }],
+    ["alle","Alle", function(){ return true; }]
+  ];
+  var ABSCHLUSS = { ohne:"Ohne Berufsabschluss", lehre:"Berufsausbildung", meister:"Meister / Techniker", fh:"Bachelor / FH", uni:"Master / Uni" };
+  function datum(x, mitJahr){ if(!x) return ""; return new Date(x).toLocaleString("de-DE", { timeZone:TZ, day:"2-digit", month:"2-digit", year:mitJahr ? "numeric" : undefined, hour:"2-digit", minute:"2-digit" }) + " Uhr"; }
+  function seit(x){
+    var m = Math.round((Date.now() - new Date(x).getTime()) / 60000);
+    if(m < 1) return "gerade eben"; if(m < 60) return "vor " + m + " Min.";
+    var h = Math.round(m / 60); if(h < 24) return "vor " + h + " Std.";
+    var d = Math.round(h / 24); if(d < 8) return "vor " + d + (d === 1 ? " Tag" : " Tagen");
+    return new Date(x).toLocaleDateString("de-DE", { timeZone:TZ, day:"2-digit", month:"2-digit", year:"2-digit" });
+  }
+  function eur(n){ return "€ " + Math.round(n).toLocaleString("de-DE"); }
+  function chf(n){ return "CHF " + Math.round(n).toLocaleString("de-CH").replace(/[’\u2019]/g, "'"); }
+  function name(l){ return ((l.vorname || "") + " " + (l.nachname || "")).trim() || "(ohne Namen)"; }
+  // Telefonnummer international für Anruf + WhatsApp (deutsche Nummern ohne Vorwahl ergänzen)
+  function nummer(t){
+    var roh = String(t || "").trim(); if(!roh) return null;
+    var d = roh.replace(/[^\d+]/g, ""), x, ergaenzt = false;
+    if(d.charAt(0) === "+") x = d.slice(1).replace(/\D/g, "");
+    else if(d.slice(0,2) === "00") x = d.slice(2);
+    else if(d.charAt(0) === "0"){ x = "49" + d.slice(1); ergaenzt = true; }
+    else if(/^1[5-7]\d{8,9}$/.test(d)){ x = "49" + d; ergaenzt = true; }
+    else x = d;
+    if(x.length < 8) return null;
+    var schoen = "+" + x;
+    if(x.slice(0,2) === "49") schoen = "+49 " + x.slice(2,5) + " " + x.slice(5);
+    else if(x.slice(0,2) === "41") schoen = "+41 " + x.slice(2,4) + " " + x.slice(4,7) + " " + x.slice(7,9) + " " + x.slice(9);
+    return { tel:"+" + x, wa:x, schoen:schoen, ergaenzt:ergaenzt, roh:roh };
+  }
+  function quelle(l){
+    var was = l.quelle === "lohnrechner" ? "Lohnrechner" : l.quelle === "gehaltsvergleich" ? "Gehaltsvergleich"
+      : l.typ === "kauf" ? "Kauf (altes Angebot)" : /ratgeber/.test(l.utm_campaign || "") ? "Ratgeber" : (l.landing || "Website").replace(/^\/|\.html$/g, "") || "Website";
+    var wo = l.utm_source === "meta" ? "Meta" : l.utm_source === "google" ? "Google" : l.utm_source === "test" ? "Test" : l.utm_source ? l.utm_source : "direkt";
+    return { was:was, wo:wo, anzeige:l.utm_content || "" };
+  }
+  function faellig(l){ return l.status === "rueckruf" && l.rueckruf && new Date(l.rueckruf).getTime() <= Date.now() + 15 * 60000; }
+  function sortWert(l){
+    if(l.status === "rueckruf" && l.rueckruf) return 3e13 - new Date(l.rueckruf).getTime(); // fällige Rückrufe ganz oben, frühester zuerst
+    if(l.status === "neu") return 2e13 + new Date(l.erstellt).getTime();
+    return new Date(l.geaendert || l.erstellt).getTime();
+  }
+
+  // ---------- Leads ----------
+  async function laden(still){
+    try{
+      leads = await rpc("jobsprung_crm_leads", { p_tests:$("zeigeTests").checked });
+      zeichneChips(); zeichneListe();
+      if(aktivId){ var l = leads.find(function(x){ return x.id === aktivId; }); if(l && !still) zeichneDetail(l); }
+      var neu = leads.filter(function(l){ return l.status === "neu"; }).length;
+      document.title = (neu ? "(" + neu + ") " : "") + "CRM – JobSprung Schweiz";
+      if(ich && ich.rolle === "admin" && !$("t-uebersicht").hidden) zeichneUebersicht();
+    }catch(x){ toast(x.message, true); }
+  }
+  function zeichneChips(){
+    $("chips").innerHTML = FILTER.map(function(f){
+      var n = leads.filter(f[2]).length;
+      return '<button class="chip' + (filter === f[0] ? " an" : "") + '" data-f="' + f[0] + '">' + f[1] + (f[0] !== "alle" ? "<b>" + n + "</b>" : "") + "</button>";
+    }).join("");
+  }
+  $("chips").addEventListener("click", function(e){ var b = e.target.closest(".chip"); if(!b) return; filter = b.dataset.f; zeichneChips(); zeichneListe(); });
+  $("suche").addEventListener("input", function(){ zeichneListe(); });
+  $("zeigeTests").addEventListener("change", function(){ laden(); });
+
+  function sichtbar(){
+    var f = FILTER.find(function(x){ return x[0] === filter; })[2];
+    var q = $("suche").value.trim().toLowerCase();
+    return leads.filter(function(l){
+      if(q){ var h = [name(l), l.telefon, l.email, l.wohnort, l.wunschberuf, l.gv && l.gv.beruf, l.utm_content].join(" ").toLowerCase(); return h.indexOf(q) >= 0; }
+      return f(l);
+    }).sort(function(a, b){ return sortWert(b) - sortWert(a); });
+  }
+  function zeichneListe(){
+    var arr = sichtbar();
+    if(!arr.length){ $("liste").innerHTML = '<div class="leer">' + (filter === "todo" && !$("suche").value ? "Alles erledigt 🎉<br>Neue Leads erscheinen hier automatisch." : "Keine Leads gefunden.") + "</div>"; return; }
+    $("liste").innerHTML = arr.map(function(l){
+      var q = quelle(l), st = STATUS[l.status] || STATUS.neu;
+      var beruf = (l.gv && l.gv.beruf) || l.wunschberuf || "";
+      var unten = [beruf, q.was + (q.wo !== "direkt" ? " · " + q.wo : "")].filter(Boolean).join(" · ");
+      var stTxt = st.t + (l.status === "nicht_erreicht" && l.versuche > 1 ? " ×" + l.versuche : "");
+      var rr = l.status === "rueckruf" && l.rueckruf ? '<div class="z' + (faellig(l) ? " faellig" : "") + '">📅 ' + esc(datum(l.rueckruf)) + "</div>" : "";
+      return '<div class="karte' + (l.id === aktivId ? " aktiv" : "") + '" data-id="' + l.id + '">'
+        + '<div class="n">' + (l.status === "neu" ? '<span class="neu-punkt"></span>' : "") + esc(name(l)) + (l.test ? ' <span class="pill st-ungueltig">Test</span>' : "") + "</div>"
+        + '<div class="z">' + esc(seit(l.erstellt)) + "</div>"
+        + '<div class="u">' + esc(unten) + "</div>"
+        + '<div class="s"><span class="pill st-' + l.status + '">' + esc(stTxt) + "</span></div>"
+        + (rr ? '<div></div>' + rr : "")
+        + "</div>";
+    }).join("");
+  }
+  $("liste").addEventListener("click", function(e){
+    var k = e.target.closest(".karte"); if(!k) return;
+    aktivId = k.dataset.id; zeichneListe();
+    var l = leads.find(function(x){ return x.id === aktivId; }); if(l) zeichneDetail(l);
+  });
+
+  function angabenHtml(l){
+    var h = "";
+    if(l.gv){
+      var g = l.gv, e = l.gv_ergebnis || {};
+      var ch = (e.ch || []).filter(function(r){ return /Zürich|Nordwest|Zentral|Ostschweiz/.test(r.region); }).sort(function(a, b){ return b.median - a.median; });
+      var top = ch[0];
+      h += '<div class="abschnitt"><h3>Angaben im Gehaltsvergleich</h3><dl class="daten">'
+        + "<dt>Beruf</dt><dd>" + esc(g.beruf) + "</dd>"
+        + "<dt>Abschluss</dt><dd>" + esc(ABSCHLUSS[g.abschluss] || g.abschluss || "–") + "</dd>"
+        + "<dt>Erfahrung</dt><dd>" + esc(g.erfahrung ? g.erfahrung + " Jahre" : "–") + "</dd>"
+        + "<dt>Alter</dt><dd>" + esc(g.alter || "–") + "</dd>"
+        + "<dt>Wohnort</dt><dd>" + esc([g.plz, g.ort].filter(Boolean).join(" ") || l.wohnort || "–") + "</dd></dl>";
+      h += '<div class="zahlen" style="margin-top:10px">'
+        + (g.gehalt_eur ? "<div><b>" + eur(g.gehalt_eur) + "</b><span>verdient heute (brutto/Monat)</span></div>" : "")
+        + (e.de_land && e.de_land.median ? "<div><b>" + eur(e.de_land.median) + "</b><span>Mittel " + esc(e.de_bundesland || "Bundesland") + "</span></div>" : "")
+        + (top ? '<div class="gut"><b>' + chf(top.median) + "</b><span>Mittel " + esc(top.region) + "</span></div>" : "")
+        + "</div>";
+      if(ch.length) h += '<p class="hinweis" style="margin-top:6px">Deutschschweiz (brutto/Monat, Median): ' + ch.map(function(r){ return esc(r.region) + " " + chf(r.median); }).join(" · ") + "</p>";
+      h += "</div>";
+    }
+    if(l.lohn){
+      var w = l.lohn;
+      h += '<div class="abschnitt"><h3>Angaben im Lohnrechner</h3><div class="zahlen">'
+        + "<div><b>" + chf(w.brutto_jahr_chf / (w.loehne || 13)) + "</b><span>brutto/Monat × " + esc(w.loehne || 13) + " = " + chf(w.brutto_jahr_chf) + " im Jahr</span></div>"
+        + '<div class="gut"><b>ca. ' + eur(w.netto_monat_eur) + "</b><span>netto/Monat (Schätzung)</span></div>"
+        + "<div><b>" + esc(w.alter || "–") + " Jahre</b><span>" + esc(w.stand || "") + "</span></div>"
+        + '</div><p class="hinweis" style="margin-top:6px">Ob der Bruttolohn ein Wunsch, ein Angebot oder der heutige Lohn ist, wissen wir nicht – im Gespräch fragen.</p></div>';
+    }
+    var sonst = [["Wunschberuf", l.gv ? "" : l.wunschberuf], ["Wunschregion", l.wunschregion], ["Modell", l.modell], ["Ab wann", l.ab_wann], ["Nachricht", l.nachricht],
+                 ["Versicherung", l.versicherung_ok === true ? "Kontakt zum Versicherungspartner erlaubt" : l.versicherung_ok === false ? "Nicht erlaubt" : ""]].filter(function(x){ return x[1]; });
+    if(sonst.length) h += '<div class="abschnitt"><h3>Weitere Angaben</h3><dl class="daten">' + sonst.map(function(x){ return "<dt>" + x[0] + "</dt><dd>" + esc(x[1]) + "</dd>"; }).join("") + "</dl></div>";
+    return h;
+  }
+
+  function zeichneDetail(l){
+    var d = $("detail"), n = nummer(l.telefon), q = quelle(l), st = STATUS[l.status] || STATUS.neu;
+    d.classList.remove("leer-d"); document.body.classList.add("offen");
+    var vorname = l.vorname || "";
+    var wa = n ? "https://wa.me/" + n.wa + "?text=" + encodeURIComponent("Guten Tag " + name(l) + ", hier ist JobSprung Schweiz. Sie haben auf unserer Seite " + (q.was === "Gehaltsvergleich" ? "Ihren Gehaltsvergleich" : q.was === "Lohnrechner" ? "Ihren Schweizer Nettolohn" : "Informationen") + " angefordert. Wann passt Ihnen ein kurzes Telefonat?") : "";
+    d.innerHTML =
+      '<div class="dkopf"><div><h2>' + esc(name(l)) + '</h2><div class="grau">' + esc(datum(l.erstellt, true)) + " · " + esc(q.was) + " · " + esc(q.wo) + (q.anzeige ? " „" + esc(q.anzeige) + "“" : "") + "</div></div>"
+      + '<div style="display:flex;gap:6px;align-items:center"><span class="pill st-' + l.status + '">' + esc(st.t) + '</span><button class="btn hell zu" id="dZu" style="padding:6px 11px">✕</button></div></div>'
+      + '<div class="kontakt">'
+      + (n ? '<a class="k-tel" href="tel:' + esc(n.tel) + '">📞 Anrufen<span>' + esc(n.schoen) + "</span></a>" : '<a class="k-tel aus">📞 Anrufen<span>keine Nummer</span></a>')
+      + (n ? '<a class="k-wa" href="' + esc(wa) + '" target="_blank" rel="noopener">💬 WhatsApp<span>Nachricht vorbereiten</span></a>' : '<a class="k-wa aus">💬 WhatsApp<span>–</span></a>')
+      + (l.email ? '<a class="k-mail" href="mailto:' + esc(l.email) + '">✉️ E-Mail<span>' + esc(l.email.length > 22 ? l.email.slice(0, 20) + "…" : l.email) + "</span></a>" : '<a class="k-mail aus">✉️ E-Mail<span>–</span></a>')
+      + "</div>"
+      + (n && n.ergaenzt ? '<p class="hinweis">Nummer eingegeben als „' + esc(n.roh) + '“ – deutsche Vorwahl +49 ergänzt.</p>' : "")
+      + '<div class="abschnitt"><h3>Was ist passiert?</h3><div class="aktionen" id="akt">'
+      + ["nicht_erreicht","rueckruf","interessiert","abschluss","kein_interesse","ungueltig"].map(function(k){
+          return '<button data-st="' + k + '"' + (l.status === k ? ' class="an"' : "") + "><i>" + STATUS[k].i + "</i>" + STATUS[k].t + "</button>";
+        }).join("")
+      + '</div><div id="rrBox" class="rr" hidden><input type="datetime-local" id="rrZeit"><div class="schnell"><button data-plus="2h">in 2 Std.</button><button data-plus="morgen10">morgen 10 Uhr</button><button data-plus="morgen17">morgen 17 Uhr</button></div><button class="btn navy" id="rrOk" style="padding:9px 14px">Rückruf speichern</button></div>'
+      + (l.status === "nicht_erreicht" ? '<p class="hinweis" style="margin-top:6px">Bisher ' + l.versuche + " Anrufversuch" + (l.versuche === 1 ? "" : "e") + ". Nochmal nicht erreicht? Einfach erneut tippen.</p>" : "")
+      + (l.status === "rueckruf" && l.rueckruf ? '<p class="hinweis' + (faellig(l) ? " faellig" : "") + '" style="margin-top:6px">Rückruf geplant: ' + esc(datum(l.rueckruf, true)) + "</p>" : "")
+      + "</div>"
+      + '<div class="abschnitt"><h3>Notiz</h3><textarea id="notiz" placeholder="Was wurde besprochen? z. B. Kündigungsfrist, Wunschregion, Interesse Versicherung …"></textarea><div class="notiz-zeile"><button class="btn navy" id="notizOk">Notiz speichern</button></div></div>'
+      + '<div class="abschnitt"><h3>Kontaktdaten</h3><dl class="daten">'
+      + "<dt>Telefon</dt><dd>" + esc(l.telefon || "–") + "</dd><dt>E-Mail</dt><dd>" + esc(l.email || "–") + "</dd>"
+      + (l.wohnort && !l.gv ? "<dt>Wohnort</dt><dd>" + esc(l.wohnort) + "</dd>" : "")
+      + "</dl></div>"
+      + angabenHtml(l)
+      + '<div class="abschnitt"><h3>Verlauf</h3><ul class="verlauf" id="verlauf"><li class="grau">lädt …</li></ul></div>'
+      + (ich && ich.rolle === "admin" ? '<div class="gefahr"><button id="loeschen">Lead endgültig löschen</button> <span class="hinweis">z. B. wenn die Person das verlangt</span></div>' : "")
+      + '<p class="hinweis" style="margin-top:18px">Keine Jobgarantie versprechen. Will die Person keinen Kontakt mehr: „Kein Interesse“ wählen und Ivan Bescheid geben.</p>';
+    d.scrollTop = 0;
+    $("dZu").addEventListener("click", schliessen);
+    $("akt").addEventListener("click", function(e){
+      var b = e.target.closest("button"); if(!b) return;
+      if(b.dataset.st === "rueckruf"){ $("rrBox").hidden = !$("rrBox").hidden; if(!$("rrBox").hidden) setzeRR("morgen10"); return; }
+      speichereAktion(l.id, b.dataset.st, null);
+    });
+    d.querySelector(".schnell").addEventListener("click", function(e){ var b = e.target.closest("button"); if(b) setzeRR(b.dataset.plus); });
+    $("rrOk").addEventListener("click", function(){
+      var v = $("rrZeit").value; if(!v) return toast("Bitte Datum und Uhrzeit wählen.", true);
+      speichereAktion(l.id, "rueckruf", new Date(v).toISOString());
+    });
+    $("notizOk").addEventListener("click", function(){
+      var t = $("notiz").value.trim(); if(!t) return toast("Notiz ist leer.", true);
+      speichereAktion(l.id, null, null, t);
+    });
+    if($("loeschen")) $("loeschen").addEventListener("click", async function(){
+      if(!confirm("Lead „" + name(l) + "“ endgültig löschen? Das kann nicht rückgängig gemacht werden.")) return;
+      try{ await rpc("jobsprung_crm_lead_loeschen", { p_id:l.id }); toast("Gelöscht."); aktivId = null; schliessen(); laden(); }catch(x){ toast(x.message, true); }
+    });
+    ladeVerlauf(l.id);
+  }
+  function setzeRR(art){
+    var d = new Date();
+    if(art === "2h") d = new Date(Date.now() + 2 * 3600000);
+    else { d.setDate(d.getDate() + 1); d.setHours(art === "morgen17" ? 17 : 10, 0, 0, 0); }
+    var p = function(n){ return String(n).padStart(2, "0"); };
+    $("rrZeit").value = d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "T" + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+  async function speichereAktion(id, status, rueckruf, notiz){
+    var t = notiz != null ? notiz : ($("notiz") ? $("notiz").value.trim() : "");
+    try{
+      await rpc("jobsprung_crm_aktion", { p_id:id, p_status:status, p_rueckruf:rueckruf, p_notiz:t || null });
+      toast(status ? "Gespeichert: " + STATUS[status].t : "Notiz gespeichert");
+      delete verlaufCache[id];
+      await laden(true);
+      var l = leads.find(function(x){ return x.id === id; }); if(l) zeichneDetail(l);
+    }catch(x){ toast(x.message, true); }
+  }
+  async function ladeVerlauf(id){
+    try{
+      var v = verlaufCache[id] || (verlaufCache[id] = await rpc("jobsprung_crm_verlauf_lesen", { p_id:id }));
+      if(id !== aktivId && aktivId) return;
+      var el = $("verlauf"); if(!el) return;
+      el.innerHTML = v.length ? v.map(function(x){
+        var was = x.art === "status" ? (STATUS[x.status] ? STATUS[x.status].i + " " + STATUS[x.status].t : x.status) + (x.rueckruf ? " – " + datum(x.rueckruf) : "") : "📝 Notiz";
+        return '<li><div class="wann">' + esc(datum(x.zeit, true)) + " · " + esc(x.wer) + "</div><div><b>" + esc(was) + "</b></div>" + (x.text ? '<div class="txt">' + esc(x.text) + "</div>" : "") + "</li>";
+      }).join("") : '<li class="grau">Noch nichts passiert. Lead eingegangen ' + esc(seit((leads.find(function(l){ return l.id === id; }) || {}).erstellt)) + ".</li>";
+    }catch(x){ var el2 = $("verlauf"); if(el2) el2.innerHTML = '<li class="grau">' + esc(x.message) + "</li>"; }
+  }
+  function schliessen(){
+    var d = $("detail"); d.classList.add("leer-d"); d.innerHTML = '<div class="leer">Lead links anklicken</div>';
+    document.body.classList.remove("offen"); aktivId = null; zeichneListe();
+  }
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && aktivId) schliessen(); });
+
+  // ---------- Übersicht (Admin) ----------
+  async function zeichneUebersicht(){
+    var L = leads.filter(function(l){ return !l.test; });
+    var z = function(f){ return L.filter(f).length; };
+    var erreicht = function(l){ return ["interessiert","abschluss","kein_interesse"].indexOf(l.status) >= 0; };
+    var heute = new Date().toLocaleDateString("de-DE", { timeZone:TZ });
+    var kp = [
+      [L.length, "Leads gesamt"],
+      [z(function(l){ return l.status === "neu"; }), "noch nicht bearbeitet"],
+      [z(function(l){ return l.status === "rueckruf"; }), "Rückrufe offen"],
+      [z(function(l){ return new Date(l.erstellt).toLocaleDateString("de-DE", { timeZone:TZ }) === heute; }), "heute reingekommen"],
+      [z(erreicht), "erreicht"],
+      [z(function(l){ return l.status === "interessiert"; }), "interessiert"],
+      [z(function(l){ return l.status === "abschluss"; }), "Abschlüsse"]
+    ];
+    $("kpis").innerHTML = kp.map(function(k){ return '<div class="kpi"><b>' + k[0] + "</b><span>" + k[1] + "</span></div>"; }).join("");
+    var g = {};
+    L.forEach(function(l){ var q = quelle(l), k = q.was + " · " + q.wo; g[k] = g[k] || [0,0,0,0]; g[k][0]++; if(erreicht(l)) g[k][1]++; if(l.status === "interessiert") g[k][2]++; if(l.status === "abschluss") g[k][3]++; });
+    $("tQuelle").innerHTML = Object.keys(g).sort(function(a, b){ return g[b][0] - g[a][0]; }).map(function(k){ return "<tr><td>" + esc(k) + "</td><td>" + g[k].join("</td><td>") + "</td></tr>"; }).join("") || '<tr><td colspan="5" class="grau">Noch keine Leads.</td></tr>';
+    var akt = L.filter(function(l){ return l.geaendert; }).sort(function(a, b){ return new Date(b.geaendert) - new Date(a.geaendert); }).slice(0, 12);
+    $("tAkt").innerHTML = akt.map(function(l){ return '<li><div class="wann">' + esc(datum(l.geaendert, true)) + (l.geaendert_von ? " · " + esc(l.geaendert_von) : "") + "</div><b>" + esc(name(l)) + '</b> → <span class="pill st-' + l.status + '">' + esc((STATUS[l.status] || {}).t) + "</span>" + (l.letzte_notiz ? '<div class="txt grau">' + esc(l.letzte_notiz.slice(0, 140)) + "</div>" : "") + "</li>"; }).join("") || '<li class="grau">Noch keine Bearbeitung.</li>';
+  }
+
+  // ---------- Team (Admin) ----------
+  async function ladeTeam(){
+    try{
+      var t = await rpc("jobsprung_crm_team");
+      $("tTeam").innerHTML = t.map(function(n){
+        return "<tr><td><b>" + esc(n.name) + "</b><br><span class='grau'>" + esc(n.email) + "</span></td>"
+          + "<td>" + (n.rolle === "admin" ? "Admin" : "Closer") + "</td>"
+          + "<td>" + (n.aktiv ? (n.passwort_gesetzt ? '<span class="tag">aktiv</span>' : '<span class="tag" style="background:#fff1e0;color:#a85a00">Einladung offen</span>') : '<span class="tag aus">gesperrt</span>') + "</td>"
+          + "<td>" + esc(n.letzter_login ? datum(n.letzter_login, true) : "–") + "</td>"
+          + "<td>" + esc(n.aktionen_7t) + "</td>"
+          + '<td><button class="mini" data-a="aktiv" data-id="' + n.user_id + '" data-v="' + (!n.aktiv) + '">' + (n.aktiv ? "Sperren" : "Freischalten") + "</button>"
+          + '<button class="mini" data-a="link" data-id="' + n.user_id + '">Passwort-Link schicken</button></td></tr>';
+      }).join("") || '<tr><td colspan="6" class="grau">Noch keine Zugänge angelegt.</td></tr>';
+    }catch(x){ toast(x.message, true); }
+  }
+  $("tTeam").addEventListener("click", async function(e){
+    var b = e.target.closest("button"); if(!b) return;
+    try{
+      if(b.dataset.a === "aktiv"){ await rpc("jobsprung_crm_nutzer_setzen", { p_user:b.dataset.id, p_aktiv:b.dataset.v === "true" }); toast("Gespeichert"); ladeTeam(); }
+      if(b.dataset.a === "link"){ b.disabled = true; var j = await fn("link_senden", { user_id:b.dataset.id }, true); zeigeLink(j); b.disabled = false; }
+    }catch(x){ b.disabled = false; toast(x.message, true); }
+  });
+  function zeigeLink(j){
+    var el = $("nLink"); el.hidden = false;
+    el.innerHTML = (j.gesendet ? "✅ E-Mail ist raus. " : "⚠️ E-Mail konnte nicht gesendet werden. ")
+      + "Falls sie nicht ankommt, diesen Link direkt schicken (z. B. per WhatsApp, gilt nur kurz):<br><b>" + esc(j.link || "") + '</b><br><button class="mini" id="kopieren" style="margin-top:6px">Link kopieren</button>';
+    $("kopieren").addEventListener("click", function(){ navigator.clipboard.writeText(j.link).then(function(){ toast("Kopiert"); }); });
+  }
+  $("nf").addEventListener("submit", async function(e){
+    e.preventDefault(); msg("nMsg", "…"); $("nLink").hidden = true;
+    try{
+      var j = await fn("nutzer_anlegen", { name:$("nName").value.trim(), email:$("nMail").value.trim(), rolle:$("nRolle").value }, true);
+      msg("nMsg", "Zugang angelegt."); $("nName").value = $("nMail").value = "";
+      if(j.link) zeigeLink(j); ladeTeam();
+    }catch(x){ msg("nMsg", x.message, true); }
+  });
+
+  // ---------- Tabs / Start ----------
+  $("tabs").addEventListener("click", function(e){
+    var b = e.target.closest("button"); if(!b) return;
+    document.querySelectorAll("#tabs button").forEach(function(x){ x.classList.toggle("an", x === b); });
+    ["leads","uebersicht","team"].forEach(function(t){ $("t-" + t).hidden = (t !== b.dataset.tab); });
+    if(b.dataset.tab === "uebersicht") zeichneUebersicht();
+    if(b.dataset.tab === "team") ladeTeam();
+  });
+  $("neuLaden").addEventListener("click", function(){ verlaufCache = {}; laden(); toast("Aktualisiert"); });
+  function start(){
+    zeige("app");
+    $("wer").textContent = (ich.name || "") + (ich.rolle === "admin" ? " · Admin" : "");
+    document.querySelectorAll("[data-admin]").forEach(function(x){ x.hidden = ich.rolle !== "admin"; });
+    laden();
+    setInterval(function(){ if(!document.hidden) laden(true); }, 60000);
+    document.addEventListener("visibilitychange", function(){ if(!document.hidden) laden(true); });
+  }
+
+  // Einladungs-/Passwort-Link aus der E-Mail: #einladung=… oder #passwort=…
+  (async function init(){
+    if(DEMO){ s = { access_token:"demo" }; ich = { rolle:"admin", name:"Ivan (Demo)" }; return start(); }
+    var m = location.hash.match(/^#(einladung|passwort)=([^&]+)/);
+    if(m){
+      history.replaceState(null, "", location.pathname);
+      try{
+        speichern(await auth("verify", { body:{ type:m[1] === "einladung" ? "invite" : "recovery", token_hash:decodeURIComponent(m[2]) } }));
+        zeige("sPw"); $("pw1").focus(); return;
+      }catch(x){ zeige("s1"); msg("m1", "Der Link ist abgelaufen oder wurde schon benutzt. Bitte „Passwort vergessen?“ wählen.", true); return; }
+    }
+    var alt = localStorage.getItem(TOK);
+    if(alt){ try{ s = JSON.parse(alt); await frisch(); await weiter(); return; }catch(x){ localStorage.removeItem(TOK); s = null; } }
+    zeige("s1");
+  })();
+
+  // ---------- Demo (nur localhost mit ?demo, für Vorschau-Bilder) ----------
+  function demoRpc(name){
+    var jetzt = Date.now(), h = 3600000;
+    if(name === "jobsprung_crm_start") return { rolle:"admin", name:"Ivan (Demo)" };
+    if(name === "jobsprung_crm_verlauf_lesen") return [{ zeit:new Date(jetzt - 3 * h).toISOString(), wer:"Nadeem Rahman", art:"status", status:"nicht_erreicht", text:"Mailbox, morgen nochmal" }];
+    if(name === "jobsprung_crm_team") return [{ user_id:"1", name:"Nadeem Rahman", email:"nadeem@beispiel.de", rolle:"closer", aktiv:true, passwort_gesetzt:true, letzter_login:new Date(jetzt - h).toISOString(), aktionen_7t:12 }];
+    if(name !== "jobsprung_crm_leads") return { ok:true };
+    return [
+      { id:"a", erstellt:new Date(jetzt - 0.4 * h).toISOString(), vorname:"Max", nachname:"Muster", telefon:"01711234567", email:"max@beispiel.de", status:"neu", versuche:0, quelle:"gehaltsvergleich", utm_source:"meta", utm_content:"Gehaltsvergleich B – Zürich",
+        gv:{ beruf:"Zerspanungsmechaniker/in", abschluss:"lehre", erfahrung:"3-5", alter:30, gehalt_eur:3300, plz:"88045", ort:"Friedrichshafen" },
+        gv_ergebnis:{ de_land:{ median:4587 }, de_bundesland:"Baden-Württemberg", ch:[{ region:"Zürich", median:6457 },{ region:"Nordwestschweiz", median:6500 },{ region:"Zentralschweiz", median:6278 },{ region:"Ostschweiz", median:6191 },{ region:"Tessin", median:4582 }] } },
+      { id:"b", erstellt:new Date(jetzt - 5 * h).toISOString(), vorname:"Erika", nachname:"Beispiel", telefon:"1721212329", email:"erika@beispiel.de", status:"rueckruf", rueckruf:new Date(jetzt + 0.2 * h).toISOString(), versuche:1, geaendert:new Date(jetzt - 3 * h).toISOString(), geaendert_von:"Nadeem Rahman", quelle:"lohnrechner", utm_source:"meta", utm_content:"Lohnrechner B – Neugier",
+        lohn:{ brutto_jahr_chf:117000, loehne:13, netto_monat_eur:6376, alter:50, stand:"ledig" } },
+      { id:"c", erstellt:new Date(jetzt - 26 * h).toISOString(), vorname:"Tom", nachname:"Probe", telefon:"+41791234567", email:"tom@beispiel.ch", status:"nicht_erreicht", versuche:2, geaendert:new Date(jetzt - 4 * h).toISOString(), geaendert_von:"Nadeem Rahman", quelle:"lohnrechner", utm_source:"meta",
+        lohn:{ brutto_jahr_chf:78000, loehne:13, netto_monat_eur:5048, alter:55, stand:"verheiratet" } },
+      { id:"d", erstellt:new Date(jetzt - 50 * h).toISOString(), vorname:"Lena", nachname:"Test", telefon:"015112345678", email:"lena@beispiel.de", status:"interessiert", versuche:0, geaendert:new Date(jetzt - 20 * h).toISOString(), geaendert_von:"Nadeem Rahman", letzte_notiz:"Will nach Basel, Kündigungsfrist 3 Monate", utm_campaign:"js-ratgeber", utm_source:"meta", wunschberuf:"Elektroniker/in" }
+    ];
+  }
+})();
+</script>
+</body>
+</html>
