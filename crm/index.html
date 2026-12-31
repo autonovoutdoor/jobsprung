@@ -9,7 +9,10 @@
 <meta name="theme-color" content="#14213d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="JobSprung CRM">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://nrpwbbepwuauikqpcvxz.supabase.co; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/logo/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://nrpwbbepwuauikqpcvxz.supabase.co; img-src 'self' data: blob:; frame-src blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <style>
 :root{--navy:#14213d;--navy2:#1f3160;--rot:#e3262f;--rot2:#c81e27;--bg:#f3f5f9;--text:#1c2333;--grau:#5b6475;--linie:#e2e5ec;--ok:#1d8a4e}
 *{box-sizing:border-box}
@@ -22,8 +25,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .kopf{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff;padding:env(safe-area-inset-top) 0 0}
 .kopf .in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 16px}
 .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;white-space:nowrap}
-.logo i{width:30px;height:30px;border-radius:8px;background:var(--rot);display:grid;place-items:center;font-style:normal;font-weight:900}
-.logo small{font-weight:600;opacity:.75}
+.logo img{display:block;height:38px;width:auto}
+.logo-login{display:block;height:58px;width:auto;margin:0 0 14px}
+.logo small{font-weight:600;opacity:.75;border-left:1px solid rgba(255,255,255,.3);padding-left:9px}
 .tabs{display:flex;gap:4px;margin-left:8px}
 .tabs button{background:transparent;border:0;color:#cbd3e6;padding:7px 12px;border-radius:8px;cursor:pointer;font-weight:600}
 .tabs button.an{background:rgba(255,255,255,.14);color:#fff}
@@ -128,6 +132,16 @@ textarea{min-height:86px;resize:vertical}
 .doks li .nm small{display:block;color:var(--grau);font-size:12px}
 .doks li button{flex:0 0 auto}
 .dl{border:0;background:var(--rot);color:#fff;border-radius:8px;padding:7px 11px;font-weight:700;font-size:13px;cursor:pointer}
+.dl.hell{background:#fff;color:var(--navy);border:1px solid var(--linie);padding:7px 9px}
+.viewer{position:fixed;inset:0;z-index:90;background:rgba(10,16,32,.92);display:flex;flex-direction:column}
+.viewer .vk{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;color:#fff}
+.viewer .vk b{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.viewer .vk button{flex:0 0 auto;background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:8px;padding:8px 11px;font-weight:700;font-size:13.5px;cursor:pointer}
+.viewer .vb{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 10px calc(10px + env(safe-area-inset-bottom))}
+.viewer iframe{width:100%;height:100%;border:0;background:#fff;border-radius:8px}
+.viewer img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;background:#fff}
+.viewer .vmsg{color:#fff;text-align:center;max-width:420px;line-height:1.5}
+@media (max-width:860px){ .viewer .vk .nur-pc{display:none} }
 .pill.dok{background:#fff3c4;color:#7a5600;margin-left:4px}
 .pill.dok.neu{background:var(--rot);color:#fff}
 .ul-ok{margin-top:8px;background:#e3f6ec;border-radius:9px;padding:10px 12px;font-size:13.5px}
@@ -182,7 +196,8 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
 
 <!-- Anmelden -->
 <div id="s1" class="box schmal" hidden>
-  <h1>JobSprung CRM</h1>
+  <img class="logo-login" src="/assets/logo/logo.png" alt="JobSprung Schweiz" width="199" height="58">
+  <h1>CRM</h1>
   <p class="grau" style="margin:0">Anmeldung für das Team</p>
   <form id="f1" autocomplete="on">
     <label for="aMail">E-Mail</label>
@@ -244,7 +259,7 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
 <!-- App -->
 <div id="app" hidden>
   <div class="kopf"><div class="in">
-    <div class="logo"><i>J</i>JobSprung <small>CRM</small></div>
+    <div class="logo"><img src="/assets/logo/logo-weiss.png" alt="JobSprung Schweiz" width="131" height="38"><small>CRM</small></div>
     <nav class="tabs" id="tabs">
       <button data-tab="leads" class="an">Leads</button>
       <button data-tab="uebersicht" data-admin hidden>Übersicht</button>
@@ -299,6 +314,10 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
   </main>
 </div>
 
+<div id="viewer" class="viewer" hidden>
+  <div class="vk"><b id="vName"></b><button id="vTab" title="In neuem Tab öffnen">↗ Neuer Tab</button><button id="vLaden">⬇ Herunterladen</button><button id="vZu">✕ Schließen</button></div>
+  <div class="vb" id="vBody"></div>
+</div>
 <div id="toast" class="toast" hidden></div>
 
 <script>
@@ -631,7 +650,7 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
     $("ulBtn").addEventListener("click", function(){ unterlagenAnfordern(l, this); });
     $("ulStand").addEventListener("click", function(e){
       var b = e.target.closest("button[data-dok]"); if(!b) return;
-      if(b.dataset.weg) dokLoeschen(l, b.dataset.dok, b.dataset.name); else herunterladen(b.dataset.dok, b);
+      if(b.dataset.weg) dokLoeschen(l, b.dataset.dok, b.dataset.name); else if(b.dataset.ansehen) ansehen(b.dataset.dok, b); else herunterladen(b.dataset.dok, b);
     });
     ladeDokumente(l.id);
     ladeVerlauf(l.id);
@@ -655,7 +674,8 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
         h += '<ul class="doks">' + j.dateien.map(function(d){
           return '<li><span class="nm">' + (d.neu ? '<span class="pill dok neu" style="margin:0 5px 0 0">neu</span>' : "") + esc(d.name)
             + "<small>" + esc(ART[d.art] || d.art) + " · " + kb(d.groesse) + " · " + esc(datum(d.hochgeladen)) + "</small></span>"
-            + '<button class="dl" data-dok="' + d.id + '">⬇ Laden</button>'
+            + '<button class="dl" data-dok="' + d.id + '" data-ansehen="1">👁 Ansehen</button>'
+            + '<button class="dl hell" data-dok="' + d.id + '" title="Herunterladen">⬇</button>'
             + (ich && ich.rolle === "admin" ? '<button class="mini" data-dok="' + d.id + '" data-weg="1" data-name="' + esc(d.name) + '" title="Datei löschen">✕</button>' : "")
             + "</li>";
         }).join("") + "</ul>";
@@ -702,6 +722,46 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
     }catch(x){ toast(x.message, true); }
     finally{ btn.disabled = false; btn.textContent = t; }
   }
+  // Datei direkt im CRM anzeigen (PDF + Fotos), ohne sie aufs Gerät zu speichern
+  var vUrl = null, vName = "";
+  function viewerZu(){ $("viewer").hidden = true; $("vBody").innerHTML = ""; if(vUrl){ URL.revokeObjectURL(vUrl); vUrl = null; } document.body.style.overflow = ""; }
+  async function ansehen(id, btn){
+    btn.disabled = true; var t = btn.textContent; btn.textContent = "lädt …";
+    try{
+      var j, blob;
+      if(DEMO){ j = { name:"Demo.pdf" }; blob = new Blob(["%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj 2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj 3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 300 200]>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF"], { type:"application/pdf" }); }
+      else {
+        j = await fn("dokument_link", { id:id }, true);
+        var r = await fetch(j.url); if(!r.ok) throw new Error("Datei konnte nicht geladen werden (" + r.status + ")");
+        blob = await r.blob();
+      }
+      var typ = blob.type || "", nm = j.name || "Unterlage";
+      if(!typ || typ === "application/octet-stream"){
+        typ = /\.pdf$/i.test(nm) ? "application/pdf" : /\.jpe?g$/i.test(nm) ? "image/jpeg" : /\.png$/i.test(nm) ? "image/png" : /\.hei[cf]$/i.test(nm) ? "image/heic" : typ;
+        blob = new Blob([blob], { type:typ });
+      }
+      if(vUrl) URL.revokeObjectURL(vUrl);
+      vUrl = URL.createObjectURL(blob); vName = nm;
+      $("vName").textContent = nm;
+      var body = $("vBody");
+      if(typ === "application/pdf") body.innerHTML = '<iframe src="' + vUrl + '" title="' + esc(nm) + '"></iframe>';
+      else if(/^image\//.test(typ)){
+        body.innerHTML = '<img alt="' + esc(nm) + '">';
+        var img = body.querySelector("img");
+        img.onerror = function(){ body.innerHTML = '<div class="vmsg">Dieses Foto-Format (z. B. HEIC vom iPhone) kann dieser Browser nicht anzeigen.<br>Bitte „Herunterladen“ oder „Neuer Tab“ tippen.</div>'; };
+        img.src = vUrl;
+      }
+      else body.innerHTML = '<div class="vmsg">📄 Word-Dateien kann der Browser nicht direkt anzeigen.<br>Bitte „Herunterladen“ tippen – die Datei öffnet sich dann in Word bzw. auf dem Handy in der Vorschau.</div>';
+      $("viewer").hidden = false; document.body.style.overflow = "hidden";
+    }catch(x){ toast(x.message, true); }
+    finally{ btn.disabled = false; btn.textContent = t; }
+  }
+  $("vZu").addEventListener("click", viewerZu);
+  $("vTab").addEventListener("click", function(){ if(vUrl) window.open(vUrl, "_blank"); });
+  $("vLaden").addEventListener("click", function(){
+    if(!vUrl) return; var a = document.createElement("a"); a.href = vUrl; a.download = vName; document.body.appendChild(a); a.click(); a.remove();
+  });
+
   async function dokLoeschen(l, id, nm){
     if(!confirm("Datei „" + nm + "“ endgültig löschen?")) return;
     try{ if(!DEMO) await fn("dokument_loeschen", { id:id }, true); toast("Datei gelöscht"); delete verlaufCache[l.id]; await laden(true); ladeDokumente(l.id); ladeVerlauf(l.id); }
@@ -782,7 +842,7 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
     var d = $("detail"); d.classList.add("leer-d"); d.innerHTML = '<div class="leer">Lead links anklicken</div>';
     document.body.classList.remove("offen"); aktivId = null; zeichneListe();
   }
-  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && aktivId) schliessen(); });
+  document.addEventListener("keydown", function(e){ if(e.key !== "Escape") return; if(!$("viewer").hidden) return viewerZu(); if(aktivId) schliessen(); });
 
   // ---------- Übersicht (Admin) ----------
   async function zeichneUebersicht(){
