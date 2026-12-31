@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unterlagen hochladen – JobSprung Schweiz</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#14213d">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://nrpwbbepwuauikqpcvxz.supabase.co; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<style>
+:root{--navy:#14213d;--rot:#e3262f;--rot2:#c81e27;--bg:#f3f5f9;--text:#1c2333;--grau:#5b6475;--linie:#e2e5ec;--ok:#1d8a4e}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--text);background:var(--bg);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+header{background:#fff;border-bottom:1px solid var(--linie);padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;color:var(--navy);text-decoration:none;max-width:620px;margin:0 auto}
+.logo i{width:32px;height:32px;border-radius:9px;background:var(--rot);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:900}
+.logo small{font-weight:600;color:var(--rot);font-size:inherit}
+main{max-width:620px;margin:0 auto;padding:18px 16px calc(40px + env(safe-area-inset-bottom))}
+h1{font-size:24px;line-height:1.25;margin:4px 0 6px;color:var(--navy)}
+.lead{color:var(--grau);margin:0 0 16px}
+.karte{background:#fff;border:1px solid var(--linie);border-radius:14px;padding:16px;margin-bottom:12px}
+.art{display:flex;align-items:center;gap:12px}
+.art .ic{font-size:26px;width:44px;height:44px;border-radius:11px;background:var(--bg);display:grid;place-items:center;flex:0 0 auto}
+.art .tx{flex:1 1 auto;min-width:0}
+.art b{display:block;font-size:16.5px;color:var(--navy)}
+.art span{font-size:13.5px;color:var(--grau)}
+.wahl{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--navy);color:#fff;font-weight:700;padding:12px 16px;border-radius:11px;border:0;cursor:pointer;font-size:15.5px;flex:1 1 140px;font-family:inherit}
+.btn.hell{background:#fff;color:var(--navy);border:1px solid #cfd4de}
+.btn.rot{background:var(--rot)}
+.btn.rot:hover{background:var(--rot2)}
+.btn:disabled{opacity:.6;cursor:default}
+.dateien{list-style:none;margin:10px 0 0;padding:0}
+.dateien li{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--bg);border-radius:9px;margin-top:6px;font-size:14px}
+.dateien li .nm{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dateien li .gr{color:var(--grau);font-size:12.5px;white-space:nowrap}
+.dateien li.ok .st{color:var(--ok);font-weight:800}
+.dateien li.fehler{background:#fde8e6;color:#b42318}
+.dateien li button{background:none;border:0;color:var(--grau);cursor:pointer;font-size:13px;text-decoration:underline;padding:2px;font-family:inherit}
+.balken{height:4px;background:#dfe3ea;border-radius:3px;overflow:hidden;flex:0 0 60px}
+.balken i{display:block;height:100%;width:0;background:var(--navy);transition:width .2s}
+.fertig{position:sticky;bottom:0;background:linear-gradient(rgba(243,245,249,0),var(--bg) 30%);padding:18px 0 calc(6px + env(safe-area-inset-bottom))}
+.fertig .btn{width:100%;font-size:17px;padding:15px}
+.hinweis{font-size:13px;color:var(--grau);margin:8px 0 0}
+.hinweis a{color:var(--grau)}
+.danke{text-align:center;padding:30px 18px}
+.danke .gross{font-size:52px;line-height:1}
+.fehlerbox{background:#fff;border:1px solid var(--linie);border-radius:14px;padding:22px;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#b42318;color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;z-index:80;max-width:92vw;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+</style>
+</head>
+<body>
+<header><a class="logo" href="/"><i>↗</i>JobSprung <small>Schweiz</small></a></header>
+<main>
+  <div id="laedt" class="hinweis" style="text-align:center;padding:40px 0">Einen Moment …</div>
+
+  <div id="ungueltig" class="fehlerbox" hidden>
+    <div style="font-size:40px">⏳</div>
+    <h1 style="font-size:21px">Dieser Link ist nicht mehr gültig</h1>
+    <p class="lead" style="margin:0">Der Link ist abgelaufen oder unvollständig. Schreiben Sie uns kurz an <a href="mailto:info@jobsprung-schweiz.de">info@jobsprung-schweiz.de</a> – wir schicken Ihnen gerne einen neuen.</p>
+  </div>
+
+  <div id="seite" hidden>
+    <h1 id="titel">Ihre Unterlagen hochladen</h1>
+    <p class="lead">Laden Sie hier Ihre Unterlagen hoch – als PDF, Word-Datei oder einfach als Foto mit dem Handy. Sobald eine Datei hochgeladen ist, liegt sie bei uns.</p>
+
+    <div class="karte" data-art="lebenslauf">
+      <div class="art"><div class="ic">📄</div><div class="tx"><b>Lebenslauf</b><span>am wichtigsten</span></div></div>
+      <div class="wahl"><button class="btn" data-quelle="datei">Datei wählen</button><button class="btn hell" data-quelle="kamera">📷 Foto</button></div>
+      <ul class="dateien"></ul>
+    </div>
+    <div class="karte" data-art="zeugnis">
+      <div class="art"><div class="ic">📑</div><div class="tx"><b>Arbeitszeugnisse</b><span>auch mehrere Dateien oder Fotos</span></div></div>
+      <div class="wahl"><button class="btn" data-quelle="datei">Dateien wählen</button><button class="btn hell" data-quelle="kamera">📷 Foto</button></div>
+      <ul class="dateien"></ul>
+    </div>
+    <div class="karte" data-art="diplom">
+      <div class="art"><div class="ic">🎓</div><div class="tx"><b>Abschlüsse &amp; Diplome</b><span>Gesellenbrief, Meister, Zertifikate …</span></div></div>
+      <div class="wahl"><button class="btn" data-quelle="datei">Dateien wählen</button><button class="btn hell" data-quelle="kamera">📷 Foto</button></div>
+      <ul class="dateien"></ul>
+    </div>
+    <div class="karte" data-art="sonstiges">
+      <div class="art"><div class="ic">📎</div><div class="tx"><b>Sonstiges</b><span>falls Sie noch etwas schicken möchten</span></div></div>
+      <div class="wahl"><button class="btn" data-quelle="datei">Dateien wählen</button><button class="btn hell" data-quelle="kamera">📷 Foto</button></div>
+      <ul class="dateien"></ul>
+    </div>
+
+    <p class="hinweis">PDF, Word (doc/docx) oder Fotos (JPG, PNG, HEIC), bis <span id="maxMb">15</span> MB pro Datei. Ihre Unterlagen sieht nur unser Team. Wir verwenden sie nur, um Sie bei Ihrer Jobsuche in der Schweiz zu unterstützen. Mehr dazu in der <a href="/datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>. Link gültig bis <span id="bis"></span>.</p>
+
+    <div class="fertig"><button class="btn rot" id="fertigBtn" disabled>Fertig – Unterlagen absenden</button></div>
+  </div>
+
+  <div id="danke" class="karte danke" hidden>
+    <div class="gross">✅</div>
+    <h1 style="font-size:22px">Vielen Dank<span id="dankeName"></span>!</h1>
+    <p class="lead" style="margin:0 0 14px">Ihre Unterlagen sind bei uns angekommen. Wir melden uns bei Ihnen.</p>
+    <button class="btn hell" id="nochmehr" style="flex:none">Noch etwas nachreichen</button>
+  </div>
+</main>
+<input type="file" id="fDatei" accept="application/pdf,.pdf,.doc,.docx,image/jpeg,image/png,image/heic,image/heif,.heic" multiple hidden>
+<input type="file" id="fKamera" accept="image/*" capture="environment" hidden>
+<div id="toast" class="toast" hidden></div>
+
+<script>
+(function(){
+  "use strict";
+  var FN = "https://nrpwbbepwuauikqpcvxz.supabase.co/functions/v1/jobsprung-crm";
+  var DEMO = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]demo\b/.test(location.search);
+  var m = location.hash.match(/[#&]t=([A-Za-z0-9_-]{40,60})/), T = m ? m[1] : null;
+  var MAX_MB = 15, laufend = 0, anzahl = 0, zielArt = "lebenslauf";
+  function $(id){ return document.getElementById(id); }
+  function esc(x){ return String(x == null ? "" : x).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  var tt; function toast(t){ var e = $("toast"); e.textContent = t; e.hidden = false; clearTimeout(tt); tt = setTimeout(function(){ e.hidden = true; }, 4000); }
+  function groesse(b){ return b > 1048576 ? (b / 1048576).toFixed(1).replace(".", ",") + " MB" : Math.max(1, Math.round(b / 1024)) + " KB"; }
+  function zeige(id){ ["laedt","ungueltig","seite","danke"].forEach(function(x){ $(x).hidden = x !== id; }); }
+
+  async function rufe(aktion, body){
+    if(DEMO) return demo(aktion, body);
+    var r = await fetch(FN + "?aktion=" + aktion, { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(body) });
+    var j = await r.json().catch(function(){ return {}; });
+    if(!r.ok) throw new Error(j.fehler || "Das hat nicht geklappt – bitte nochmal versuchen.");
+    return j;
+  }
+  function liste(art){ return document.querySelector('.karte[data-art="' + art + '"] .dateien'); }
+  function zaehlen(){ anzahl = document.querySelectorAll(".dateien li.ok").length; $("fertigBtn").disabled = !anzahl || laufend > 0; $("fertigBtn").textContent = laufend > 0 ? "Wird hochgeladen …" : "Fertig – Unterlagen absenden" + (anzahl ? " (" + anzahl + ")" : ""); }
+  function eintragFertig(li, d){
+    li.className = "ok"; li.dataset.id = d.id;
+    li.innerHTML = '<span class="st">✓</span><span class="nm">' + esc(d.name) + '</span><span class="gr">' + groesse(d.groesse || 0) + '</span><button type="button" data-weg>entfernen</button>';
+  }
+
+  // Dateiauswahl
+  document.querySelectorAll(".karte[data-art] .btn").forEach(function(b){
+    b.addEventListener("click", function(){
+      zielArt = b.closest(".karte").dataset.art;
+      var inp = b.dataset.quelle === "kamera" ? $("fKamera") : $("fDatei");
+      inp.value = ""; inp.click();
+    });
+  });
+  [$("fDatei"), $("fKamera")].forEach(function(inp){
+    inp.addEventListener("change", function(){ Array.prototype.slice.call(inp.files || []).forEach(function(f){ hochladen(f, zielArt); }); });
+  });
+  document.addEventListener("click", async function(e){
+    var b = e.target.closest("[data-weg]"); if(!b) return;
+    var li = b.closest("li"); if(!confirm("Datei „" + li.querySelector(".nm").textContent + "“ wieder entfernen?")) return;
+    b.disabled = true;
+    try{ await rufe("upload_entfernen", { t:T, id:li.dataset.id }); li.remove(); zaehlen(); }
+    catch(x){ b.disabled = false; toast(x.message); }
+  });
+
+  function hochladen(f, art){
+    var li = document.createElement("li");
+    li.innerHTML = '<span class="nm">' + esc(f.name || "Foto") + '</span><span class="balken"><i></i></span>';
+    liste(art).appendChild(li);
+    if(f.size > MAX_MB * 1048576){ li.className = "fehler"; li.innerHTML = '<span class="nm">' + esc(f.name) + " – zu groß (max. " + MAX_MB + ' MB)</span><button type="button" onclick="this.parentNode.remove()">ok</button>'; return; }
+    laufend++; zaehlen();
+    var fertig = function(){ laufend--; zaehlen(); };
+    if(DEMO){ setTimeout(function(){ eintragFertig(li, { id:String(Math.random()), name:f.name || "Foto.jpg", groesse:f.size }); fertig(); }, 700); return; }
+    var fd = new FormData(); fd.append("t", T); fd.append("art", art); fd.append("datei", f, f.name || "Foto.jpg");
+    var x = new XMLHttpRequest();
+    x.open("POST", FN + "?aktion=upload_datei");
+    x.upload.onprogress = function(ev){ if(ev.lengthComputable){ var i = li.querySelector(".balken i"); if(i) i.style.width = Math.round(ev.loaded / ev.total * 100) + "%"; } };
+    x.onload = function(){
+      var j = {}; try{ j = JSON.parse(x.responseText); }catch(e){}
+      if(x.status === 200 && j.datei) eintragFertig(li, j.datei);
+      else { li.className = "fehler"; li.innerHTML = '<span class="nm">' + esc(f.name || "Foto") + " – " + esc(j.fehler || "Fehler beim Hochladen") + '</span><button type="button" onclick="this.parentNode.remove()">ok</button>'; if(x.status === 410) zeige("ungueltig"); }
+      fertig();
+    };
+    x.onerror = function(){ li.className = "fehler"; li.innerHTML = '<span class="nm">' + esc(f.name || "Foto") + ' – keine Verbindung, bitte nochmal</span><button type="button" onclick="this.parentNode.remove()">ok</button>'; fertig(); };
+    x.send(fd);
+  }
+
+  $("fertigBtn").addEventListener("click", async function(){
+    var b = this; b.disabled = true;
+    try{ await rufe("upload_fertig", { t:T }); zeige("danke"); window.scrollTo(0, 0); }
+    catch(e){ toast(e.message); zaehlen(); }
+  });
+  $("nochmehr").addEventListener("click", function(){ zeige("seite"); });
+  window.addEventListener("beforeunload", function(e){ if(laufend > 0){ e.preventDefault(); e.returnValue = ""; } });
+
+  (async function(){
+    if(!T && !DEMO) return zeige("ungueltig");
+    try{
+      var j = await rufe("upload_info", { t:T });
+      if(!j.ok) return zeige("ungueltig");
+      MAX_MB = j.max_mb || 15; $("maxMb").textContent = MAX_MB;
+      if(j.vorname){ $("titel").textContent = "Guten Tag " + j.vorname + ", hier können Sie Ihre Unterlagen hochladen"; $("dankeName").textContent = ", " + j.vorname; }
+      $("bis").textContent = new Date(j.gueltig_bis).toLocaleDateString("de-DE", { day:"2-digit", month:"2-digit", year:"numeric" });
+      (j.dateien || []).forEach(function(d){ var li = document.createElement("li"); eintragFertig(li, d); (liste(d.art) || liste("sonstiges")).appendChild(li); });
+      zeige("seite"); zaehlen();
+    }catch(e){ zeige("ungueltig"); }
+  })();
+
+  function demo(aktion){
+    if(aktion === "upload_info") return { ok:true, vorname:"Max", gueltig_bis:new Date(Date.now() + 14 * 864e5).toISOString(), dateien:[{ id:"1", name:"Lebenslauf_Max_Muster.pdf", art:"lebenslauf", groesse:284000 }], max_mb:15 };
+    return { ok:true };
+  }
+})();
+</script>
+</body>
+</html>

@@ -118,6 +118,23 @@ textarea{min-height:86px;resize:vertical}
 .verlauf li:last-child{border-bottom:0}
 .verlauf .wann{color:var(--grau);font-size:12.5px}
 .verlauf .txt{white-space:pre-wrap;margin-top:2px}
+.unterlagen{background:#f6f8fc;border:1px solid var(--linie);border-radius:12px;padding:12px 14px}
+.unterlagen h3{margin-bottom:6px}
+.btn-ul{width:100%;background:var(--navy);color:#fff;border:0;border-radius:11px;padding:12px;font-weight:700;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}
+.btn-ul:disabled{opacity:.6;cursor:default}
+.doks{list-style:none;margin:8px 0 0;padding:0}
+.doks li{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#fff;border:1px solid var(--linie);border-radius:9px;margin-top:6px;font-size:14px}
+.doks li .nm{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.doks li .nm small{display:block;color:var(--grau);font-size:12px}
+.doks li button{flex:0 0 auto}
+.dl{border:0;background:var(--rot);color:#fff;border-radius:8px;padding:7px 11px;font-weight:700;font-size:13px;cursor:pointer}
+.pill.dok{background:#fff3c4;color:#7a5600;margin-left:4px}
+.pill.dok.neu{background:var(--rot);color:#fff}
+.ul-ok{margin-top:8px;background:#e3f6ec;border-radius:9px;padding:10px 12px;font-size:13.5px}
+.ul-ok .zeile2{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ul-ok a,.ul-ok button{flex:1 1 140px;text-align:center;border-radius:8px;padding:8px 10px;font-weight:700;font-size:13.5px;text-decoration:none;cursor:pointer;border:0}
+.ul-ok a{background:#1fa855;color:#fff}
+.ul-ok button{background:#fff;color:var(--navy);border:1px solid var(--linie)}
 .gefahr{margin-top:22px;padding-top:14px;border-top:1px solid var(--linie)}
 .gefahr button{background:none;border:1px solid #f3c4c0;color:#b42318;border-radius:8px;padding:7px 11px;cursor:pointer;font-size:13px}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;z-index:80;box-shadow:0 8px 24px rgba(0,0,0,.2)}
@@ -400,12 +417,13 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
     interessiert:{ t:"Interessiert", i:"👍" }, abschluss:{ t:"Abschluss", i:"✅" }, kein_interesse:{ t:"Kein Interesse", i:"👎" }, ungueltig:{ t:"Ungültig", i:"🚫" }
   };
   var FILTER = [
-    ["todo","Zu tun", function(l){ return ["neu","nicht_erreicht","rueckruf"].indexOf(l.status) >= 0; }],
+    ["todo","Zu tun", function(l){ return ["neu","nicht_erreicht","rueckruf"].indexOf(l.status) >= 0 || l.dok_neu > 0; }],
     ["neu","Neu", function(l){ return l.status === "neu"; }],
     ["rueckruf","Rückruf", function(l){ return l.status === "rueckruf"; }],
     ["interessiert","Interessiert", function(l){ return l.status === "interessiert"; }],
     ["abschluss","Abschluss", function(l){ return l.status === "abschluss"; }],
     ["erledigt","Erledigt", function(l){ return l.status === "kein_interesse" || l.status === "ungueltig"; }],
+    ["unterlagen","📎 Unterlagen", function(l){ return l.dok > 0 || !!l.angefordert; }],
     ["alle","Alle", function(){ return true; }]
   ];
   var ABSCHLUSS = { ohne:"Ohne Berufsabschluss", lehre:"Berufsausbildung", meister:"Meister / Techniker", fh:"Bachelor / FH", uni:"Master / Uni" };
@@ -444,6 +462,7 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
   function faellig(l){ return l.status === "rueckruf" && l.rueckruf && new Date(l.rueckruf).getTime() <= Date.now() + 15 * 60000; }
   function sortWert(l){
     if(l.status === "rueckruf" && l.rueckruf) return 3e13 - new Date(l.rueckruf).getTime(); // fällige Rückrufe ganz oben, frühester zuerst
+    if(l.dok_neu > 0) return 2.5e13 + new Date(l.geaendert || l.erstellt).getTime(); // neue Unterlagen gleich danach
     if(l.status === "neu") return 2e13 + new Date(l.erstellt).getTime();
     return new Date(l.geaendert || l.erstellt).getTime();
   }
@@ -490,7 +509,9 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
         + '<div class="n">' + (l.status === "neu" ? '<span class="neu-punkt"></span>' : "") + esc(name(l)) + (l.test ? ' <span class="pill st-ungueltig">Test</span>' : "") + "</div>"
         + '<div class="z">' + esc(seit(l.erstellt)) + "</div>"
         + '<div class="u">' + esc(unten) + "</div>"
-        + '<div class="s"><span class="pill st-' + l.status + '">' + esc(stTxt) + "</span></div>"
+        + '<div class="s"><span class="pill st-' + l.status + '">' + esc(stTxt) + "</span>"
+        + (l.dok_neu > 0 ? '<span class="pill dok neu">📎 ' + l.dok_neu + " neu</span>" : l.dok > 0 ? '<span class="pill dok">📎 ' + l.dok + "</span>" : l.angefordert ? '<span class="pill dok" title="Unterlagen angefordert, noch nichts da">📎 …</span>' : "")
+        + "</div>"
         + (rr ? '<div></div>' + rr : "")
         + "</div>";
     }).join("");
@@ -557,6 +578,9 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
       + (l.status === "nicht_erreicht" ? '<p class="hinweis" style="margin-top:6px">Bisher ' + l.versuche + " Anrufversuch" + (l.versuche === 1 ? "" : "e") + ". Nochmal nicht erreicht? Einfach erneut tippen.</p>" : "")
       + (l.status === "rueckruf" && l.rueckruf ? '<p class="hinweis' + (faellig(l) ? " faellig" : "") + '" style="margin-top:6px">Rückruf geplant: ' + esc(datum(l.rueckruf, true)) + "</p>" : "")
       + "</div>"
+      + '<div class="abschnitt unterlagen"><h3>📎 Unterlagen</h3>'
+      + '<button class="btn-ul" id="ulBtn">' + (l.email ? "📎 Unterlagen anfordern <span style=\"font-weight:500;opacity:.85\">(E-Mail mit Upload-Link)</span>" : "📎 Upload-Link für WhatsApp erstellen") + "</button>"
+      + '<div id="ulOk"></div><div id="ulStand"><p class="hinweis">lädt …</p></div></div>'
       + (l.email ? '<div class="abschnitt mailbox" id="mailBox" hidden><h3>E-Mail an ' + esc(l.email) + '</h3>'
         + '<select id="mVorlage"><option value="">Vorlage wählen …</option><option value="nicht_erreicht">Nicht erreicht – um Rückruf bitten</option><option value="termin">Termin bestätigen</option><option value="frei">Eigener Text</option></select>'
         + '<label for="mBetreff">Betreff</label><input id="mBetreff" maxlength="150">'
@@ -601,11 +625,94 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
       speichereAktion(l.id, null, null, t);
     });
     if($("loeschen")) $("loeschen").addEventListener("click", async function(){
-      if(!confirm("Lead „" + name(l) + "“ endgültig löschen? Das kann nicht rückgängig gemacht werden.")) return;
-      try{ await rpc("jobsprung_crm_lead_loeschen", { p_id:l.id }); toast("Gelöscht."); aktivId = null; schliessen(); laden(); }catch(x){ toast(x.message, true); }
+      if(!confirm("Lead „" + name(l) + "“ endgültig löschen?" + (l.dok ? " Auch die " + l.dok + " hochgeladene(n) Datei(en) werden gelöscht." : "") + " Das kann nicht rückgängig gemacht werden.")) return;
+      try{ if(DEMO) toast("Demo"); else await fn("lead_loeschen", { anfrage_id:l.id }, true); toast("Gelöscht."); aktivId = null; schliessen(); laden(); }catch(x){ toast(x.message, true); }
     });
+    $("ulBtn").addEventListener("click", function(){ unterlagenAnfordern(l, this); });
+    $("ulStand").addEventListener("click", function(e){
+      var b = e.target.closest("button[data-dok]"); if(!b) return;
+      if(b.dataset.weg) dokLoeschen(l, b.dataset.dok, b.dataset.name); else herunterladen(b.dataset.dok, b);
+    });
+    ladeDokumente(l.id);
     ladeVerlauf(l.id);
   }
+
+  // ---------- Unterlagen ----------
+  var ART = { lebenslauf:"Lebenslauf", zeugnis:"Arbeitszeugnis", diplom:"Diplom / Abschluss", sonstiges:"Sonstiges" };
+  var dokStand = {}; // je Lead: Anzahl Dateien beim letzten Laden (für Live-Aktualisierung während des Telefonats)
+  function kb(b){ return b > 1048576 ? (b / 1048576).toFixed(1).replace(".", ",") + " MB" : Math.max(1, Math.round((b || 0) / 1024)) + " KB"; }
+  async function ladeDokumente(id, still){
+    try{
+      var j = await rpc("jobsprung_crm_dokumente", { p_id:id });
+      if(id !== aktivId) return;
+      var el = $("ulStand"); if(!el) return;
+      var alt = dokStand[id]; dokStand[id] = j.dateien.length;
+      if(still && alt === j.dateien.length) return;
+      if(still && alt != null && j.dateien.length > alt) toast("📎 Neue Unterlagen sind da!");
+      var offen = (j.links || []).filter(function(u){ return new Date(u.gueltig_bis) > new Date(); });
+      var h = "";
+      if(j.dateien.length){
+        h += '<ul class="doks">' + j.dateien.map(function(d){
+          return '<li><span class="nm">' + (d.neu ? '<span class="pill dok neu" style="margin:0 5px 0 0">neu</span>' : "") + esc(d.name)
+            + "<small>" + esc(ART[d.art] || d.art) + " · " + kb(d.groesse) + " · " + esc(datum(d.hochgeladen)) + "</small></span>"
+            + '<button class="dl" data-dok="' + d.id + '">⬇ Laden</button>'
+            + (ich && ich.rolle === "admin" ? '<button class="mini" data-dok="' + d.id + '" data-weg="1" data-name="' + esc(d.name) + '" title="Datei löschen">✕</button>' : "")
+            + "</li>";
+        }).join("") + "</ul>";
+      }
+      if(offen.length){
+        var u = offen[0];
+        h += '<p class="hinweis" style="margin-top:8px">' + (u.fertig ? "✅ Lead hat am " + esc(datum(u.fertig)) + " auf „Fertig“ getippt." : "⏳ Angefordert " + esc(seit(u.erstellt)) + (u.von ? " von " + esc(u.von) : "") + " – " + (j.dateien.length ? "Lead kann noch weitere Dateien hochladen." : "noch nichts hochgeladen. Neue Dateien erscheinen hier automatisch."))
+          + " Link gültig bis " + esc(new Date(u.gueltig_bis).toLocaleDateString("de-DE", { timeZone:TZ })) + ".</p>";
+      } else if(!j.dateien.length){
+        h += '<p class="hinweis" style="margin-top:8px">Noch keine Unterlagen. Ein Klick schickt dem Lead eine E-Mail mit seinem persönlichen Upload-Link (14 Tage gültig) – ideal während des Telefonats.</p>';
+      }
+      el.innerHTML = h;
+      if(!still){ var l = leads.find(function(x){ return x.id === id; }); if(l && l.dok_neu){ l.dok_neu = 0; zeichneListe(); } }
+    }catch(x){ var e2 = $("ulStand"); if(e2) e2.innerHTML = '<p class="hinweis">' + esc(x.message) + "</p>"; }
+  }
+  async function unterlagenAnfordern(l, btn){
+    var perMail = !!l.email;
+    var frage = perMail
+      ? "Unterlagen jetzt anfordern?\n\n" + name(l) + " bekommt sofort eine E-Mail an " + l.email + " mit einem persönlichen Upload-Link (14 Tage gültig)."
+      : "Dieser Lead hat keine E-Mail-Adresse.\n\nUpload-Link erstellen, um ihn per WhatsApp zu schicken?";
+    if(!confirm(frage)) return;
+    btn.disabled = true; var altTxt = btn.innerHTML; btn.textContent = "Wird gesendet …";
+    try{
+      var j = DEMO ? { ok:true, link:"https://jobsprung-schweiz.de/unterlagen/#t=DEMO", gesendet:perMail, an:l.email } : await fn("unterlagen_anfordern", { anfrage_id:l.id, per_mail:perMail }, true);
+      var n = nummer(l.telefon);
+      var waText = "Guten Tag " + name(l) + ", hier ist JobSprung Schweiz. Wie besprochen: Über diesen persönlichen Link können Sie Ihre Unterlagen (Lebenslauf, Zeugnisse) hochladen – auch als Foto mit dem Handy: " + j.link;
+      $("ulOk").innerHTML = '<div class="ul-ok">' + (j.gesendet ? "✅ <b>E-Mail ist raus</b> an " + esc(j.an || l.email) + ". Tipp: Lead soll gleich ins Postfach schauen (auch Spam)." : perMail ? "⚠️ <b>E-Mail ging nicht raus.</b> Bitte den Link per WhatsApp schicken." : "✅ Link erstellt – jetzt per WhatsApp schicken.")
+        + '<div class="zeile2">' + (n ? '<a href="https://wa.me/' + esc(n.wa) + "?text=" + encodeURIComponent(waText) + '" target="_blank" rel="noopener">💬 Link per WhatsApp</a>' : "") + '<button id="ulKopie">Link kopieren</button></div></div>';
+      $("ulKopie").addEventListener("click", function(){ navigator.clipboard.writeText(j.link).then(function(){ toast("Link kopiert"); }); });
+      btn.innerHTML = "📎 Nochmal anfordern"; btn.disabled = false;
+      delete verlaufCache[l.id]; dokStand[l.id] = null;
+      await laden(true); ladeDokumente(l.id); ladeVerlauf(l.id);
+    }catch(x){ btn.disabled = false; btn.innerHTML = altTxt; toast(x.message, true); }
+  }
+  async function herunterladen(id, btn){
+    btn.disabled = true; var t = btn.textContent; btn.textContent = "…";
+    try{
+      if(DEMO){ toast("Demo: kein Download"); return; }
+      var j = await fn("dokument_link", { id:id }, true);
+      var r = await fetch(j.url); if(!r.ok) throw new Error("Download fehlgeschlagen (" + r.status + ")");
+      var u = URL.createObjectURL(await r.blob()), a = document.createElement("a");
+      a.href = u; a.download = j.name || "Unterlage"; document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(u); a.remove(); }, 5000);
+    }catch(x){ toast(x.message, true); }
+    finally{ btn.disabled = false; btn.textContent = t; }
+  }
+  async function dokLoeschen(l, id, nm){
+    if(!confirm("Datei „" + nm + "“ endgültig löschen?")) return;
+    try{ if(!DEMO) await fn("dokument_loeschen", { id:id }, true); toast("Datei gelöscht"); delete verlaufCache[l.id]; await laden(true); ladeDokumente(l.id); ladeVerlauf(l.id); }
+    catch(x){ toast(x.message, true); }
+  }
+  // Während ein Lead offen ist und Unterlagen angefordert sind: alle 15 Sek. nachsehen, ob schon etwas da ist
+  setInterval(function(){
+    if(!aktivId || document.hidden || DEMO) return;
+    var l = leads.find(function(x){ return x.id === aktivId; });
+    if(l && l.angefordert) ladeDokumente(aktivId, true);
+  }, 15000);
   // ---------- E-Mail aus dem CRM ----------
   var meineSig = null;
   function standardSig(){ return "Viele Grüße\n" + ((ich && ich.name) || "") + "\nJobSprung Schweiz\ninfo@jobsprung-schweiz.de · jobsprung-schweiz.de"; }
@@ -665,6 +772,7 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
       var el = $("verlauf"); if(!el) return;
       el.innerHTML = v.length ? v.map(function(x){
         if(x.art === "mail") return '<li><div class="wann">' + esc(datum(x.zeit, true)) + " · " + esc(x.wer) + "</div><div><b>✉️ E-Mail gesendet: " + esc(x.betreff || "") + '</b></div><details><summary class="grau" style="cursor:pointer;font-size:13px">Text anzeigen</summary><div class="txt">' + esc(x.text || "") + "</div></details></li>";
+        if(x.art === "unterlagen") return '<li><div class="wann">' + esc(datum(x.zeit, true)) + " · " + esc(x.wer) + '</div><div><b>📎 Unterlagen</b></div><div class="txt">' + esc(x.text || "") + "</div></li>";
         var was = x.art === "status" ? (STATUS[x.status] ? STATUS[x.status].i + " " + STATUS[x.status].t : x.status) + (x.rueckruf ? " – " + datum(x.rueckruf) : "") : "📝 Notiz";
         return '<li><div class="wann">' + esc(datum(x.zeit, true)) + " · " + esc(x.wer) + "</div><div><b>" + esc(was) + "</b></div>" + (x.text ? '<div class="txt">' + esc(x.text) + "</div>" : "") + "</li>";
       }).join("") : '<li class="grau">Noch nichts passiert. Lead eingegangen ' + esc(seit((leads.find(function(l){ return l.id === id; }) || {}).erstellt)) + ".</li>";
@@ -776,6 +884,11 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
     var jetzt = Date.now(), h = 3600000;
     if(name === "jobsprung_crm_start") return { rolle:"admin", name:"Ivan (Demo)" };
     if(name === "jobsprung_crm_ich_signatur") return null;
+    if(name === "jobsprung_crm_dokumente") return arguments[1] && arguments[1].p_id === "b"
+      ? { dateien:[{ id:"d1", name:"Lebenslauf_Erika_Beispiel.pdf", art:"lebenslauf", groesse:312000, hochgeladen:new Date(jetzt - 0.1 * h).toISOString(), neu:true },
+                   { id:"d2", name:"IMG_4711.jpg", art:"zeugnis", groesse:2400000, hochgeladen:new Date(jetzt - 0.1 * h).toISOString(), neu:true }],
+          links:[{ erstellt:new Date(jetzt - 0.3 * h).toISOString(), gueltig_bis:new Date(jetzt + 300 * h).toISOString(), fertig:new Date(jetzt - 0.05 * h).toISOString(), von:"Nadeem Rahman" }] }
+      : { dateien:[], links:[] };
     if(name === "jobsprung_crm_verlauf_lesen") return [{ zeit:new Date(jetzt - 3 * h).toISOString(), wer:"Nadeem Rahman", art:"status", status:"nicht_erreicht", text:"Mailbox, morgen nochmal" }];
     if(name === "jobsprung_crm_team") return [{ user_id:"1", name:"Nadeem Rahman", email:"nadeem@beispiel.de", rolle:"closer", aktiv:true, passwort_gesetzt:true, letzter_login:new Date(jetzt - h).toISOString(), aktionen_7t:12 }];
     if(name !== "jobsprung_crm_leads") return { ok:true };
@@ -783,7 +896,7 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
       { id:"a", erstellt:new Date(jetzt - 0.4 * h).toISOString(), vorname:"Max", nachname:"Muster", telefon:"01711234567", email:"max@beispiel.de", status:"neu", versuche:0, quelle:"gehaltsvergleich", utm_source:"meta", utm_content:"Gehaltsvergleich B – Zürich",
         gv:{ beruf:"Zerspanungsmechaniker/in", abschluss:"lehre", erfahrung:"3-5", alter:30, gehalt_eur:3300, plz:"88045", ort:"Friedrichshafen" },
         gv_ergebnis:{ de_land:{ median:4587 }, de_bundesland:"Baden-Württemberg", ch:[{ region:"Zürich", median:6457 },{ region:"Nordwestschweiz", median:6500 },{ region:"Zentralschweiz", median:6278 },{ region:"Ostschweiz", median:6191 },{ region:"Tessin", median:4582 }] } },
-      { id:"b", erstellt:new Date(jetzt - 5 * h).toISOString(), vorname:"Erika", nachname:"Beispiel", telefon:"1721212329", email:"erika@beispiel.de", status:"rueckruf", rueckruf:new Date(jetzt + 0.2 * h).toISOString(), versuche:1, geaendert:new Date(jetzt - 3 * h).toISOString(), geaendert_von:"Nadeem Rahman", quelle:"lohnrechner", utm_source:"meta", utm_content:"Lohnrechner B – Neugier",
+      { id:"b", erstellt:new Date(jetzt - 5 * h).toISOString(), vorname:"Erika", nachname:"Beispiel", telefon:"1721212329", email:"erika@beispiel.de", status:"rueckruf", rueckruf:new Date(jetzt + 0.2 * h).toISOString(), versuche:1, dok:2, dok_neu:2, angefordert:new Date(jetzt - 0.3 * h).toISOString(), geaendert:new Date(jetzt - 3 * h).toISOString(), geaendert_von:"Nadeem Rahman", quelle:"lohnrechner", utm_source:"meta", utm_content:"Lohnrechner B – Neugier",
         lohn:{ brutto_jahr_chf:117000, loehne:13, netto_monat_eur:6376, alter:50, stand:"ledig" } },
       { id:"c", erstellt:new Date(jetzt - 26 * h).toISOString(), vorname:"Tom", nachname:"Probe", telefon:"+41791234567", email:"tom@beispiel.ch", status:"nicht_erreicht", versuche:2, geaendert:new Date(jetzt - 4 * h).toISOString(), geaendert_von:"Nadeem Rahman", quelle:"lohnrechner", utm_source:"meta",
         lohn:{ brutto_jahr_chf:78000, loehne:13, netto_monat_eur:5048, alter:55, stand:"verheiratet" } },
