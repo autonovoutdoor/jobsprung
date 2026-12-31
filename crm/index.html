@@ -276,7 +276,7 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
         </form>
         <div id="nMsg" class="msg"></div>
         <div id="nLink" class="linkbox" hidden></div>
-        <p class="grau" style="font-size:13px;margin:12px 0 0"><b>Closer</b>: sieht und bearbeitet alle Leads. <b>Admin</b>: zusätzlich Übersicht, Team, Testeinträge und Löschen (nur mit Authenticator-Code).</p>
+        <p class="grau" style="font-size:13px;margin:12px 0 0"><b>Closer</b>: sieht und bearbeitet alle Leads. <b>Admin</b>: zusätzlich Übersicht, Team, Testeinträge und Löschen.</p>
       </div>
     </section>
   </main>
@@ -342,8 +342,8 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
   async function weiter(){
     var st = await rpc("jobsprung_crm_start");
     ich = st;
-    if(st.admin_moeglich && st.aal !== "aal2"){
-      // Admin braucht 2-Faktor
+    if(!st.rolle && st.admin_moeglich && st.aal !== "aal2"){
+      // nur Verwaltungs-/Antonov-Admin ohne CRM-Zugang braucht 2-Faktor; CRM-Admins nicht
       var u = await auth("user", { method:"GET", mitToken:true });
       var fs = (u.factors || []).filter(function(f){ return f.factor_type === "totp"; });
       var ok = fs.find(function(f){ return f.status === "verified"; });
