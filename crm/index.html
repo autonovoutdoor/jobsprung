@@ -521,7 +521,7 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
     $("liste").innerHTML = arr.map(function(l){
       var q = quelle(l), st = STATUS[l.status] || STATUS.neu;
       var beruf = (l.gv && l.gv.beruf) || l.wunschberuf || "";
-      var unten = [beruf, q.was + (q.wo !== "direkt" ? " · " + q.wo : "")].filter(Boolean).join(" · ");
+      var unten = [beruf, situation(l, true), q.was + (q.wo !== "direkt" ? " · " + q.wo : "")].filter(Boolean).join(" · ");
       var stTxt = st.t + (l.status === "nicht_erreicht" && l.versuche > 1 ? " ×" + l.versuche : "");
       var rr = l.status === "rueckruf" && l.rueckruf ? '<div class="z' + (faellig(l) ? " faellig" : "") + '">📅 ' + esc(datum(l.rueckruf)) + "</div>" : "";
       return '<div class="karte' + (l.id === aktivId ? " aktiv" : "") + '" data-id="' + l.id + '">'
@@ -541,8 +541,20 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
     var l = leads.find(function(x){ return x.id === aktivId; }); if(l) zeichneDetail(l);
   });
 
+  // Situation aus dem Lohnrechner (seit 01.01.2027): arbeitet schon in CH? beworben? seit wann?
+  var SEIT = { unter1:"weniger als 1 Monat", "1-3":"1–3 Monaten", "3-6":"3–6 Monaten", ueber6:"mehr als 6 Monaten" };
+  function situation(l, kurz){
+    var s = l.situation; if (!s || !s.in_ch) return "";
+    if (s.in_ch === "ja") return kurz ? "arbeitet schon in CH" : "🇨🇭 Arbeitet bereits in der Schweiz";
+    if (s.beworben === "nein") return kurz ? "noch nicht beworben" : "Arbeitet noch nicht in der Schweiz · hat sich noch nicht beworben";
+    if (s.beworben === "ja") return kurz ? "bewirbt sich seit " + (SEIT[s.seit] || "?").replace("weniger als ", "< ").replace("mehr als ", "> ").replace("Monaten", "Mon.").replace("Monat", "Mon.")
+      : "Arbeitet noch nicht in der Schweiz · bewirbt sich seit " + (SEIT[s.seit] || "unbekannt");
+    return kurz ? "arbeitet noch nicht in CH" : "Arbeitet noch nicht in der Schweiz";
+  }
   function angabenHtml(l){
     var h = "";
+    var sit = situation(l);
+    if (sit) h += '<div class="abschnitt"><h3>Situation</h3><div class="zahlen"><div class="gut" style="grid-column:1/-1"><b style="font-size:16px">' + esc(sit) + "</b><span>laut Angabe im Lohnrechner – im Gespräch darauf eingehen</span></div></div></div>";
     if(l.gv){
       var g = l.gv, e = l.gv_ergebnis || {};
       var ch = (e.ch || []).filter(function(r){ return /Zürich|Nordwest|Zentral|Ostschweiz/.test(r.region); }).sort(function(a, b){ return b.median - a.median; });
@@ -957,7 +969,7 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
         gv:{ beruf:"Zerspanungsmechaniker/in", abschluss:"lehre", erfahrung:"3-5", alter:30, gehalt_eur:3300, plz:"88045", ort:"Friedrichshafen" },
         gv_ergebnis:{ de_land:{ median:4587 }, de_bundesland:"Baden-Württemberg", ch:[{ region:"Zürich", median:6457 },{ region:"Nordwestschweiz", median:6500 },{ region:"Zentralschweiz", median:6278 },{ region:"Ostschweiz", median:6191 },{ region:"Tessin", median:4582 }] } },
       { id:"b", erstellt:new Date(jetzt - 5 * h).toISOString(), vorname:"Erika", nachname:"Beispiel", telefon:"1721212329", email:"erika@beispiel.de", status:"rueckruf", rueckruf:new Date(jetzt + 0.2 * h).toISOString(), versuche:1, dok:2, dok_neu:2, angefordert:new Date(jetzt - 0.3 * h).toISOString(), geaendert:new Date(jetzt - 3 * h).toISOString(), geaendert_von:"Nadeem Rahman", quelle:"lohnrechner", utm_source:"meta", utm_content:"Lohnrechner B – Neugier",
-        lohn:{ brutto_jahr_chf:117000, loehne:13, netto_monat_eur:6376, alter:50, stand:"ledig" } },
+        lohn:{ brutto_jahr_chf:117000, loehne:13, netto_monat_eur:6376, alter:50, stand:"ledig" }, situation:{ in_ch:"nein", beworben:"ja", seit:"3-6" } },
       { id:"c", erstellt:new Date(jetzt - 26 * h).toISOString(), vorname:"Tom", nachname:"Probe", telefon:"+41791234567", email:"tom@beispiel.ch", status:"nicht_erreicht", versuche:2, geaendert:new Date(jetzt - 4 * h).toISOString(), geaendert_von:"Nadeem Rahman", quelle:"lohnrechner", utm_source:"meta",
         lohn:{ brutto_jahr_chf:78000, loehne:13, netto_monat_eur:5048, alter:55, stand:"verheiratet" } },
       { id:"d", erstellt:new Date(jetzt - 50 * h).toISOString(), vorname:"Lena", nachname:"Test", telefon:"015112345678", email:"lena@beispiel.de", status:"interessiert", versuche:0, geaendert:new Date(jetzt - 20 * h).toISOString(), geaendert_von:"Nadeem Rahman", letzte_notiz:"Will nach Basel, Kündigungsfrist 3 Monate", utm_campaign:"js-ratgeber", utm_source:"meta", wunschberuf:"Elektroniker/in" }

@@ -66,7 +66,40 @@
 .lr-job li{position:relative;padding-left:28px;margin:0 0 9px}
 .lr-job li:before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:800}
 .lr-job .karte{text-align:center}
+/* Schritt für Schritt (01.01.2027): Kontaktformular erst am Ende */
+.lr-fortschritt,.lr-nav,.lr-fort{display:none}
+.lr-wizard .lr-fortschritt{display:block;margin:-6px 0 16px}
+.lr-ftxt{display:flex;justify-content:space-between;font-size:13.5px;color:var(--grau);font-weight:600;margin-bottom:6px}
+.lr-ftxt #fortName{color:var(--navy)}
+.lr-fbalken{height:7px;background:var(--bg);border-radius:4px;overflow:hidden}
+.lr-fbalken i{display:block;height:100%;width:25%;background:var(--rot);border-radius:4px;transition:width .35s}
+.lr-wizard .lr-schritt{display:none}
+.lr-wizard .lr-schritt.an{display:block;animation:lrRein .25s ease}
+@keyframes lrRein{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+.lr-nur-schritte{display:none}
+.lr-wizard .lr-nav{display:flex;gap:10px;align-items:center;margin:6px 0 10px}
+.lr-nav .btn{flex:1;font-size:17px;padding:14px}
+.lr-nav .btn:disabled{opacity:.45;cursor:default}
+.lr-zurueck{background:none;border:0;color:var(--grau);font:inherit;font-weight:600;cursor:pointer;padding:10px 6px}
+.lr-frage{margin-bottom:16px}
+.lr-frage label{font-size:16.5px;margin-bottom:8px}
+.lr-wahl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lr-wahl button{border:2px solid var(--linie);background:#fff;border-radius:11px;padding:13px 10px;font:inherit;font-size:15.5px;font-weight:700;color:var(--navy);cursor:pointer}
+.lr-wahl button:hover{border-color:#b9c1d3}
+.lr-wahl button.an{border-color:var(--rot);background:#fff4f4;color:var(--rot)}
+.lr-wizard .lr-erg,.lr-wizard .lr-tor{display:none!important}
+.lr-wizard .lr-aus{min-height:0!important}
+.lr-wizard .lr-fort{display:block}
+.lr-fort-gross{font-size:30px;font-weight:800;margin:0 0 14px;opacity:.9}
+.lr-check{list-style:none;margin:0;padding:0}
+.lr-check li{position:relative;padding:9px 0 9px 34px;border-bottom:1px solid rgba(255,255,255,.12);font-size:15px;opacity:.55;transition:opacity .3s}
+.lr-check li:before{content:"";position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.4);box-sizing:border-box}
+.lr-check li.ok{opacity:1}
+.lr-check li.ok:before{content:"✓";border:0;background:var(--rot);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.lr-fort-txt{font-size:14.5px;opacity:.85;margin:16px 0 0}
 @media (max-width:860px){
+  .lr-wizard .lr-fort{padding-bottom:4px}
+  .lr-fort-gross{font-size:24px}
   .lr-hero{padding:24px 0 100px}
   .lr-hero h1{font-size:30px}
   .lr-hero .lead{font-size:16.5px}
@@ -106,32 +139,80 @@
 </section>
 
 <div class="wrap" id="rechner">
-  <div class="lr-box lr-zu" id="box">
+  <div class="lr-box lr-zu lr-wizard" id="box">
     <div class="lr-ein">
-      <h2>Ihre Angaben</h2>
-      <div class="feld">
-        <label for="fBrutto">Bruttolohn in der Schweiz</label>
-        <div class="lr-tabs" id="tabsZeit"><button type="button" class="an" data-v="monat">pro Monat</button><button type="button" data-v="jahr">pro Jahr</button></div>
-        <div class="lr-chf"><input id="fBrutto" inputmode="numeric" value="6'000" autocomplete="off"></div>
+      <h2 id="einTitel">Ihre Angaben</h2>
+      <div class="lr-fortschritt"><div class="lr-ftxt"><span id="fortTxt">Schritt 1 von 4</span><span id="fortName">Ihr Lohn</span></div><div class="lr-fbalken"><i id="fortBalken"></i></div></div>
+
+      <div class="lr-schritt an" data-s="1">
+        <div class="feld">
+          <label for="fBrutto">Bruttolohn in der Schweiz</label>
+          <div class="lr-tabs" id="tabsZeit"><button type="button" class="an" data-v="monat">pro Monat</button><button type="button" data-v="jahr">pro Jahr</button></div>
+          <div class="lr-chf"><input id="fBrutto" inputmode="numeric" value="6'000" autocomplete="off"></div>
+          <p class="lr-hinweis">Ihr heutiger Schweizer Lohn, ein Angebot oder einfach Ihr Wunschlohn.</p>
+        </div>
+        <div class="feld">
+          <label>Anzahl Monatslöhne</label>
+          <div class="lr-tabs" id="tabsLoehne"><button type="button" class="an" data-v="13">13 (üblich)</button><button type="button" data-v="12">12</button></div>
+        </div>
       </div>
-      <div class="feld">
-        <label>Anzahl Monatslöhne</label>
-        <div class="lr-tabs" id="tabsLoehne"><button type="button" class="an" data-v="13">13 (üblich)</button><button type="button" data-v="12">12</button></div>
+
+      <div class="lr-schritt" data-s="2">
+        <div class="zwei">
+          <div class="feld"><label for="fAlter">Alter</label><input id="fAlter" inputmode="numeric" value="35"></div>
+          <div class="feld"><label for="fStand">Familienstand</label>
+            <select id="fStand"><option value="ledig">ledig</option><option value="verh">verheiratet*</option></select></div>
+        </div>
+        <div class="feld"><label>Kinder <span style="font-weight:400;color:var(--grau)">(mit Anspruch auf Kindergeld)</span></label>
+          <div class="lr-tabs" id="tabsKinder"><button type="button" class="an" data-v="0">keine</button><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4+</button></div>
+          <p class="lr-hinweis">Kinder senken über den Kinderfreibetrag Ihre Steuer. Kindergeld bzw. Kinderzulage kommen zusätzlich dazu und sind hier nicht eingerechnet.</p></div>
       </div>
-      <div class="zwei">
-        <div class="feld"><label for="fAlter">Alter</label><input id="fAlter" inputmode="numeric" value="35"></div>
-        <div class="feld"><label for="fKm">Arbeitsweg (km, einfach)</label><input id="fKm" inputmode="numeric" value="25"></div>
+
+      <div class="lr-schritt" data-s="3">
+        <div class="zwei">
+          <div class="feld"><label for="fKm">Arbeitsweg (km, einfach)</label><input id="fKm" inputmode="numeric" value="25"></div>
+          <div class="feld"><label for="fKirche">Kirchensteuer</label>
+            <select id="fKirche"><option value="0">nein</option><option value="0.08">ja (BW/Bayern 8 %)</option><option value="0.09">ja (andere 9 %)</option></select></div>
+        </div>
       </div>
-      <div class="zwei">
-        <div class="feld"><label for="fStand">Familienstand</label>
-          <select id="fStand"><option value="ledig">ledig</option><option value="verh">verheiratet*</option></select></div>
-        <div class="feld"><label for="fKirche">Kirchensteuer</label>
-          <select id="fKirche"><option value="0">nein</option><option value="0.08">ja (BW/Bayern 8 %)</option><option value="0.09">ja (andere 9 %)</option></select></div>
+
+      <div class="lr-schritt lr-nur-schritte" data-s="4">
+        <div class="lr-frage" id="q1">
+          <label>Arbeiten Sie bereits in der Schweiz?</label>
+          <div class="lr-wahl" data-q="in_ch"><button type="button" data-v="ja">Ja</button><button type="button" data-v="nein">Nein, noch nicht</button></div>
+        </div>
+        <div class="lr-frage" id="q2" hidden>
+          <label>Haben Sie sich schon auf Stellen in der Schweiz beworben?</label>
+          <div class="lr-wahl" data-q="beworben"><button type="button" data-v="ja">Ja</button><button type="button" data-v="nein">Nein, noch nicht</button></div>
+        </div>
+        <div class="lr-frage" id="q3" hidden>
+          <label>Seit wann bewerben Sie sich schon?</label>
+          <div class="lr-wahl vier" data-q="seit"><button type="button" data-v="unter1">weniger als 1 Monat</button><button type="button" data-v="1-3">1–3 Monate</button><button type="button" data-v="3-6">3–6 Monate</button><button type="button" data-v="ueber6">länger als 6 Monate</button></div>
+        </div>
+      </div>
+
+      <div class="lr-nav">
+        <button type="button" class="lr-zurueck" id="zurueck" hidden>← Zurück</button>
+        <button type="button" class="btn" id="weiter">Weiter →</button>
       </div>
       <p class="lr-hinweis">* verheiratet: gerechnet mit Ehegattensplitting, Partner ohne eigenes Einkommen. Kurs: 1 CHF = <span id="kursTxt"></span> € (EZB-Referenzkurs vom 23.12.2026).</p>
     </div>
 
     <div class="lr-aus" id="ausgabe">
+      <div class="lr-fort" id="fort">
+        <h2>Ihr Netto-Ergebnis</h2>
+        <div class="lr-fort-gross">Wird berechnet …</div>
+        <ul class="lr-check" id="checks">
+          <li data-ab="1">Bruttolohn in Euro umgerechnet</li>
+          <li data-ab="1">Schweizer Sozialabzüge (AHV, ALV, NBU)</li>
+          <li data-ab="2">Pensionskasse nach Ihrem Alter</li>
+          <li data-ab="2">Familienstand &amp; Kinderfreibetrag</li>
+          <li data-ab="3">Quellensteuer Schweiz 4,5 %</li>
+          <li data-ab="3">Deutsche Einkommensteuer inkl. Fahrtkosten</li>
+          <li data-ab="4">Ihre persönliche Situation</li>
+        </ul>
+        <p class="lr-fort-txt" id="fortHinweis">Noch 4 kurze Schritte – dann sehen Sie, was Ihnen in Euro wirklich bleibt.</p>
+      </div>
       <div class="lr-erg" id="erg">
         <h2>Ihr Ergebnis</h2>
         <div class="lr-gross" id="nMonat">€ 0</div>
@@ -143,7 +224,7 @@
         <div class="lr-zeile sub"><span>Nichtberufsunfall NBU ca. 1,4 %</span><span id="zNbu"></span></div>
         <div class="lr-zeile sub"><span>Pensionskasse BVG (Minimum)</span><span id="zBvg"></span></div>
         <div class="lr-zeile"><span>Quellensteuer Schweiz 4,5 %</span><span id="zQst"></span></div>
-        <div class="lr-zeile"><span>Deutsche Einkommensteuer*</span><span id="zEst"></span></div>
+        <div class="lr-zeile"><span>Deutsche Einkommensteuer*<span id="zEstKi"></span></span><span id="zEst"></span></div>
         <div class="lr-zeile sub" id="zKiRow"><span>davon Soli + Kirchensteuer</span><span id="zKi"></span></div>
         <div class="lr-zeile"><span>Krankenversicherung</span><span>–</span></div>
         <div class="lr-zeile sum"><span>Netto pro Jahr</span><span id="zNetto"></span></div>
@@ -153,8 +234,8 @@
 
       <div class="lr-tor" id="tor">
         <form id="form" novalidate>
-          <h3>🔓 Ergebnis kostenlos anzeigen</h3>
-          <p class="klein">Ihre vollständige Aufschlüsselung – plus unser Grenzgänger-Ratgeber 2027 als PDF gratis per E-Mail.</p>
+          <h3>✅ Ihr Ergebnis ist fertig!</h3>
+          <p class="klein">Wir zeigen es Ihnen sofort hier an und schicken Ihnen die Aufschlüsselung – plus unseren Grenzgänger-Ratgeber 2027 als PDF – <b>kostenlos</b> per E-Mail.</p>
           <div class="zwei">
             <div class="feld"><label for="fVor">Vorname</label><input id="fVor" autocomplete="given-name"></div>
             <div class="feld"><label for="fNach">Nachname</label><input id="fNach" autocomplete="family-name"></div>
@@ -170,7 +251,7 @@
       </div>
     </div>
   </div>
-  <p class="lr-quelle">* Unverbindliche Schätzung, keine Steuer- oder Rechtsberatung. Schweiz: Werte 2027 (AHV/IV/EO, ALV bis CHF 148'200, BVG-Mindestvorsorge, Quellensteuer 4,5 % nach DBA). Deutschland: Einkommensteuertarif 2026 (§ 32a EStG, der Tarif 2027 ist noch nicht beschlossen), Fahrtkosten 0,38 €/km bei 220 Arbeitstagen, Schweizer Vorsorgebeiträge als Sonderausgaben, Quellensteuer angerechnet. Nicht berücksichtigt: Krankenversicherung, Kinder, Krankentaggeld, Pensionskassen mit höheren Beiträgen, weitere Abzüge. Ihre tatsächlichen Abzüge können abweichen.</p>
+  <p class="lr-quelle">* Unverbindliche Schätzung, keine Steuer- oder Rechtsberatung. Schweiz: Werte 2027 (AHV/IV/EO, ALV bis CHF 148'200, BVG-Mindestvorsorge, Quellensteuer 4,5 % nach DBA). Deutschland: Einkommensteuertarif 2026 (§ 32a EStG, der Tarif 2027 ist noch nicht beschlossen), Fahrtkosten 0,38 €/km bei 220 Arbeitstagen, Schweizer Vorsorgebeiträge als Sonderausgaben, Quellensteuer angerechnet. Kinder: Kinderfreibetrag inkl. Betreuungsfreibetrag 2026 (9.756 € je Kind bei Zusammenveranlagung, 4.878 € bei Einzelveranlagung) mit Günstigerprüfung des Finanzamts gegen das Kindergeld (259 € pro Kind und Monat; die Schweizer Kinderzulage zählt dabei wie Kindergeld); Soli und Kirchensteuer immer mit Kinderfreibetrag. Kindergeld bzw. Schweizer Kinderzulage selbst sind im Netto nicht enthalten. Nicht berücksichtigt: Krankenversicherung, Entlastungsbetrag für Alleinerziehende, Einkommen des Partners, Krankentaggeld, Pensionskassen mit höheren Beiträgen, weitere Abzüge. Ihre tatsächlichen Abzüge können abweichen.</p>
 </div>
 
 <section>
@@ -209,7 +290,7 @@
     <details><summary>Was ist die 60-Tage-Regel?</summary><p>Übernachten Sie an mehr als 60 Arbeitstagen im Jahr beruflich bedingt nicht zu Hause, verlieren Sie den steuerlichen Grenzgänger-Status. Dann wird der Lohn in der Schweiz besteuert statt mit 4,5 % Quellensteuer.</p></details>
     <details><summary>Warum ist die Krankenversicherung nicht automatisch dabei?</summary><p>Grenzgänger müssen sich selbst versichern und haben die Wahl zwischen einer Schweizer Krankenversicherung und einer deutschen. Die Wahl müssen Sie innerhalb von 3 Monaten nach Arbeitsbeginn treffen. Die Kosten hängen stark von Ihrer Wahl und Ihrer Situation ab – deshalb ist sie im Ergebnis nicht enthalten. Ein individuelles Angebot erhalten Sie auf Wunsch über unseren Versicherungspartner.</p></details>
     <details><summary>Warum rechnet der Rechner mit Euro?</summary><p>Weil Ihr Lohn in Deutschland in Euro versteuert wird und Sie Ihre Ausgaben meist in Euro haben. Der Rechner nutzt einen festen Kurs (EZB-Referenzkurs). Steigt oder fällt der Franken, ändert sich Ihr Netto in Euro.</p></details>
-    <details><summary>Wie genau ist das Ergebnis?</summary><p>Es ist eine gute Orientierung, aber keine Steuerberatung. Pensionskassen verlangen oft mehr als das gesetzliche Minimum, die Unfallversicherung schwankt je nach Betrieb, und persönliche Abzüge (Kinder, weitere Werbungskosten) sind nicht enthalten.</p></details>
+    <details><summary>Wie genau ist das Ergebnis?</summary><p>Es ist eine gute Orientierung, aber keine Steuerberatung. Pensionskassen verlangen oft mehr als das gesetzliche Minimum, die Unfallversicherung schwankt je nach Betrieb, und weitere persönliche Abzüge (z. B. weitere Werbungskosten) sind nicht enthalten. Bei Kindern rechnet der Rechner nur die Steuerersparnis durch den Kinderfreibetrag ein – Kindergeld bzw. die Schweizer Kinderzulage bekommen Sie zusätzlich.</p></details>
     <p style="text-align:center;margin-top:28px"><a class="btn" href="#rechner" data-cta="faq">Jetzt Netto berechnen</a></p>
   </div>
 </section>
@@ -245,7 +326,11 @@
   // Schweiz 2027 (KPMG „Sozialversicherung – Beiträge und Leistungen 2027“, Stand 01.01.2027)
   var CH = { ahv:0.053, alv:0.011, alvMax:148200, nbu:0.014, nbuMax:148200, bvgSchwelle:23040, bvgOben:92160, bvgKoord:26880, bvgMin:3840, bvgMax:65280, qst:0.045 };
   var KURS = 1 / 0.9249;            // EZB-Referenzkurs 23.12.2026: 1 € = 0,9249 CHF
-  var ZEIT = "monat", LOEHNE = 13, OFFEN = false, LETZT = null;
+  var ZEIT = "monat", LOEHNE = 13, KINDER = 0, OFFEN = false, LETZT = null;
+  // Kinder (01.01.2027) – geltendes Recht 2026, Reform 2027 noch nicht beschlossen:
+  // Kindergeld 259 €/Monat (§ 66 EStG), Kinderfreibetrag + BEA-Freibetrag 4.878 € je Elternteil (§ 32 Abs. 6 EStG),
+  // Günstigerprüfung § 31 EStG (Schweizer Kinderzulage = vergleichbare Leistung), Soli/KiSt immer mit Freibetrag (§ 51a EStG).
+  var KIND = { kgMonat:259, kfbEltern:4878 };
   $("kursTxt").textContent = KURS.toFixed(4).replace(".", ",");
 
   function zahl(s){ var n = parseFloat(String(s).replace(/['’\s.]/g, "").replace(",", ".")); return isFinite(n) ? n : 0; }
@@ -286,12 +371,20 @@
     var basis = (ahv + bvg) * KURS;                                   // Altersvorsorge
     var sonst = Math.min((alv + nbu) * KURS, 1900);           // sonstige Vorsorge (ohne Krankenversicherung)
     var zve = bE - wk - basis - sonst - (verh ? 72 : 36);
-    var st = verh ? 2 * est(zve / 2) : est(zve);
-    var stNach = Math.max(0, st - qst * KURS);                        // Anrechnung Quellensteuer
-    var nebensteuern = soli(stNach, verh) + stNach * kiSatz;
+    var tarif = function(x){ return verh ? 2 * est(x / 2) : est(x); };
+    var anr = qst * KURS;                                             // Anrechnung Quellensteuer
+    var st = tarif(zve);
+    // Kinder: Freibetrag (Zusammenveranlagung beide Hälften, sonst eine) vs. Kindergeld/vergleichbare Leistung
+    var kfb = KINDER * KIND.kfbEltern * (verh ? 2 : 1);
+    var kgVergleich = KINDER * KIND.kgMonat * 12 * (verh ? 1 : 0.5);
+    var stMitKfb = tarif(zve - kfb), fbBesser = KINDER > 0 && (st - stMitKfb) > kgVergleich;
+    var stNach = fbBesser ? Math.max(0, stMitKfb - anr) + kgVergleich : Math.max(0, st - anr);
+    var mass = Math.max(0, stMitKfb - anr);                           // Maßstab Soli/KiSt (§ 51a)
+    var nebensteuern = soli(mass, verh) + mass * kiSatz;
     var deTotal = stNach + nebensteuern;
+    // Kindergeld/Kinderzulage selbst zählt NICHT ins Netto (Ivan 31.12.) – nur die Steuerwirkung des Kinderfreibetrags
     var nettoE = bE - (sozial + qst) * KURS - deTotal;
-    LETZT = { brutto_jahr_chf: Math.round(jahr), netto_jahr_eur: Math.round(nettoE), netto_monat_eur: Math.round(nettoE / 12), alter: alter, loehne: LOEHNE, stand: verh ? "verheiratet" : "ledig" };
+    LETZT = { brutto_jahr_chf: Math.round(jahr), netto_jahr_eur: Math.round(nettoE), netto_monat_eur: Math.round(nettoE / 12), alter: alter, loehne: LOEHNE, stand: verh ? "verheiratet" : "ledig", kinder: KINDER };
     $("nMonat").textContent = eur(nettoE / 12);
     $("nMonatChf").textContent = "ca. " + chf(nettoE / 12 / KURS);
     $("zBrutto").textContent = chf(jahr) + " · " + eur(bE);
@@ -299,6 +392,7 @@
     $("zAhv").textContent = chf(ahv); $("zAlv").textContent = chf(alv); $("zNbu").textContent = chf(nbu); $("zBvg").textContent = chf(bvg);
     $("zQst").textContent = minus(qst, chf);
     $("zEst").textContent = minus(deTotal, eur);
+    $("zEstKi").textContent = KINDER > 0 ? " (mit " + (KINDER >= 4 ? "4+" : KINDER) + (KINDER === 1 ? " Kind)" : " Kindern)") : "";
     $("zKiRow").style.display = nebensteuern > 0.5 ? "" : "none"; $("zKi").textContent = eur(nebensteuern);
     $("zNetto").textContent = eur(nettoE);
   }
@@ -315,12 +409,75 @@
     ZEIT = v;
   });
   tabs("tabsLoehne", function(v){ LOEHNE = parseInt(v, 10); });
+  tabs("tabsKinder", function(v){ KINDER = parseInt(v, 10); });
   var rechnerGenutzt = false;
   ["fBrutto","fAlter","fKm","fStand","fKirche"].forEach(function(id){
     $(id).addEventListener("input", function(){ rechne(); if (!rechnerGenutzt){ rechnerGenutzt = true; track("rechner-start"); } });
     $(id).addEventListener("change", rechne);
   });
   rechne();
+
+  // ---------- Schritt für Schritt (01.01.2027) ----------
+  // Erst durchklicken, ganz am Ende kommt das Formular. Schritt 4 = Situation (wichtig fürs Gespräch).
+  var SCHRITT = 1, MAXS = 4, SIT = { in_ch:null, beworben:null, seit:null };
+  var NAMEN = { 1:"Ihr Lohn", 2:"Alter & Familie", 3:"Arbeitsweg & Steuer", 4:"Ihre Situation" };
+  var erreicht = { 1:true };
+  function sitFertig(){ return SIT.in_ch === "ja" || (SIT.in_ch === "nein" && (SIT.beworben === "nein" || (SIT.beworben === "ja" && !!SIT.seit))); }
+  function zeigeSchritt(n){
+    SCHRITT = n;
+    document.querySelectorAll(".lr-schritt").forEach(function(s){ s.classList.toggle("an", +s.dataset.s === n); });
+    $("fortTxt").textContent = "Schritt " + n + " von " + MAXS; $("fortName").textContent = NAMEN[n];
+    $("fortBalken").style.width = (n / MAXS * 100) + "%";
+    $("zurueck").hidden = n === 1;
+    $("weiter").textContent = n < MAXS ? "Weiter →" : "Netto ausrechnen →";
+    $("weiter").disabled = n === MAXS && !sitFertig();
+    document.querySelectorAll("#checks li").forEach(function(li){ li.classList.toggle("ok", +li.dataset.ab < n); });
+    var rest = MAXS - n + 1;
+    $("fortHinweis").textContent = n === MAXS ? "Letzter Schritt – gleich sehen Sie Ihr Ergebnis." : "Noch " + rest + " kurze Schritte – dann sehen Sie, was Ihnen in Euro wirklich bleibt.";
+    if (!erreicht[n]){ erreicht[n] = true; track("schritt-" + n); }
+  }
+  function pruefe(n){
+    var feld = null;
+    if (n === 1 && zahl($("fBrutto").value) < 1000) feld = "fBrutto";
+    if (n === 2){ var a = zahl($("fAlter").value); if (a < 15 || a > 70) feld = "fAlter"; }
+    if (n === 3 && (zahl($("fKm").value) < 0 || zahl($("fKm").value) > 300)) feld = "fKm";
+    document.querySelectorAll(".lr-ein .feld").forEach(function(f){ f.classList.remove("fehlt"); });
+    if (feld){ $(feld).closest(".feld").classList.add("fehlt"); $(feld).focus(); return false; }
+    return true;
+  }
+  $("weiter").addEventListener("click", function(){
+    if (!pruefe(SCHRITT)) return;
+    if (SCHRITT < MAXS){ zeigeSchritt(SCHRITT + 1); if (matchMedia("(max-width: 860px)").matches) $("rechner").scrollIntoView({ behavior:"smooth", block:"start" }); return; }
+    if (!sitFertig()) return;
+    schritteFertig();
+  });
+  $("zurueck").addEventListener("click", function(){ if (SCHRITT > 1) zeigeSchritt(SCHRITT - 1); });
+  document.querySelectorAll(".lr-wahl").forEach(function(g){
+    g.addEventListener("click", function(e){
+      var b = e.target.closest("button"); if (!b) return;
+      g.querySelectorAll("button").forEach(function(x){ x.classList.toggle("an", x === b); });
+      var k = g.dataset.q; SIT[k] = b.dataset.v;
+      if (k === "in_ch"){ $("q2").hidden = b.dataset.v !== "nein"; if (b.dataset.v === "ja"){ SIT.beworben = null; SIT.seit = null; } }
+      if (k === "in_ch" || k === "beworben"){
+        $("q3").hidden = !(SIT.in_ch === "nein" && SIT.beworben === "ja");
+        if ($("q3").hidden) SIT.seit = null;
+        if (k === "in_ch" && b.dataset.v === "nein"){ SIT.beworben = null; SIT.seit = null; document.querySelectorAll('#q2 button, #q3 button').forEach(function(x){ x.classList.remove("an"); }); $("q3").hidden = true; }
+      }
+      $("weiter").disabled = !sitFertig();
+      track("situation-" + k + "-" + b.dataset.v);
+    });
+  });
+  function schritteFertig(){
+    rechne();
+    $("box").classList.remove("lr-wizard");
+    $("einTitel").textContent = "Ihre Angaben";
+    track("schritte-fertig");
+    var ziel = matchMedia("(max-width: 860px)").matches ? $("ausgabe") : $("rechner");
+    ziel.scrollIntoView({ behavior:"smooth", block:"start" });
+  }
+  // Enter-Taste im Feld = Weiter
+  ["fBrutto","fAlter","fKm"].forEach(function(id){ $(id).addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); $("weiter").click(); } }); });
+  zeigeSchritt(1);
 
   // ---------- Freischalten ----------
   var gestartet = false;
@@ -346,7 +503,7 @@
     var btn = $("send"); btn.disabled = true; btn.textContent = "Einen Moment …";
     track("absenden");
     rechne();
-    d.lohn = LETZT; d.utm_source = UTM.source; d.utm_campaign = UTM.campaign; d.utm_content = UTM.content; d.landing = location.pathname;
+    d.lohn = LETZT; d.situation = { in_ch:SIT.in_ch, beworben:SIT.beworben, seit:SIT.seit }; d.utm_source = UTM.source; d.utm_campaign = UTM.campaign; d.utm_content = UTM.content; d.landing = location.pathname;
     if (!ECHT){ console.log("[Test] Lead NICHT gesendet:", d); setTimeout(freischalten, 400); return; }
     try{
       var r = await rpc("jobsprung_lohnrechner_lead", { p:d });
