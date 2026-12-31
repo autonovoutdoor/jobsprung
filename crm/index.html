@@ -546,7 +546,7 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
       + '<div class="kontakt">'
       + (n ? '<a class="k-tel" href="tel:' + esc(n.tel) + '">📞 Anrufen<span>' + esc(n.schoen) + "</span></a>" : '<a class="k-tel aus">📞 Anrufen<span>keine Nummer</span></a>')
       + (n ? '<a class="k-wa" href="' + esc(wa) + '" target="_blank" rel="noopener">💬 WhatsApp<span>Nachricht vorbereiten</span></a>' : '<a class="k-wa aus">💬 WhatsApp<span>–</span></a>')
-      + (l.email ? '<a class="k-mail" href="mailto:' + esc(l.email) + '">✉️ E-Mail<span>' + esc(l.email.length > 22 ? l.email.slice(0, 20) + "…" : l.email) + "</span></a>" : '<a class="k-mail aus">✉️ E-Mail<span>–</span></a>')
+      + (l.email ? '<a class="k-mail" href="#" id="zuMail">✉️ E-Mail<span>im CRM schreiben</span></a>' : '<a class="k-mail aus">✉️ E-Mail<span>keine Adresse</span></a>')
       + "</div>"
       + (n && n.ergaenzt ? '<p class="hinweis">Nummer eingegeben als „' + esc(n.roh) + '“ – deutsche Vorwahl +49 ergänzt.</p>' : "")
       + '<div class="abschnitt"><h3>Was ist passiert?</h3><div class="aktionen" id="akt">'
@@ -557,6 +557,13 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
       + (l.status === "nicht_erreicht" ? '<p class="hinweis" style="margin-top:6px">Bisher ' + l.versuche + " Anrufversuch" + (l.versuche === 1 ? "" : "e") + ". Nochmal nicht erreicht? Einfach erneut tippen.</p>" : "")
       + (l.status === "rueckruf" && l.rueckruf ? '<p class="hinweis' + (faellig(l) ? " faellig" : "") + '" style="margin-top:6px">Rückruf geplant: ' + esc(datum(l.rueckruf, true)) + "</p>" : "")
       + "</div>"
+      + (l.email ? '<div class="abschnitt mailbox" id="mailBox" hidden><h3>E-Mail an ' + esc(l.email) + '</h3>'
+        + '<select id="mVorlage"><option value="">Vorlage wählen …</option><option value="nicht_erreicht">Nicht erreicht – um Rückruf bitten</option><option value="termin">Termin bestätigen</option><option value="frei">Eigener Text</option></select>'
+        + '<label for="mBetreff">Betreff</label><input id="mBetreff" maxlength="150">'
+        + '<label for="mText">Text</label><textarea id="mText" style="min-height:190px"></textarea>'
+        + '<label for="mSig">Signatur <span class="grau" style="font-weight:400">(wird unten angehängt, bleibt gespeichert)</span></label><textarea id="mSig" style="min-height:96px"></textarea>'
+        + '<p class="hinweis">Absender: info@jobsprung-schweiz.de · Antworten kommen in info@ an.</p>'
+        + '<div class="notiz-zeile"><button class="btn" id="mSenden">E-Mail senden</button><button class="btn hell" id="mAbbr">Abbrechen</button></div></div>' : "")
       + '<div class="abschnitt"><h3>Notiz</h3><textarea id="notiz" placeholder="Was wurde besprochen? z. B. Kündigungsfrist, Wunschregion, Interesse Versicherung …"></textarea><div class="notiz-zeile"><button class="btn navy" id="notizOk">Notiz speichern</button></div></div>'
       + '<div class="abschnitt"><h3>Kontaktdaten</h3><dl class="daten">'
       + "<dt>Telefon</dt><dd>" + esc(l.telefon || "–") + "</dd><dt>E-Mail</dt><dd>" + esc(l.email || "–") + "</dd>"
@@ -568,6 +575,17 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
       + '<p class="hinweis" style="margin-top:18px">Keine Jobgarantie versprechen. Will die Person keinen Kontakt mehr: „Kein Interesse“ wählen und Ivan Bescheid geben.</p>';
     d.scrollTop = 0;
     $("dZu").addEventListener("click", schliessen);
+    if($("zuMail")){
+      $("zuMail").addEventListener("click", function(e){
+        e.preventDefault(); var b = $("mailBox"); b.hidden = false;
+        if(!$("mText").value){ $("mVorlage").value = "nicht_erreicht"; vorlage(l, "nicht_erreicht"); }
+        $("mSig").value = meineSig != null ? meineSig : standardSig();
+        b.scrollIntoView({ behavior:"smooth", block:"start" });
+      });
+      $("mVorlage").addEventListener("change", function(){ vorlage(l, this.value); });
+      $("mAbbr").addEventListener("click", function(){ $("mailBox").hidden = true; });
+      $("mSenden").addEventListener("click", function(){ mailSenden(l, this); });
+    }
     $("akt").addEventListener("click", function(e){
       var b = e.target.closest("button"); if(!b) return;
       if(b.dataset.st === "rueckruf"){ $("rrBox").hidden = !$("rrBox").hidden; if(!$("rrBox").hidden) setzeRR("morgen10"); return; }
@@ -588,6 +606,41 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
     });
     ladeVerlauf(l.id);
   }
+  // ---------- E-Mail aus dem CRM ----------
+  var meineSig = null;
+  function standardSig(){ return "Viele Grüße\n" + ((ich && ich.name) || "") + "\nJobSprung Schweiz\ninfo@jobsprung-schweiz.de · jobsprung-schweiz.de"; }
+  function vorlage(l, art){
+    var q = quelle(l), anrede = "Guten Tag " + name(l) + ",\n\n";
+    var worum = q.was === "Gehaltsvergleich" ? "Ihren persönlichen Gehaltsvergleich Deutschland – Schweiz angefordert"
+      : q.was === "Lohnrechner" ? "mit unserem Lohnrechner Ihren Schweizer Nettolohn ausgerechnet"
+      : "Informationen zum Arbeiten in der Schweiz angefordert";
+    var V = {
+      nicht_erreicht: ["Ihre Anfrage bei JobSprung Schweiz",
+        anrede + "Sie haben auf unserer Seite " + worum + " – vielen Dank für Ihr Interesse.\n\nIch habe versucht, Sie telefonisch zu erreichen, leider ohne Erfolg. Gerne bespreche ich mit Ihnen in einem kurzen Telefonat (ca. 10 Minuten), welche Möglichkeiten Sie in der Schweiz haben und worauf Sie als Grenzgänger achten sollten.\n\nWann passt es Ihnen am besten? Antworten Sie einfach kurz auf diese E-Mail mit einem passenden Zeitpunkt."],
+      termin: ["Unser Telefontermin",
+        anrede + "vielen Dank für das Gespräch. Wie besprochen melde ich mich am [Datum] um [Uhrzeit] Uhr wieder bei Ihnen.\n\nFalls der Termin doch nicht passt, antworten Sie einfach auf diese E-Mail."],
+      frei: ["", anrede]
+    };
+    var v = V[art]; if(!v) return;
+    if(v[0] || art === "frei") $("mBetreff").value = v[0];
+    $("mText").value = v[1];
+  }
+  async function mailSenden(l, btn){
+    var b = $("mBetreff").value.trim(), t = $("mText").value.trim(), sig = $("mSig").value.trim();
+    if(!b) return toast("Bitte einen Betreff eingeben.", true);
+    if(t.length < 10) return toast("Bitte einen Text schreiben.", true);
+    if(/\[(Datum|Uhrzeit)\]/.test(t)) return toast("Bitte [Datum] und [Uhrzeit] im Text ausfüllen.", true);
+    if(!confirm("E-Mail an " + l.email + " jetzt senden?")) return;
+    btn.disabled = true; btn.textContent = "Wird gesendet …";
+    try{
+      if(sig !== (meineSig != null ? meineSig : standardSig()).trim()){ await rpc("jobsprung_crm_signatur_setzen", { p_signatur:sig }); meineSig = sig || null; }
+      if(DEMO){ toast("Demo: nicht gesendet"); }
+      else { await fn("mail_senden", { anfrage_id:l.id, betreff:b, text:t }, true); toast("E-Mail gesendet an " + l.email); }
+      delete verlaufCache[l.id]; await laden(true);
+      var neu = leads.find(function(x){ return x.id === l.id; }); if(neu) zeichneDetail(neu);
+    }catch(x){ btn.disabled = false; btn.textContent = "E-Mail senden"; toast(x.message, true); }
+  }
+
   function setzeRR(art){
     var d = new Date();
     if(art === "2h") d = new Date(Date.now() + 2 * 3600000);
@@ -611,6 +664,7 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
       if(id !== aktivId && aktivId) return;
       var el = $("verlauf"); if(!el) return;
       el.innerHTML = v.length ? v.map(function(x){
+        if(x.art === "mail") return '<li><div class="wann">' + esc(datum(x.zeit, true)) + " · " + esc(x.wer) + "</div><div><b>✉️ E-Mail gesendet: " + esc(x.betreff || "") + '</b></div><details><summary class="grau" style="cursor:pointer;font-size:13px">Text anzeigen</summary><div class="txt">' + esc(x.text || "") + "</div></details></li>";
         var was = x.art === "status" ? (STATUS[x.status] ? STATUS[x.status].i + " " + STATUS[x.status].t : x.status) + (x.rueckruf ? " – " + datum(x.rueckruf) : "") : "📝 Notiz";
         return '<li><div class="wann">' + esc(datum(x.zeit, true)) + " · " + esc(x.wer) + "</div><div><b>" + esc(was) + "</b></div>" + (x.text ? '<div class="txt">' + esc(x.text) + "</div>" : "") + "</li>";
       }).join("") : '<li class="grau">Noch nichts passiert. Lead eingegangen ' + esc(seit((leads.find(function(l){ return l.id === id; }) || {}).erstellt)) + ".</li>";
@@ -696,6 +750,7 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
     $("wer").textContent = (ich.name || "") + (ich.rolle === "admin" ? " · Admin" : "");
     document.querySelectorAll("[data-admin]").forEach(function(x){ x.hidden = ich.rolle !== "admin"; });
     laden();
+    rpc("jobsprung_crm_ich_signatur").then(function(x){ meineSig = x || null; }).catch(function(){});
     setInterval(function(){ if(!document.hidden) laden(true); }, 60000);
     document.addEventListener("visibilitychange", function(){ if(!document.hidden) laden(true); });
   }
@@ -720,6 +775,7 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
   function demoRpc(name){
     var jetzt = Date.now(), h = 3600000;
     if(name === "jobsprung_crm_start") return { rolle:"admin", name:"Ivan (Demo)" };
+    if(name === "jobsprung_crm_ich_signatur") return null;
     if(name === "jobsprung_crm_verlauf_lesen") return [{ zeit:new Date(jetzt - 3 * h).toISOString(), wer:"Nadeem Rahman", art:"status", status:"nicht_erreicht", text:"Mailbox, morgen nochmal" }];
     if(name === "jobsprung_crm_team") return [{ user_id:"1", name:"Nadeem Rahman", email:"nadeem@beispiel.de", rolle:"closer", aktiv:true, passwort_gesetzt:true, letzter_login:new Date(jetzt - h).toISOString(), aktionen_7t:12 }];
     if(name !== "jobsprung_crm_leads") return { ok:true };
