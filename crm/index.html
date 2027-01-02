@@ -22,20 +22,33 @@ button,input,select,textarea{font:inherit;color:inherit}
 [hidden]{display:none!important}
 .grau{color:var(--grau)}
 /* Kopf */
-.kopf{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff;padding:env(safe-area-inset-top) 0 0}
+.kopf{position:sticky;top:0;z-index:30;background:linear-gradient(120deg,#14213d 0%,#1f3160 100%);color:#fff;padding:env(safe-area-inset-top) 0 0;box-shadow:0 2px 14px rgba(20,33,61,.18)}
 .kopf .in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 16px}
 .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;white-space:nowrap}
 .logo img{display:block;height:38px;width:auto}
 .logo-login{display:block;height:58px;width:auto;margin:0 0 14px}
 .logo small{font-weight:600;opacity:.75;border-left:1px solid rgba(255,255,255,.3);padding-left:9px}
-.tabs{display:flex;gap:4px;margin-left:8px}
-.tabs button{background:transparent;border:0;color:#cbd3e6;padding:7px 12px;border-radius:8px;cursor:pointer;font-weight:600}
-.tabs button.an{background:rgba(255,255,255,.14);color:#fff}
-.kopf .rechts{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13.5px;color:#cbd3e6}
-.kopf .rechts button{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:8px;padding:6px 10px;cursor:pointer}
+.tabs{display:flex;gap:2px;margin-left:10px;background:rgba(255,255,255,.08);padding:3px;border-radius:11px}
+.tabs button{background:transparent;border:0;color:#cbd3e6;padding:7px 15px;border-radius:9px;cursor:pointer;font-weight:600;transition:background .15s,color .15s}
+.tabs button:hover{color:#fff}
+.tabs button.an{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.kopf .rechts{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13.5px}
+.kopf .rund,.kopf .avatar{width:36px;height:36px;border-radius:50%;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;color:#fff}
+.kopf .rund{background:rgba(255,255,255,.12);font-size:17px}
+.kopf .rund:hover{background:rgba(255,255,255,.2)}
+.kopf .avatar{background:var(--rot);font-weight:800;font-size:13px;letter-spacing:.5px;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.kopf .avatar:hover{background:var(--rot2)}
+.profil{position:relative}
+.menue{position:absolute;right:0;top:calc(100% + 10px);background:#fff;color:var(--text);border-radius:14px;box-shadow:0 14px 36px rgba(20,33,61,.25);min-width:220px;padding:6px;z-index:50}
+.menue .mkopf{padding:10px 12px 11px;border-bottom:1px solid var(--linie);margin-bottom:4px}
+.menue .mkopf b{display:block;font-size:15px;color:var(--navy)}
+.menue .mkopf span{font-size:12.5px;color:var(--grau)}
+.menue button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;color:var(--text);padding:10px 12px;border-radius:9px;font-size:14.5px;cursor:pointer}
+.menue button i{font-style:normal;width:18px;text-align:center}
+.menue button:hover{background:var(--bg)}
 .haupt{max-width:1280px;margin:0 auto;padding:16px}
 /* Login */
-.box{background:#fff;border:1px solid var(--linie);border-radius:14px;padding:22px}
+.box{background:#fff;border:0;box-shadow:0 0 0 1px var(--linie),0 2px 8px rgba(20,33,61,.05);border-radius:16px;padding:22px}
 .schmal{max-width:400px;margin:8vh auto 0}
 .schmal h1{font-size:22px;margin:0 0 4px;color:var(--navy)}
 label{display:block;font-weight:600;font-size:13.5px;margin:12px 0 4px}
@@ -57,16 +70,17 @@ textarea{min-height:86px;resize:vertical}
 .leiste{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
 .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;-webkit-overflow-scrolling:touch}
 .chips::-webkit-scrollbar{display:none}
-.chip{border:1px solid var(--linie);background:#fff;border-radius:20px;padding:7px 13px;cursor:pointer;white-space:nowrap;font-weight:600;font-size:13.5px;color:var(--grau)}
+.chip{border:1px solid var(--linie);background:#fff;border-radius:20px;padding:7px 14px;transition:background .15s;cursor:pointer;white-space:nowrap;font-weight:600;font-size:13.5px;color:var(--grau)}
 .chip.an{background:var(--navy);border-color:var(--navy);color:#fff}
 .chip b{font-weight:800;margin-left:3px}
-.suche{flex:0 1 240px;padding:8px 12px;font-size:14.5px}
+.suche{flex:0 1 260px;padding:9px 14px;font-size:14.5px;border-radius:20px;border-color:var(--linie)}
 /* Layout Liste + Detail */
 .split{display:grid;grid-template-columns:minmax(320px,420px) 1fr;gap:14px;align-items:start}
 .liste{display:flex;flex-direction:column;gap:8px}
-.karte{background:#fff;border:1px solid var(--linie);border-radius:12px;padding:12px 14px;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 10px;transition:border-color .1s}
-.karte:hover{border-color:#b9c1d3}
-.karte.aktiv{border-color:var(--navy);box-shadow:0 0 0 2px rgba(20,33,61,.12)}
+.karte{background:#fff;border:0;border-left:4px solid var(--sc,#d5d9e2);border-radius:12px;padding:12px 14px;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:3px 10px;box-shadow:0 0 0 1px var(--linie),0 1px 2px rgba(20,33,61,.05);transition:box-shadow .15s,transform .15s}
+.karte:hover{box-shadow:0 0 0 1px #c9d0dd,0 4px 14px rgba(20,33,61,.08)}
+.karte.aktiv{box-shadow:0 0 0 2px var(--navy),0 4px 14px rgba(20,33,61,.1)}
+.s-neu{--sc:#3b6fd8}.s-nicht_erreicht{--sc:#e08a1e}.s-rueckruf{--sc:#7c4fd6}.s-interessiert{--sc:#1d8a4e}.s-abschluss{--sc:#14532d}.s-kein_interesse,.s-ungueltig{--sc:#c3c8d2}
 .karte .n{font-weight:700;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .karte .z{font-size:12.5px;color:var(--grau);text-align:right;white-space:nowrap}
 .karte .u{font-size:13px;color:var(--grau);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -82,14 +96,15 @@ textarea{min-height:86px;resize:vertical}
 .faellig{color:#b42318;font-weight:700}
 .leer{text-align:center;color:var(--grau);padding:40px 10px;background:#fff;border:1px dashed var(--linie);border-radius:12px}
 /* Detail */
-.detail{background:#fff;border:1px solid var(--linie);border-radius:14px;padding:18px 20px;position:sticky;top:70px;max-height:calc(100vh - 86px);overflow:auto}
+.detail{background:#fff;border:0;box-shadow:0 0 0 1px var(--linie),0 2px 8px rgba(20,33,61,.05);border-radius:16px;padding:20px 22px;position:sticky;top:70px;max-height:calc(100vh - 86px);overflow:auto}
 .detail .zu{display:none}
 .detail > .leer{border:0;padding:30px 10px}
 .dkopf{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .dkopf h2{margin:0;font-size:21px;color:var(--navy)}
 .dkopf .grau{font-size:13.5px}
-.kontakt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 6px}
-.kontakt a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:11px 6px;border-radius:11px;text-decoration:none;font-weight:700;font-size:14px;color:#fff}
+.kontakt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 6px}
+.kontakt a{display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 6px;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.08);transition:filter .15s;text-decoration:none;font-weight:700;font-size:14px;color:#fff}
+.kontakt a:hover{filter:brightness(1.07)}
 .kontakt a span{font-size:11.5px;font-weight:500;opacity:.9}
 .k-tel{background:var(--rot)}
 .k-wa{background:#1fa855}
@@ -124,7 +139,9 @@ textarea{min-height:86px;resize:vertical}
 .verlauf .txt{white-space:pre-wrap;margin-top:2px}
 .unterlagen{background:#f6f8fc;border:1px solid var(--linie);border-radius:12px;padding:12px 14px}
 .unterlagen h3{margin-bottom:6px}
-.btn-ul{width:100%;background:var(--navy);color:#fff;border:0;border-radius:11px;padding:12px;font-weight:700;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}
+.btn-ul{width:100%;background:var(--navy);color:#fff;border:0;border-radius:12px;padding:11px 12px;font-weight:700;font-size:15px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.btn-ul span{font-size:12px}
+.btn-ul:hover{background:var(--navy2)}
 .btn-ul:disabled{opacity:.6;cursor:default}
 .doks{list-style:none;margin:8px 0 0;padding:0}
 .doks li{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#fff;border:1px solid var(--linie);border-radius:9px;margin-top:6px;font-size:14px}
@@ -153,9 +170,25 @@ textarea{min-height:86px;resize:vertical}
 .gefahr button{background:none;border:1px solid #f3c4c0;color:#b42318;border-radius:8px;padding:7px 11px;cursor:pointer;font-size:13px}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;z-index:80;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 .toast.err{background:#b42318}
+/* Status-Leiste im Lead */
+.stleiste{position:relative;margin:14px 0 4px}
+.stwahl{width:100%;display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--linie);border-radius:12px;padding:8px 12px;cursor:pointer;font-size:14px;text-align:left}
+.stwahl:hover{border-color:#b9c1d3;background:#eef1f7}
+.stwahl .stlabel{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--grau);font-weight:700}
+.stwahl .pill{font-size:13px;padding:4px 11px}
+.stwahl .stzeit{font-size:13px;color:var(--grau);font-weight:600;white-space:nowrap}
+.stwahl .stzeit.faellig{color:#b42318}
+.stwahl .pfeil{margin-left:auto;color:var(--navy2);font-size:13px;font-weight:700;white-space:nowrap}
+.stliste{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border-radius:14px;box-shadow:0 14px 36px rgba(20,33,61,.2);border:1px solid var(--linie);padding:6px;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.stliste button{display:flex;align-items:center;gap:9px;background:none;border:0;border-radius:9px;padding:11px 12px;cursor:pointer;font-weight:600;font-size:14px;text-align:left}
+.stliste button:hover{background:var(--bg)}
+.stliste button.an{background:#eef1f7}
+.stliste .dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto;background:var(--sc)}
+.stliste .haken{margin-left:auto;color:var(--navy);font-weight:800}
+.rr{background:#f6f3ff;border:1px solid #e4dafa;border-radius:12px;padding:10px 12px}
 /* Übersicht / Team */
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
-.kpi{background:#fff;border:1px solid var(--linie);border-radius:12px;padding:14px}
+.kpi{background:#fff;border:0;box-shadow:0 0 0 1px var(--linie),0 1px 2px rgba(20,33,61,.05);border-radius:14px;padding:16px}
 .kpi b{display:block;font-size:26px;color:var(--navy);line-height:1.15}
 .kpi span{font-size:13px;color:var(--grau)}
 table{width:100%;border-collapse:collapse;font-size:14px}
@@ -173,9 +206,8 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
 /* Handy */
 @media (max-width:860px){
   .kopf .in{flex-wrap:wrap;gap:8px 10px;padding:8px 12px}
-  .tabs{order:3;width:100%;margin:0}
+  .tabs{order:3;width:100%;margin:0 0 4px}
   .tabs button{flex:1}
-  .kopf .rechts #wer{display:none}
   .haupt{padding:12px}
   .split{grid-template-columns:1fr}
   .suche{flex:1 1 100%}
@@ -183,6 +215,7 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
   .detail .zu{display:inline-flex}
   .detail.leer-d{display:none}
   .raster2{grid-template-columns:1fr}
+  .stwahl .stlabel{display:none}
   body.offen{overflow:hidden}
 }
 </style>
@@ -266,7 +299,17 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
       <button data-tab="uebersicht" data-admin hidden>Übersicht</button>
       <button data-tab="team" data-admin hidden>Team</button>
     </nav>
-    <div class="rechts"><span id="wer"></span><button id="neuLaden" title="Aktualisieren">↻</button><button id="pwAend" title="Eigenes Passwort ändern">Passwort</button><button id="abm">Abmelden</button></div>
+    <div class="rechts">
+      <button id="neuLaden" class="rund" title="Aktualisieren" aria-label="Aktualisieren">↻</button>
+      <div class="profil">
+        <button id="profilBtn" class="avatar" title="Mein Zugang" aria-haspopup="true" aria-expanded="false"><span id="ini">·</span></button>
+        <div id="profilMenu" class="menue" hidden>
+          <div class="mkopf"><b id="wer"></b><span id="werRolle"></span></div>
+          <button id="pwAend" type="button"><i>🔑</i>Passwort ändern</button>
+          <button id="abm" type="button"><i>↩</i>Abmelden</button>
+        </div>
+      </div>
+    </div>
   </div></div>
 
   <main class="haupt">
@@ -440,6 +483,15 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
   $("f2").addEventListener("submit", async function(e){ e.preventDefault(); msg("m2", "…"); try{ await bestaetigen($("c2").value); }catch(x){ $("c2").value = ""; msg("m2", "Code ungültig – bitte erneut.", true); } });
   $("f2neu").addEventListener("submit", async function(e){ e.preventDefault(); msg("m2neu", "…"); try{ await bestaetigen($("c2neu").value); }catch(x){ $("c2neu").value = ""; msg("m2neu", "Code ungültig – bitte erneut.", true); } });
   $("abm").addEventListener("click", abmelden);
+  // Profil-Menü oben rechts (Passwort ändern, Abmelden)
+  function menueZu(){ $("profilMenu").hidden = true; $("profilBtn").setAttribute("aria-expanded", "false"); }
+  $("profilBtn").addEventListener("click", function(e){ e.stopPropagation(); var zu = !$("profilMenu").hidden; if(zu) menueZu(); else { $("profilMenu").hidden = false; this.setAttribute("aria-expanded", "true"); } });
+  $("profilMenu").addEventListener("click", function(e){ if(e.target.closest("button")) menueZu(); });
+  document.addEventListener("click", function(e){
+    if(!$("profilMenu").hidden && !e.target.closest(".profil")) menueZu();
+    var sl = $("stListe"); if(sl && !sl.hidden && !e.target.closest("#akt")) sl.hidden = true;
+  });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape"){ menueZu(); var sl = $("stListe"); if(sl) sl.hidden = true; } });
   ["click","keydown","touchstart"].forEach(function(ev){ document.addEventListener(ev, function(){ letzteAktion = Date.now(); }, { passive:true }); });
   setInterval(function(){ if(s && !DEMO && Date.now() - letzteAktion > LEERLAUF_H * 3600000) abmelden(); }, 60000);
 
@@ -537,7 +589,7 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
       var unten = [beruf, situation(l, true), q.was + (q.wo !== "direkt" ? " · " + q.wo : "")].filter(Boolean).join(" · ");
       var stTxt = st.t + (l.status === "nicht_erreicht" && l.versuche > 1 ? " ×" + l.versuche : "");
       var rr = l.status === "rueckruf" && l.rueckruf ? '<div class="z' + (faellig(l) ? " faellig" : "") + '">📅 ' + esc(datum(l.rueckruf)) + "</div>" : "";
-      return '<div class="karte' + (l.id === aktivId ? " aktiv" : "") + '" data-id="' + l.id + '">'
+      return '<div class="karte s-' + l.status + (l.id === aktivId ? " aktiv" : "") + '" data-id="' + l.id + '">'
         + '<div class="n">' + (l.status === "neu" ? '<span class="neu-punkt"></span>' : "") + esc(name(l)) + (l.test ? ' <span class="pill st-ungueltig">Test</span>' : "") + "</div>"
         + '<div class="z">' + esc(seit(l.erstellt)) + "</div>"
         + '<div class="u">' + esc(unten) + "</div>"
@@ -606,21 +658,25 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
     var wa = n ? "https://wa.me/" + n.wa + "?text=" + encodeURIComponent("Guten Tag " + name(l) + ", hier ist JobSprung Schweiz. Sie haben auf unserer Seite " + (q.was === "Gehaltsvergleich" ? "Ihren Gehaltsvergleich" : q.was === "Lohnrechner" ? "Ihren Schweizer Nettolohn" : "Informationen") + " angefordert. Wann passt Ihnen ein kurzes Telefonat?") : "";
     d.innerHTML =
       '<div class="dkopf"><div><h2>' + esc(name(l)) + '</h2><div class="grau">' + esc(datum(l.erstellt, true)) + " · " + esc(q.was) + " · " + esc(q.wo) + (q.anzeige ? " „" + esc(q.anzeige) + "“" : "") + "</div></div>"
-      + '<div style="display:flex;gap:6px;align-items:center"><span class="pill st-' + l.status + '">' + esc(st.t) + '</span><button class="btn hell zu" id="dZu" style="padding:6px 11px">✕</button></div></div>'
+      + '<button class="btn hell zu" id="dZu" style="padding:6px 11px" aria-label="Schließen">✕</button></div>'
+      // Status-Leiste: antippen → Liste → Status wählen
+      + '<div class="stleiste" id="akt"><button class="stwahl" id="stBtn" type="button" aria-haspopup="true"><span class="stlabel">Status</span>'
+      + '<span class="pill st-' + l.status + '">' + st.i + " " + esc(st.t) + (l.status === "nicht_erreicht" && l.versuche > 1 ? " ×" + l.versuche : "") + "</span>"
+      + (l.status === "rueckruf" && l.rueckruf ? '<span class="stzeit' + (faellig(l) ? " faellig" : "") + '">' + esc(datum(l.rueckruf)) + "</span>" : "")
+      + '<span class="pfeil">ändern ▾</span></button>'
+      + '<div class="stliste" id="stListe" hidden>'
+      + ["nicht_erreicht","rueckruf","interessiert","abschluss","kein_interesse","ungueltig"].map(function(k){
+          return '<button type="button" data-st="' + k + '" class="s-' + k + (l.status === k ? " an" : "") + '"><span class="dot"></span>' + STATUS[k].t + (l.status === k ? '<span class="haken">✓</span>' : "") + "</button>";
+        }).join("")
+      + "</div></div>"
+      + '<div id="rrBox" class="rr" hidden><input type="datetime-local" id="rrZeit"><div class="schnell"><button data-plus="2h">in 2 Std.</button><button data-plus="morgen10">morgen 10 Uhr</button><button data-plus="morgen17">morgen 17 Uhr</button></div><button class="btn navy" id="rrOk" style="padding:9px 14px">Rückruf speichern</button></div>'
+      + (l.status === "nicht_erreicht" ? '<p class="hinweis" style="margin-top:6px">Bisher ' + l.versuche + " Anrufversuch" + (l.versuche === 1 ? "" : "e") + ". Wieder nicht erreicht? Status → „Nicht erreicht“ nochmal wählen.</p>" : "")
       + '<div class="kontakt">'
       + (n ? '<a class="k-tel" href="tel:' + esc(n.tel) + '">📞 Anrufen<span>' + esc(n.schoen) + "</span></a>" : '<a class="k-tel aus">📞 Anrufen<span>keine Nummer</span></a>')
-      + (n ? '<a class="k-wa" href="' + esc(wa) + '" target="_blank" rel="noopener">💬 WhatsApp<span>Nachricht vorbereiten</span></a>' : '<a class="k-wa aus">💬 WhatsApp<span>–</span></a>')
+      + (n ? '<a class="k-wa" href="' + esc(wa) + '" target="_blank" rel="noopener">💬 WhatsApp<span>mit Vorlage</span></a>' : '<a class="k-wa aus">💬 WhatsApp<span>–</span></a>')
       + (l.email ? '<a class="k-mail" href="#" id="zuMail">✉️ E-Mail<span>im CRM schreiben</span></a>' : '<a class="k-mail aus">✉️ E-Mail<span>keine Adresse</span></a>')
       + "</div>"
       + (n && n.ergaenzt ? '<p class="hinweis">Nummer eingegeben als „' + esc(n.roh) + '“ – deutsche Vorwahl +49 ergänzt.</p>' : "")
-      + '<div class="abschnitt"><h3>Was ist passiert?</h3><div class="aktionen" id="akt">'
-      + ["nicht_erreicht","rueckruf","interessiert","abschluss","kein_interesse","ungueltig"].map(function(k){
-          return '<button data-st="' + k + '"' + (l.status === k ? ' class="an"' : "") + "><i>" + STATUS[k].i + "</i>" + STATUS[k].t + "</button>";
-        }).join("")
-      + '</div><div id="rrBox" class="rr" hidden><input type="datetime-local" id="rrZeit"><div class="schnell"><button data-plus="2h">in 2 Std.</button><button data-plus="morgen10">morgen 10 Uhr</button><button data-plus="morgen17">morgen 17 Uhr</button></div><button class="btn navy" id="rrOk" style="padding:9px 14px">Rückruf speichern</button></div>'
-      + (l.status === "nicht_erreicht" ? '<p class="hinweis" style="margin-top:6px">Bisher ' + l.versuche + " Anrufversuch" + (l.versuche === 1 ? "" : "e") + ". Nochmal nicht erreicht? Einfach erneut tippen.</p>" : "")
-      + (l.status === "rueckruf" && l.rueckruf ? '<p class="hinweis' + (faellig(l) ? " faellig" : "") + '" style="margin-top:6px">Rückruf geplant: ' + esc(datum(l.rueckruf, true)) + "</p>" : "")
-      + "</div>"
       + '<div class="abschnitt unterlagen"><h3>📎 Unterlagen</h3>'
       + '<button class="btn-ul" id="ulBtn">' + (l.email ? "📎 Unterlagen anfordern <span style=\"font-weight:500;opacity:.85\">(E-Mail mit Upload-Link)</span>" : "📎 Upload-Link für WhatsApp erstellen") + "</button>"
       + '<div id="ulOk"></div><div id="ulStand"><p class="hinweis">lädt …</p></div></div>'
@@ -631,7 +687,7 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
         + '<label for="mSig">Signatur <span class="grau" style="font-weight:400">(wird unten angehängt, bleibt gespeichert)</span></label><textarea id="mSig" style="min-height:96px"></textarea>'
         + '<p class="hinweis">Absender: info@jobsprung-schweiz.de · Antworten kommen in info@ an.</p>'
         + '<div class="notiz-zeile"><button class="btn" id="mSenden">E-Mail senden</button><button class="btn hell" id="mAbbr">Abbrechen</button></div></div>' : "")
-      + '<div class="abschnitt"><h3>Notiz</h3><textarea id="notiz" placeholder="Was wurde besprochen? z. B. Kündigungsfrist, Wunschregion, Interesse Versicherung …"></textarea><div class="notiz-zeile"><button class="btn navy" id="notizOk">Notiz speichern</button></div></div>'
+      + '<div class="abschnitt"><h3>Notiz</h3><textarea id="notiz" placeholder="Was wurde besprochen? z. B. Kündigungsfrist, Wunschregion, wann erreichbar …"></textarea><div class="notiz-zeile"><button class="btn navy" id="notizOk">Notiz speichern</button></div></div>'
       + '<div class="abschnitt"><h3>Kontaktdaten</h3><dl class="daten">'
       + "<dt>Telefon</dt><dd>" + esc(l.telefon || "–") + "</dd><dt>E-Mail</dt><dd>" + esc(l.email || "–") + "</dd>"
       + (l.wohnort && !l.gv ? "<dt>Wohnort</dt><dd>" + esc(l.wohnort) + "</dd>" : "")
@@ -653,9 +709,12 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
       $("mAbbr").addEventListener("click", function(){ $("mailBox").hidden = true; });
       $("mSenden").addEventListener("click", function(){ mailSenden(l, this); });
     }
-    $("akt").addEventListener("click", function(e){
-      var b = e.target.closest("button"); if(!b) return;
-      if(b.dataset.st === "rueckruf"){ $("rrBox").hidden = !$("rrBox").hidden; if(!$("rrBox").hidden) setzeRR("morgen10"); return; }
+    $("stBtn").addEventListener("click", function(){ $("stListe").hidden = !$("stListe").hidden; });
+    $("stListe").addEventListener("click", function(e){
+      var b = e.target.closest("button[data-st]"); if(!b) return;
+      $("stListe").hidden = true;
+      if(b.dataset.st === "rueckruf"){ $("rrBox").hidden = false; setzeRR("morgen10"); $("rrZeit").focus(); return; }
+      $("rrBox").hidden = true;
       speichereAktion(l.id, b.dataset.st, null);
     });
     d.querySelector(".schnell").addEventListener("click", function(e){ var b = e.target.closest("button"); if(b) setzeRR(b.dataset.plus); });
@@ -953,7 +1012,10 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
   $("neuLaden").addEventListener("click", function(){ verlaufCache = {}; laden(); toast("Aktualisiert"); });
   function start(){
     zeige("app");
-    $("wer").textContent = (ich.name || "") + (ich.rolle === "admin" ? " · Admin" : "");
+    $("wer").textContent = ich.name || "";
+    $("werRolle").textContent = ich.rolle === "admin" ? "Admin" : "Closer";
+    var wo = (ich.name || "?").replace(/\(.*?\)/g, "").trim().split(/\s+/);
+    $("ini").textContent = (wo.length > 1 ? wo[0].charAt(0) + wo[wo.length - 1].charAt(0) : wo[0].slice(0, 2)).toUpperCase() || "?";
     document.querySelectorAll("[data-admin]").forEach(function(x){ x.hidden = ich.rolle !== "admin"; });
     laden();
     rpc("jobsprung_crm_ich_signatur").then(function(x){ meineSig = x || null; }).catch(function(){});
