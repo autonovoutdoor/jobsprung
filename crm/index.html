@@ -233,9 +233,10 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
     <input id="pw1" type="password" autocomplete="new-password" minlength="10" required>
     <label for="pw2">Passwort wiederholen</label>
     <input id="pw2" type="password" autocomplete="new-password" minlength="10" required>
-    <button class="btn voll" type="submit">Speichern und loslegen</button>
+    <button class="btn voll" type="submit" id="pwOk">Speichern und loslegen</button>
     <div id="mPw" class="msg"></div>
   </form>
+  <button class="link" id="pwAbbr" type="button" hidden>Abbrechen</button>
 </div>
 
 <!-- 2FA einrichten (nur Admin) -->
@@ -265,7 +266,7 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
       <button data-tab="uebersicht" data-admin hidden>Übersicht</button>
       <button data-tab="team" data-admin hidden>Team</button>
     </nav>
-    <div class="rechts"><span id="wer"></span><button id="neuLaden" title="Aktualisieren">↻</button><button id="abm">Abmelden</button></div>
+    <div class="rechts"><span id="wer"></span><button id="neuLaden" title="Aktualisieren">↻</button><button id="pwAend" title="Eigenes Passwort ändern">Passwort</button><button id="abm">Abmelden</button></div>
   </div></div>
 
   <main class="haupt">
@@ -415,13 +416,25 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
     try{ await fn("passwort_vergessen", { email:$("vMail").value.trim() }); msg("mVergessen", "Wenn die Adresse einen Zugang hat, ist der Link unterwegs. Bitte auch im Spam-Ordner schauen."); }
     catch(x){ msg("mVergessen", x.message, true); }
   });
+  // Eigenes Passwort ändern (angemeldet, oben „Passwort“) – nutzt dieselbe Maske wie „Passwort festlegen“
+  var pwAendern = false;
+  function pwModus(an){
+    pwAendern = an; $("sPw").querySelector("h1").textContent = an ? "Passwort ändern" : "Passwort festlegen";
+    $("pwOk").textContent = an ? "Neues Passwort speichern" : "Speichern und loslegen"; $("pwAbbr").hidden = !an;
+    $("pw1").value = $("pw2").value = ""; msg("mPw", "");
+  }
+  $("pwAend").addEventListener("click", function(){ pwModus(true); zeige("sPw"); $("pw1").focus(); });
+  $("pwAbbr").addEventListener("click", function(){ pwModus(false); zeige("app"); });
   $("fPw").addEventListener("submit", async function(e){
     e.preventDefault();
     var a = $("pw1").value, b = $("pw2").value;
     if(a.length < 10) return msg("mPw", "Bitte mindestens 10 Zeichen.", true);
     if(a !== b) return msg("mPw", "Die Passwörter sind nicht gleich.", true);
     msg("mPw", "…");
-    try{ await auth("user", { method:"PUT", mitToken:true, body:{ password:a } }); $("pw1").value = $("pw2").value = ""; msg("mPw", ""); await weiter(); }
+    try{
+      await frisch(); await auth("user", { method:"PUT", mitToken:true, body:{ password:a } }); $("pw1").value = $("pw2").value = ""; msg("mPw", "");
+      if(pwAendern){ pwModus(false); zeige("app"); toast("Passwort geändert"); } else await weiter();
+    }
     catch(x){ msg("mPw", /weak|short|characters/i.test(x.message) ? "Passwort zu schwach – bitte länger oder mit Zahlen/Zeichen." : x.message, true); }
   });
   $("f2").addEventListener("submit", async function(e){ e.preventDefault(); msg("m2", "…"); try{ await bestaetigen($("c2").value); }catch(x){ $("c2").value = ""; msg("m2", "Code ungültig – bitte erneut.", true); } });
@@ -890,6 +903,7 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
           + "<td>" + esc(n.aktionen_7t) + "</td>"
           + '<td><button class="mini" data-a="aktiv" data-id="' + n.user_id + '" data-v="' + (!n.aktiv) + '">' + (n.aktiv ? "Sperren" : "Freischalten") + "</button>"
           + '<button class="mini" data-a="link" data-id="' + n.user_id + '">Passwort-Link schicken</button>'
+          + (s && s.user && s.user.id === n.user_id ? "" : '<button class="mini" data-a="pwsetzen" data-id="' + n.user_id + '" data-name="' + esc(n.name) + '">Startpasswort setzen</button>')
           + (s && s.user && s.user.id === n.user_id ? "" : '<button class="mini" style="color:#b3261e;border-color:#f0c4c0" data-a="loeschen" data-id="' + n.user_id + '" data-name="' + esc(n.name) + '" data-rolle="' + esc(n.rolle) + '">Löschen</button>')
           + "</td></tr>";
       }).join("") || '<tr><td colspan="6" class="grau">Noch keine Zugänge angelegt.</td></tr>';
@@ -900,6 +914,13 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
     try{
       if(b.dataset.a === "aktiv"){ await rpc("jobsprung_crm_nutzer_setzen", { p_user:b.dataset.id, p_aktiv:b.dataset.v === "true" }); toast("Gespeichert"); ladeTeam(); }
       if(b.dataset.a === "link"){ b.disabled = true; var j = await fn("link_senden", { user_id:b.dataset.id }, true); zeigeLink(j); b.disabled = false; }
+      if(b.dataset.a === "pwsetzen"){
+        var pw = prompt("Startpasswort für „" + b.dataset.name + "“ (mindestens 10 Zeichen).\nSchicken Sie es der Person danach selbst, z. B. per WhatsApp – sie kann es im CRM oben unter „Passwort“ ändern.");
+        if(pw === null) return;
+        pw = pw.trim(); if(pw.length < 10){ toast("Bitte mindestens 10 Zeichen.", true); return; }
+        b.disabled = true; await fn("passwort_setzen", { user_id:b.dataset.id, passwort:pw }, true); pw = null; b.disabled = false;
+        toast("Startpasswort gesetzt"); ladeTeam();
+      }
       if(b.dataset.a === "loeschen"){
         if(!confirm((b.dataset.rolle === "admin" ? "Admin" : "Closer") + " „" + b.dataset.name + "“ endgültig löschen? Der Zugang funktioniert danach sofort nicht mehr. Bearbeitete Leads und Notizen bleiben erhalten.")) return;
         b.disabled = true; await fn("nutzer_loeschen", { user_id:b.dataset.id }, true); toast("Zugang gelöscht"); $("nLink").hidden = true; ladeTeam();
@@ -941,6 +962,9 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
   }
 
   // Einladungs-/Passwort-Link aus der E-Mail: #einladung=… oder #passwort=…
+  // Wird der Link in einem Tab geöffnet, in dem das CRM schon offen ist, lädt der Browser die Seite nicht neu
+  // (nur der Teil nach # ändert sich) – dann hier selbst neu laden, damit der Link ausgewertet wird (02.01.2027).
+  window.addEventListener("hashchange", function(){ if(/^#(einladung|passwort)=/.test(location.hash)) location.reload(); });
   (async function init(){
     if(DEMO){ s = { access_token:"demo" }; ich = { rolle:"admin", name:"Ivan (Demo)" }; return start(); }
     var m = location.hash.match(/^#(einladung|passwort)=([^&]+)/);
