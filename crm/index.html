@@ -223,6 +223,22 @@ textarea{min-height:86px;resize:vertical}
 .mtip{position:fixed;z-index:95;background:var(--navy);color:#fff;border-radius:9px;padding:8px 11px;font-size:13px;pointer-events:none;box-shadow:0 8px 22px rgba(0,0,0,.25);line-height:1.5}
 .mtip i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
 @media (max-width:860px){ .fun .st{grid-template-columns:96px 1fr 80px;font-size:13px} .seg button{padding:7px 9px;font-size:13px} .mplot{height:160px} }
+/* Übersicht */
+.sbar{display:flex;gap:2px;height:26px;border-radius:7px;overflow:hidden;margin:2px 0 12px}
+.sbar i{display:block;background:var(--sc);min-width:6px}
+.sleg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 16px}
+.sleg li{display:flex;align-items:center;gap:8px;font-size:14px}
+.sleg .dot{width:10px;height:10px;border-radius:50%;background:var(--sc);flex:0 0 auto}
+.sleg b{margin-left:auto}
+.sleg small{color:var(--grau);width:44px;text-align:right}
+.qz{padding:10px 0;border-bottom:1px solid var(--linie)}
+.qz:last-child{border-bottom:0}
+.qz .qk{display:flex;justify-content:space-between;gap:10px;font-size:14.5px}
+.qz .qk span{font-weight:700;white-space:nowrap}
+.qz .bar{height:8px;background:var(--bg);border-radius:5px;overflow:hidden;margin:6px 0 5px}
+.qz .bar i{display:block;height:100%;background:var(--navy2);border-radius:0 4px 4px 0}
+.qz .qd{font-size:12.5px;color:var(--grau)}
+.verlauf .pill{margin-left:4px}
 /* Übersicht / Team */
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
 .kpi{background:#fff;border:0;box-shadow:0 0 0 1px var(--linie),0 1px 2px rgba(20,33,61,.05);border-radius:14px;padding:16px}
@@ -253,6 +269,7 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
   .detail.leer-d{display:none}
   .raster2{grid-template-columns:1fr}
   .stwahl .stlabel{display:none}
+  .sleg{grid-template-columns:1fr}
   body.offen{overflow:hidden}
 }
 </style>
@@ -386,7 +403,11 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
     <section id="t-uebersicht" hidden>
       <div class="kpis" id="kpis"></div>
       <div class="raster2">
-        <div class="box"><h2>Nach Quelle</h2><div class="tw"><table><thead><tr><th>Quelle</th><th>Leads</th><th>Erreicht</th><th>Interessiert</th><th>Abschluss</th></tr></thead><tbody id="tQuelle"></tbody></table></div></div>
+        <div class="box"><h2>Vertriebs-Trichter</h2><div id="uTrichter"></div><p class="fun-fuss">Wie weit die Leads im Gespräch gekommen sind – Prozent von allen Leads.</p></div>
+        <div class="box"><h2>Status der Leads</h2><div id="uStatus"></div></div>
+      </div>
+      <div class="raster2" style="margin-top:14px">
+        <div class="box"><h2>Nach Quelle</h2><div id="tQuelle"></div></div>
         <div class="box"><h2>Letzte Aktivität</h2><ul class="verlauf" id="tAkt"></ul></div>
       </div>
     </section>
@@ -987,23 +1008,49 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
   async function zeichneUebersicht(){
     var L = leads.filter(function(l){ return !l.test; });
     var z = function(f){ return L.filter(f).length; };
+    var tk = function(x){ return new Date(x).toLocaleDateString("sv-SE", { timeZone:TZ }); };
+    var heute = tk(new Date()), vor7 = tk(new Date(Date.now() - 6 * 864e5));
     var erreicht = function(l){ return ["interessiert","abschluss","kein_interesse"].indexOf(l.status) >= 0; };
-    var heute = new Date().toLocaleDateString("de-DE", { timeZone:TZ });
+    var neu = L.filter(function(l){ return l.status === "neu"; });
+    var aeltester = neu.reduce(function(a, l){ return !a || new Date(l.erstellt) < new Date(a) ? l.erstellt : a; }, null);
+    var rr = L.filter(function(l){ return l.status === "rueckruf"; }), rrF = rr.filter(faellig).length;
+    var abs = z(function(l){ return l.status === "abschluss"; });
     var kp = [
-      [L.length, "Leads gesamt"],
-      [z(function(l){ return l.status === "neu"; }), "noch nicht bearbeitet"],
-      [z(function(l){ return l.status === "rueckruf"; }), "Rückrufe offen"],
-      [z(function(l){ return new Date(l.erstellt).toLocaleDateString("de-DE", { timeZone:TZ }) === heute; }), "heute reingekommen"],
-      [z(erreicht), "erreicht"],
-      [z(function(l){ return l.status === "interessiert"; }), "interessiert"],
-      [z(function(l){ return l.status === "abschluss"; }), "Abschlüsse"]
+      [L.length, "Leads gesamt", "heute " + z(function(l){ return tk(l.erstellt) === heute; }) + " · letzte 7 Tage " + z(function(l){ return tk(l.erstellt) >= vor7; })],
+      [neu.length, "noch nicht bearbeitet", aeltester ? "ältester " + seit(aeltester) : "alles angefasst 👍", neu.length > 0],
+      [rr.length, "Rückrufe offen", rrF ? rrF + " davon jetzt fällig" : "keiner fällig", rrF > 0],
+      [abs, "Abschlüsse", L.length ? pct(abs / L.length * 100) + " aller Leads" : ""]
     ];
-    $("kpis").innerHTML = kp.map(function(k){ return '<div class="kpi"><b>' + k[0] + "</b><span>" + k[1] + "</span></div>"; }).join("");
+    $("kpis").innerHTML = kp.map(function(k){ return '<div class="kpi"><b' + (k[3] ? ' class="warn"' : "") + ">" + esc(String(k[0])) + "</b><span>" + esc(k[1]) + "</span><small>" + esc(k[2]) + "</small></div>"; }).join("");
+    // Vertriebs-Trichter
+    var n = L.length || 1;
+    var stufen = [
+      ["Leads", L.length],
+      ["Kontakt versucht", z(function(l){ return l.status !== "neu"; })],
+      ["Erreicht", z(erreicht)],
+      ["Interessiert", z(function(l){ return l.status === "interessiert" || l.status === "abschluss"; })],
+      ["Abschluss", abs]
+    ];
+    $("uTrichter").innerHTML = L.length ? '<div class="fun">' + stufen.map(function(s, i){
+      var p = s[1] / n * 100;
+      return '<div class="st' + (i === 4 ? " lead" : "") + '"><span>' + s[0] + '</span><div class="bar"><i style="width:' + Math.min(100, Math.max(s[1] ? 1.5 : 0, p)).toFixed(1) + "%;background:var(--navy2);opacity:" + [0.4, 0.55, 0.7, 0.85, 1][i] + '"></i></div><span class="w">' + s[1] + "<span>" + pct(p) + "</span></span></div>";
+    }).join("") + "</div>" : '<p class="grau" style="margin:0">Noch keine Leads.</p>';
+    // Status-Verteilung
+    var reihen = ["neu","nicht_erreicht","rueckruf","interessiert","abschluss","kein_interesse","ungueltig"].map(function(k){ return [k, z(function(l){ return l.status === k; })]; }).filter(function(x){ return x[1]; });
+    $("uStatus").innerHTML = L.length ? '<div class="sbar">' + reihen.map(function(x){ return '<i class="s-' + x[0] + '" style="flex:' + x[1] + '" title="' + esc(STATUS[x[0]].t) + ": " + x[1] + '"></i>'; }).join("") + '</div><ul class="sleg">'
+      + reihen.map(function(x){ return '<li class="s-' + x[0] + '"><span class="dot"></span>' + esc(STATUS[x[0]].t) + "<b>" + x[1] + "</b><small>" + pct(x[1] / n * 100) + "</small></li>"; }).join("") + "</ul>" : '<p class="grau" style="margin:0">Noch keine Leads.</p>';
+    // Nach Quelle
     var g = {};
-    L.forEach(function(l){ var q = quelle(l), k = q.was + " · " + q.wo; g[k] = g[k] || [0,0,0,0]; g[k][0]++; if(erreicht(l)) g[k][1]++; if(l.status === "interessiert") g[k][2]++; if(l.status === "abschluss") g[k][3]++; });
-    $("tQuelle").innerHTML = Object.keys(g).sort(function(a, b){ return g[b][0] - g[a][0]; }).map(function(k){ return "<tr><td>" + esc(k) + "</td><td>" + g[k].join("</td><td>") + "</td></tr>"; }).join("") || '<tr><td colspan="5" class="grau">Noch keine Leads.</td></tr>';
+    L.forEach(function(l){ var q = quelle(l), k = q.was + " · " + q.wo; g[k] = g[k] || { n:0, e:0, i:0, a:0 }; g[k].n++; if(erreicht(l)) g[k].e++; if(l.status === "interessiert" || l.status === "abschluss") g[k].i++; if(l.status === "abschluss") g[k].a++; });
+    var ks = Object.keys(g).sort(function(a, b){ return g[b].n - g[a].n; }), mx = ks.length ? g[ks[0]].n : 1;
+    $("tQuelle").innerHTML = ks.map(function(k){
+      var r = g[k];
+      return '<div class="qz"><div class="qk"><b>' + esc(k) + "</b><span>" + r.n + " Lead" + (r.n === 1 ? "" : "s") + '</span></div><div class="bar"><i style="width:' + (r.n / mx * 100).toFixed(1) + '%"></i></div>'
+        + '<div class="qd">' + r.e + " erreicht · " + r.i + " interessiert · " + r.a + " Abschluss" + (r.n ? " · Quote " + pct(r.a / r.n * 100) : "") + "</div></div>";
+    }).join("") || '<p class="grau" style="margin:0">Noch keine Leads.</p>';
+    // Letzte Aktivität
     var akt = L.filter(function(l){ return l.geaendert; }).sort(function(a, b){ return new Date(b.geaendert) - new Date(a.geaendert); }).slice(0, 12);
-    $("tAkt").innerHTML = akt.map(function(l){ return '<li><div class="wann">' + esc(datum(l.geaendert, true)) + (l.geaendert_von ? " · " + esc(l.geaendert_von) : "") + "</div><b>" + esc(name(l)) + '</b> → <span class="pill st-' + l.status + '">' + esc((STATUS[l.status] || {}).t) + "</span>" + (l.letzte_notiz ? '<div class="txt grau">' + esc(l.letzte_notiz.slice(0, 140)) + "</div>" : "") + "</li>"; }).join("") || '<li class="grau">Noch keine Bearbeitung.</li>';
+    $("tAkt").innerHTML = akt.map(function(l){ return '<li><div class="wann">' + esc(seit(l.geaendert)) + (l.geaendert_von ? " · " + esc(l.geaendert_von) : "") + "</div><b>" + esc(name(l)) + '</b> <span class="pill st-' + l.status + '">' + esc((STATUS[l.status] || {}).t) + "</span>" + (l.letzte_notiz ? '<div class="txt grau">' + esc(l.letzte_notiz.slice(0, 140)) + "</div>" : "") + "</li>"; }).join("") || '<li class="grau">Noch keine Bearbeitung – sobald Nadeem Leads anruft, erscheint das hier.</li>';
   }
 
   // ---------- Statistik / Marketing (nur Admin, Daten: jobsprung_crm_marketing) ----------
