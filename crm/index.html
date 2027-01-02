@@ -581,8 +581,7 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
         + "<div><b>" + esc(w.alter || "–") + " Jahre</b><span>" + esc(w.stand || "") + "</span></div>"
         + '</div><p class="hinweis" style="margin-top:6px">Ob der Bruttolohn ein Wunsch, ein Angebot oder der heutige Lohn ist, wissen wir nicht – im Gespräch fragen.</p></div>';
     }
-    var sonst = [["Wunschberuf", l.gv ? "" : l.wunschberuf], ["Wunschregion", l.wunschregion], ["Modell", l.modell], ["Ab wann", l.ab_wann], ["Nachricht", l.nachricht],
-                 ["Versicherung", l.versicherung_ok === true ? "Kontakt zum Versicherungspartner erlaubt" : l.versicherung_ok === false ? "Nicht erlaubt" : ""]].filter(function(x){ return x[1]; });
+    var sonst = [["Wunschberuf", l.gv ? "" : l.wunschberuf], ["Wunschregion", l.wunschregion], ["Modell", l.modell], ["Ab wann", l.ab_wann], ["Nachricht", l.nachricht]].filter(function(x){ return x[1]; });
     if(sonst.length) h += '<div class="abschnitt"><h3>Weitere Angaben</h3><dl class="daten">' + sonst.map(function(x){ return "<dt>" + x[0] + "</dt><dd>" + esc(x[1]) + "</dd>"; }).join("") + "</dl></div>";
     return h;
   }
@@ -890,7 +889,9 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
           + "<td>" + esc(n.letzter_login ? datum(n.letzter_login, true) : "–") + "</td>"
           + "<td>" + esc(n.aktionen_7t) + "</td>"
           + '<td><button class="mini" data-a="aktiv" data-id="' + n.user_id + '" data-v="' + (!n.aktiv) + '">' + (n.aktiv ? "Sperren" : "Freischalten") + "</button>"
-          + '<button class="mini" data-a="link" data-id="' + n.user_id + '">Passwort-Link schicken</button></td></tr>';
+          + '<button class="mini" data-a="link" data-id="' + n.user_id + '">Passwort-Link schicken</button>'
+          + (s && s.user && s.user.id === n.user_id ? "" : '<button class="mini" style="color:#b3261e;border-color:#f0c4c0" data-a="loeschen" data-id="' + n.user_id + '" data-name="' + esc(n.name) + '" data-rolle="' + esc(n.rolle) + '">Löschen</button>')
+          + "</td></tr>";
       }).join("") || '<tr><td colspan="6" class="grau">Noch keine Zugänge angelegt.</td></tr>';
     }catch(x){ toast(x.message, true); }
   }
@@ -899,6 +900,10 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
     try{
       if(b.dataset.a === "aktiv"){ await rpc("jobsprung_crm_nutzer_setzen", { p_user:b.dataset.id, p_aktiv:b.dataset.v === "true" }); toast("Gespeichert"); ladeTeam(); }
       if(b.dataset.a === "link"){ b.disabled = true; var j = await fn("link_senden", { user_id:b.dataset.id }, true); zeigeLink(j); b.disabled = false; }
+      if(b.dataset.a === "loeschen"){
+        if(!confirm((b.dataset.rolle === "admin" ? "Admin" : "Closer") + " „" + b.dataset.name + "“ endgültig löschen? Der Zugang funktioniert danach sofort nicht mehr. Bearbeitete Leads und Notizen bleiben erhalten.")) return;
+        b.disabled = true; await fn("nutzer_loeschen", { user_id:b.dataset.id }, true); toast("Zugang gelöscht"); $("nLink").hidden = true; ladeTeam();
+      }
     }catch(x){ b.disabled = false; toast(x.message, true); }
   });
   function zeigeLink(j){

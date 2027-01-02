@@ -106,7 +106,6 @@
 
         <label class="check" id="okBox"><input type="checkbox" id="fOk"> <span>Ich bin einverstanden, dass meine Angaben und mein Lebenslauf zur Erstellung meiner Bewerbungen gespeichert und – auch mithilfe von KI-Software – verarbeitet werden. Details in der <a href="datenschutz.html" target="_blank">Datenschutzerklärung</a>. <i style="color:var(--rot);font-style:normal">*</i></span></label>
         <label class="check" id="widBox"><input type="checkbox" id="fWid"> <span>Ich verlange ausdrücklich, dass JobSprung Schweiz vor Ablauf der Widerrufsfrist mit der Leistung beginnt. Mir ist bekannt, dass ich mein Widerrufsrecht bei vollständiger Vertragserfüllung verliere. Es gelten die <a href="agb.html" target="_blank">AGB &amp; Widerrufsbelehrung</a>. <i style="color:var(--rot);font-style:normal">*</i></span></label>
-        <label class="check"><input type="checkbox" id="fVers"> <span>Optional: Ich möchte, dass meine Kontaktdaten an einen Versicherungsfachmann für Grenzgänger weitergegeben werden, der sich bei mir meldet.</span></label>
         <div class="fehlerbox" id="err"></div>
         <button class="btn" id="send" type="submit">Zahlungspflichtig bestellen – 199 €</button>
         <p style="font-size:13px;color:var(--grau);text-align:center;margin:12px 0 0">Nach dem Hochladen geht es zur sicheren Zahlung (Kreditkarte, Apple Pay, Sofortüberweisung, Überweisung). Danach erstellen wir Ihre Bewerbungen automatisch – Zugang und Rechnung kommen per E-Mail. Preise inkl. 19 % MwSt. Kein Abo, keine Provision.</p>
@@ -206,7 +205,7 @@
     ev.preventDefault();
     var v = function(id){ return $(id).value.trim(); };
     var d = { vorname:v("fVor"), nachname:v("fNach"), email:v("fMail"), telefon:v("fTel"), wohnort:"", wunschberuf:v("fBeruf"),
-      wunschregion:v("fRegion"), modell:"", ab_wann:"", nachricht:v("fMsg"), cv_spaeter:false, versicherung_ok:$("fVers").checked };
+      wunschregion:v("fRegion"), modell:"", ab_wann:"", nachricht:v("fMsg"), cv_spaeter:false, versicherung_ok:false };
     var datei = $("fCv").files[0];
     var adresse = { strasse:v("fStr"), plz:v("fPlz"), ort:v("fOrt"), land:$("fLand").value };
     var fehlt = [];
