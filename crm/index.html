@@ -166,6 +166,38 @@ textarea{min-height:86px;resize:vertical}
 .ul-ok a,.ul-ok button{flex:1 1 140px;text-align:center;border-radius:8px;padding:8px 10px;font-weight:700;font-size:13.5px;text-decoration:none;cursor:pointer;border:0}
 .ul-ok a{background:#1fa855;color:#fff}
 .ul-ok button{background:#fff;color:var(--navy);border:1px solid var(--linie)}
+/* Zahlungslink (02.01.2027) */
+.zahlung{background:#f6fbf8;border:1px solid #d6ebdf;border-radius:12px;padding:12px 14px;margin-top:12px}
+.zahlung h3{margin-bottom:6px}
+.btn-zl{width:100%;background:#1d8a4e;color:#fff;border:0;border-radius:12px;padding:11px 12px;font-weight:700;font-size:15px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px}
+.btn-zl span{font-size:12px;font-weight:500;opacity:.9}
+.btn-zl:hover{background:#17743f}
+.btn-zl:disabled{opacity:.6;cursor:default}
+.zlform{margin-top:10px;background:#fff;border:1px solid var(--linie);border-radius:10px;padding:10px 12px}
+.zlform label{display:block;font-size:12.5px;font-weight:700;color:var(--grau);margin:6px 0 3px}
+.zlform .betr{display:flex;align-items:center;gap:6px}
+.zlform .betr input{max-width:150px;font-size:17px;font-weight:700}
+.zlform .betr span{font-size:13px;color:var(--grau)}
+.zlform .knoepfe{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.zlform .knoepfe button{flex:1 1 140px}
+.zlform .testz{display:flex;gap:8px;align-items:center;font-size:13px;color:#7a5a00;background:#fff4d6;border-radius:8px;padding:6px 9px;margin-top:8px;cursor:pointer}
+.zls{list-style:none;margin:8px 0 0;padding:0}
+.zls li{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#fff;border:1px solid var(--linie);border-radius:9px;margin-top:6px;font-size:14px}
+.zls li .nm{flex:1 1 auto;min-width:0}
+.zls li .nm b{display:block}
+.zls li .nm small{display:block;color:var(--grau);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zls li.zplan{display:block;padding:9px 10px}
+.zkopf{display:flex;align-items:flex-start;gap:8px}
+.zrate{display:flex;align-items:center;gap:8px;border-top:1px dashed var(--linie);margin-top:7px;padding-top:7px;font-size:13.5px}
+.zrate>span:first-child{flex:1 1 auto;min-width:0}
+.zrate small{display:block;color:var(--grau);font-size:12px}
+.rwahl{display:flex;gap:6px;flex-wrap:wrap}
+.rwahl button{flex:1 1 90px;border:1px solid var(--linie);background:#fff;border-radius:9px;padding:8px 6px;font-weight:700;font-size:13.5px;cursor:pointer;color:var(--navy)}
+.rwahl button.an{background:var(--navy);color:#fff;border-color:var(--navy)}
+.zpill{flex:0 0 auto;font-size:12px;font-weight:700;border-radius:20px;padding:3px 9px;white-space:nowrap}
+.zpill.offen{background:#fff3c4;color:#7a5600}
+.zpill.bezahlt{background:#d9f2e3;color:#146c3c}
+.zpill.erstattet,.zpill.abgelaufen,.zpill.storniert{background:#eef0f4;color:var(--grau)}
 .gefahr{margin-top:22px;padding-top:14px;border-top:1px solid var(--linie)}
 .gefahr button{background:none;border:1px solid #f3c4c0;color:#b42318;border-radius:8px;padding:7px 11px;cursor:pointer;font-size:13px}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;z-index:80;box-shadow:0 8px 24px rgba(0,0,0,.2)}
@@ -757,6 +789,16 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
       + '<div class="abschnitt unterlagen"><h3>📎 Unterlagen</h3>'
       + '<button class="btn-ul" id="ulBtn">' + (l.email ? "📎 Unterlagen anfordern <span style=\"font-weight:500;opacity:.85\">(E-Mail mit Upload-Link)</span>" : "📎 Upload-Link für WhatsApp erstellen") + "</button>"
       + '<div id="ulOk"></div><div id="ulStand"><p class="hinweis">lädt …</p></div></div>'
+      + '<div class="abschnitt zahlung"><h3>💶 Zahlung</h3>'
+      + '<button class="btn-zl" id="zlBtn" type="button">💶 Zahlungslink senden<span>' + (l.email ? "per E-Mail oder WhatsApp" : "Link für WhatsApp") + "</span></button>"
+      + '<div class="zlform" id="zlForm" hidden>'
+      + '<label for="zlBetrag">Betrag (inkl. 19 % MwSt.)</label><div class="betr"><input id="zlBetrag" inputmode="decimal" value="1.490,00" autocomplete="off"><span>€</span></div>'
+      + '<label>Zahlung</label><div class="rwahl" id="zlRaten"><button type="button" data-r="1" class="an">Einmal</button><button type="button" data-r="2">2 Monatsraten</button><button type="button" data-r="3">3 Monatsraten</button></div><p class="hinweis" id="zlVorschau" style="margin-top:6px"></p>'
+      + '<label for="zlLeistung">Leistung <span style="font-weight:400">(sieht der Kunde und steht auf der Rechnung)</span> <button class="mini" id="zlStd" type="button" style="float:right;margin:-3px 0 0">Standardtext</button></label><input id="zlLeistung" maxlength="200" placeholder="Was wurde im Gespräch vereinbart?">'
+      + (ich && ich.rolle === "admin" && l.test ? '<label class="testz"><input type="checkbox" id="zlTest"> 🧪 Testzahlung (Mollie-Testmodus, kein echtes Geld)</label>' : "")
+      + '<div class="knoepfe">' + (l.email ? '<button class="btn" id="zlMail" type="button">Per E-Mail senden</button>' : "") + '<button class="btn hell" id="zlWa" type="button">Nur Link (WhatsApp)</button><button class="btn hell" id="zlAbbr" type="button" style="flex:0 1 auto">Abbrechen</button></div>'
+      + '<p class="hinweis">Der Link gilt 14 Tage. Nach der Zahlung bekommt der Kunde automatisch die Rechnung und der Lead springt auf „Abschluss“.</p></div>'
+      + '<div id="zlOk"></div><div id="zlStand"></div></div>'
       + (l.email ? '<div class="abschnitt mailbox" id="mailBox" hidden><h3>E-Mail an ' + esc(l.email) + '</h3>'
         + '<select id="mVorlage"><option value="">Vorlage wählen …</option><option value="nicht_erreicht">Nicht erreicht – um Rückruf bitten</option><option value="termin">Termin bestätigen</option><option value="frei">Eigener Text</option></select>'
         + '<label for="mBetreff">Betreff</label><input id="mBetreff" maxlength="150">'
@@ -808,6 +850,25 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
       try{ if(DEMO) toast("Demo"); else await fn("lead_loeschen", { anfrage_id:l.id }, true); toast("Gelöscht."); aktivId = null; schliessen(); laden(); }catch(x){ toast(x.message, true); }
     });
     $("ulBtn").addEventListener("click", function(){ unterlagenAnfordern(l, this); });
+    $("zlBtn").addEventListener("click", function(){
+      var f = $("zlForm"); f.hidden = !f.hidden;
+      if(!f.hidden){ try{ if(!$("zlLeistung").value) $("zlLeistung").value = localStorage.getItem("js_crm_leistung") || STANDARD_LEISTUNG; }catch(e){ $("zlLeistung").value = STANDARD_LEISTUNG; } $("zlLeistung").focus(); }
+    });
+    $("zlAbbr").addEventListener("click", function(){ $("zlForm").hidden = true; });
+    $("zlRaten").addEventListener("click", function(e){ var b = e.target.closest("button[data-r]"); if(!b) return; this.querySelectorAll("button").forEach(function(x){ x.classList.toggle("an", x === b); }); zlVorschau(); });
+    $("zlBetrag").addEventListener("input", zlVorschau);
+    zlVorschau();
+    $("zlStd").addEventListener("click", function(e){ e.preventDefault(); $("zlLeistung").value = STANDARD_LEISTUNG; });
+    if($("zlMail")) $("zlMail").addEventListener("click", function(){ zahlungslink(l, true, this); });
+    $("zlWa").addEventListener("click", function(){ zahlungslink(l, false, this); });
+    $("zlStand").addEventListener("click", async function(e){
+      var b = e.target.closest("button[data-re]"); if(b) return rechnungLaden(b.dataset.re, b);
+      var st = e.target.closest("button[data-stopp]"); if(!st) return;
+      if(!confirm("Offene Zahlung bzw. alle offenen Raten dieses Plans stoppen?\n\nNur stoppen, wenn der Kunde wirklich nichts mehr zahlen muss (z. B. nach einem Widerruf). Hört der Kunde auf eigenen Wunsch früher auf, bleiben die Raten zu zahlen – dann NICHT stoppen.\n\nDer Kunde kann danach nicht mehr über den Link zahlen und bekommt keine weiteren Raten-Links. Bereits bezahlte Raten bleiben bezahlt.")) return;
+      try{ if(!DEMO) await fn("raten_stoppen", { plan_id:st.dataset.stopp }, true); else (window._demoZ || []).forEach(function(x){ if(x.plan_id === st.dataset.stopp && x.status === "offen") x.status = "storniert"; });
+        toast("Gestoppt."); delete verlaufCache[l.id]; ladeZahlungen(l.id); ladeVerlauf(l.id); }catch(x){ toast(x.message, true); }
+    });
+    ladeZahlungen(l.id);
     $("ulStand").addEventListener("click", function(e){
       var b = e.target.closest("button[data-dok]"); if(!b) return;
       if(b.dataset.weg) dokLoeschen(l, b.dataset.dok, b.dataset.name); else if(b.dataset.ansehen) ansehen(b.dataset.dok, b); else herunterladen(b.dataset.dok, b);
@@ -932,7 +993,106 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
     if(!aktivId || document.hidden || DEMO) return;
     var l = leads.find(function(x){ return x.id === aktivId; });
     if(l && l.angefordert) ladeDokumente(aktivId, true);
+    if(zlOffen[aktivId]) ladeZahlungen(aktivId, true);
   }, 15000);
+
+  // ---------- Zahlungslink (Mollie) ----------
+  var zlOffen = {}, zlStand = {};
+  // Standard-Leistung (Ivan 02.01.2027) – steht für den Kunden auf Bezahlseite + Rechnung
+  var STANDARD_LEISTUNG = "Bewerbungsservice Schweiz (3 Monate): neue Bewerbungsunterlagen, Suche passender Stellen, Versand von bis zu 5 Bewerbungen pro Woche, auf Wunsch Vorbereitung auf Vorstellungsgespräche";
+  function centAus(txt){
+    var s = String(txt || "").replace(/[€\s]/g, "");
+    if(/,\d{1,2}$/.test(s)) s = s.replace(/\./g, "").replace(",", ".");       // 1.490,00
+    else if(/\.\d{1,2}$/.test(s) && (s.match(/\./g) || []).length === 1) {}  // 1490.00
+    else s = s.replace(/[.,]/g, "");                                          // 1.490 / 1490
+    var n = Math.round(parseFloat(s) * 100);
+    return isFinite(n) ? n : NaN;
+  }
+  function zlRatenWahl(){ var b = document.querySelector("#zlRaten button.an"); return b ? +b.dataset.r : 1; }
+  function ratenAufteilen(c, n){ var b = Math.floor(c / n), a = []; for(var i = 0; i < n; i++) a.push(i === 0 ? c - b * (n - 1) : b); return a; }
+  function zlVorschau(){
+    var el = $("zlVorschau"); if(!el) return;
+    var c = centAus($("zlBetrag").value), n = zlRatenWahl();
+    if(!(c >= 100)) { el.textContent = ""; return; }
+    if(n === 1){ el.textContent = "Kunde zahlt " + eurC(c) + " auf einmal."; return; }
+    var r = ratenAufteilen(c, n);
+    el.innerHTML = "<b>" + n + " Raten ohne Aufpreis:</b> " + r.map(function(x, i){ return esc(eurC(x)) + " " + ["sofort", "nach 1 Monat", "nach 2 Monaten"][i]; }).join(" · ") + ". Den Link für jede weitere Rate schickt das System automatisch per E-Mail.";
+  }
+  function eurC(c){ return (c / 100).toLocaleString("de-DE", { minimumFractionDigits:2, maximumFractionDigits:2 }) + " €"; }
+  async function ladeZahlungen(id, still){
+    try{
+      var z = DEMO ? (window._demoZ || []) : await rpc("jobsprung_crm_zahlungen", { p_id:id });
+      if(id !== aktivId) return;
+      var el = $("zlStand"); if(!el) return;
+      var jetzt = new Date();
+      var bezahlt = z.filter(function(x){ return x.status === "bezahlt"; }).length;
+      zlOffen[id] = z.some(function(x){ return x.status === "offen" && new Date(x.gueltig_bis) > jetzt; });
+      if(still && zlStand[id] != null && bezahlt > zlStand[id]){ toast("💶 Zahlung eingegangen!"); delete verlaufCache[id]; ladeVerlauf(id); laden(true); }
+      zlStand[id] = bezahlt;
+      // nach Zahlungsplan gruppieren (Einmalzahlung = Plan mit 1 Rate)
+      var plaene = [], nach = {};
+      z.forEach(function(x){ var k = x.plan_id || x.id; if(!nach[k]){ nach[k] = []; plaene.push(k); } nach[k].push(x); });
+      el.innerHTML = z.length ? '<ul class="zls">' + plaene.map(function(k){
+        var rs = nach[k].sort(function(a, b){ return (a.rate || 1) - (b.rate || 1); }), x0 = rs[0], n = x0.raten || 1;
+        var offenPlan = rs.some(function(x){ return x.status === "offen"; });
+        var zeilen = rs.map(function(x){
+          var st = x.status === "offen" && x.gueltig_bis && new Date(x.gueltig_bis) <= jetzt ? "abgelaufen" : x.status;
+          var txt = { offen:"⏳ offen", bezahlt:"✅ bezahlt", erstattet:"↩️ erstattet", abgelaufen:"abgelaufen", storniert:"gestoppt" }[st] || st;
+          var unter = st === "bezahlt" ? "bezahlt am " + datum(x.bezahlt_am) + (x.methode ? " · " + x.methode : "") + (x.rechnung_nr ? " · " + x.rechnung_nr : "")
+            : st === "offen" && !x.gueltig_bis ? (x.faellig ? "fällig am " + new Date(x.faellig).toLocaleDateString("de-DE", { timeZone:TZ }) + " – Link geht dann automatisch raus" : "nach Zahlung der 1. Rate")
+            : st === "offen" ? (x.rate > 1 ? "Link geschickt " + seit(x.gesendet || x.erstellt) + (x.erinnert ? " · erinnert " + seit(x.erinnert) : "") : (x.geoeffnet ? "Kunde war auf der Bezahlseite · " : "") + "gültig bis " + new Date(x.gueltig_bis).toLocaleDateString("de-DE", { timeZone:TZ }))
+            : "";
+          return '<div class="zrate"><span><b>' + (n > 1 ? "Rate " + x.rate + " · " : "") + esc(eurC(x.betrag_cent)) + "</b>" + (unter ? "<small>" + esc(unter) + "</small>" : "") + "</span>"
+            + '<span class="zpill ' + st + '">' + esc(txt) + "</span>"
+            + (x.rechnung ? '<button class="dl hell" data-re="' + x.id + '" title="Rechnung ansehen">🧾</button>' : "") + "</div>";
+        }).join("");
+        return '<li class="zplan"><div class="zkopf"><span class="nm"><b>' + esc(eurC(x0.gesamt_cent || x0.betrag_cent)) + (n > 1 ? " in " + n + " Monatsraten" : "") + (x0.test ? ' <span class="zpill offen">TEST</span>' : "") + "</b>"
+          + "<small>" + esc(x0.leistung) + "</small><small>erstellt " + esc(seit(x0.erstellt)) + (x0.von ? " von " + esc(x0.von) : "") + "</small></span>"
+          + (ich && ich.rolle === "admin" && offenPlan ? '<button class="mini" data-stopp="' + esc(k) + '" title="Offene Zahlung/Raten stoppen">Stoppen</button>' : "") + "</div>" + zeilen + "</li>";
+      }).join("") + "</ul>" : "";
+    }catch(x){ var e2 = $("zlStand"); if(e2) e2.innerHTML = '<p class="hinweis">' + esc(x.message) + "</p>"; }
+  }
+  async function zahlungslink(l, perMail, btn){
+    var cent = centAus($("zlBetrag").value), leistung = $("zlLeistung").value.replace(/\s+/g, " ").trim();
+    var test = !!($("zlTest") && $("zlTest").checked);
+    if(!(cent >= 100 && cent <= 1000000)) { toast("Bitte einen Betrag zwischen 1 € und 10.000 € eingeben.", true); $("zlBetrag").focus(); return; }
+    if(leistung.length < 3){ toast("Bitte kurz die Leistung eintragen – das sieht der Kunde und es steht auf der Rechnung.", true); $("zlLeistung").focus(); return; }
+    var raten = zlRatenWahl(), rt = raten > 1 ? " in " + raten + " Monatsraten (" + ratenAufteilen(cent, raten).map(eurC).join(" + ") + ")" : "";
+    if(raten > 1 && !perMail && !l.email && !confirm("Achtung: Dieser Lead hat keine E-Mail-Adresse. Er muss sie auf der Bezahlseite eingeben, damit die weiteren Raten-Links ankommen. Trotzdem weiter?")) return;
+    var frage = (test ? "🧪 TESTZAHLUNG (kein echtes Geld)\n\n" : "") + "Zahlungslink über " + eurC(cent) + rt + " " + (perMail ? "jetzt per E-Mail an " + l.email + " senden?" : "erstellen (zum Verschicken per WhatsApp)?") + "\n\nLeistung: " + leistung + "\n\nDer Link gilt 14 Tage.";
+    if(!confirm(frage)) return;
+    var alle = $("zlForm").querySelectorAll("button"); alle.forEach(function(b){ b.disabled = true; });
+    var altTxt = btn.textContent; btn.textContent = "Wird erstellt …";
+    try{
+      var j = DEMO ? { ok:true, link:"https://jobsprung-schweiz.de/zahlung/#t=DEMO", gesendet:perMail, an:l.email } : await fn("zahlung_anfordern", { anfrage_id:l.id, betrag_cent:cent, leistung:leistung, per_mail:perMail, test:test, raten:raten }, true);
+      if(DEMO){ var pid = "p" + Date.now(); window._demoZ = ratenAufteilen(cent, raten).map(function(b, i){ return { id:pid + i, plan_id:pid, rate:i + 1, raten:raten, gesamt_cent:cent, betrag_cent:b, leistung:leistung, erstellt:new Date().toISOString(), gueltig_bis:i ? null : new Date(Date.now() + 14 * 864e5).toISOString(), von:(ich && ich.name) || "Demo", test:test, status:"offen" }; }).concat(window._demoZ || []); }
+      try{ localStorage.setItem("js_crm_leistung", leistung); }catch(e){}
+      var n = nummer(l.telefon);
+      var waText = "Guten Tag " + name(l) + ", hier ist JobSprung Schweiz. Wie besprochen: Über diesen persönlichen Link können Sie " + (raten > 1 ? "die 1. Rate über " + eurC(ratenAufteilen(cent, raten)[0]) + " (von " + raten + " Monatsraten, gesamt " + eurC(cent) + ")" : eurC(cent)) + " sicher online bezahlen (Kreditkarte, Apple Pay oder Überweisung). Die Rechnung kommt danach automatisch per E-Mail: " + j.link;
+      $("zlOk").innerHTML = '<div class="ul-ok">' + (j.gesendet ? "✅ <b>E-Mail ist raus</b> an " + esc(j.an || l.email) + ". Tipp: Kunde soll gleich ins Postfach schauen (auch Spam)." : perMail ? "⚠️ <b>E-Mail ging nicht raus.</b> Bitte den Link per WhatsApp schicken." : "✅ Zahlungslink erstellt – jetzt per WhatsApp schicken.")
+        + '<div class="zeile2">' + (n ? '<a href="https://wa.me/' + esc(n.wa) + "?text=" + encodeURIComponent(waText) + '" target="_blank" rel="noopener">💬 Link per WhatsApp</a>' : "") + '<button id="zlKopie" type="button">Link kopieren</button></div></div>';
+      $("zlKopie").addEventListener("click", function(){ navigator.clipboard.writeText(j.link).then(function(){ toast("Link kopiert"); }); });
+      $("zlForm").hidden = true;
+      delete verlaufCache[l.id];
+      ladeZahlungen(l.id); ladeVerlauf(l.id);
+    }catch(x){ toast(x.message, true); }
+    finally{ alle.forEach(function(b){ b.disabled = false; }); btn.textContent = altTxt; }
+  }
+  async function rechnungLaden(id, btn){
+    btn.disabled = true; var t = btn.textContent; btn.textContent = "…";
+    try{
+      if(DEMO){ toast("Demo: keine Rechnung"); return; }
+      var j = await fn("rechnung_link", { id:id }, true);
+      var r = await fetch(j.url); if(!r.ok) throw new Error("Rechnung konnte nicht geladen werden (" + r.status + ")");
+      var blob = new Blob([await r.blob()], { type:"application/pdf" });
+      if(vUrl) URL.revokeObjectURL(vUrl);
+      vUrl = URL.createObjectURL(blob); vName = j.name || "Rechnung.pdf";
+      $("vName").textContent = vName;
+      $("vBody").innerHTML = '<iframe src="' + vUrl + '" title="' + esc(vName) + '"></iframe>';
+      $("viewer").hidden = false; document.body.style.overflow = "hidden";
+    }catch(x){ toast(x.message, true); }
+    finally{ btn.disabled = false; btn.textContent = t; }
+  }
   // ---------- E-Mail aus dem CRM ----------
   var meineSig = null;
   function standardSig(){ return "Viele Grüße\n" + ((ich && ich.name) || "") + "\nJobSprung Schweiz\ninfo@jobsprung-schweiz.de · jobsprung-schweiz.de"; }
@@ -992,6 +1152,7 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
       var el = $("verlauf"); if(!el) return;
       el.innerHTML = v.length ? v.map(function(x){
         if(x.art === "mail") return '<li><div class="wann">' + esc(datum(x.zeit, true)) + " · " + esc(x.wer) + "</div><div><b>✉️ E-Mail gesendet: " + esc(x.betreff || "") + '</b></div><details><summary class="grau" style="cursor:pointer;font-size:13px">Text anzeigen</summary><div class="txt">' + esc(x.text || "") + "</div></details></li>";
+        if(x.art === "zahlung") return '<li><div class="wann">' + esc(datum(x.zeit, true)) + " · " + esc(x.wer) + '</div><div><b>💶 Zahlung</b></div><div class="txt">' + esc(x.text || "") + "</div></li>";
         if(x.art === "unterlagen") return '<li><div class="wann">' + esc(datum(x.zeit, true)) + " · " + esc(x.wer) + '</div><div><b>📎 Unterlagen</b></div><div class="txt">' + esc(x.text || "") + "</div></li>";
         var was = x.art === "status" ? (STATUS[x.status] ? STATUS[x.status].i + " " + STATUS[x.status].t : x.status) + (x.rueckruf ? " – " + datum(x.rueckruf) : "") : "📝 Notiz";
         return '<li><div class="wann">' + esc(datum(x.zeit, true)) + " · " + esc(x.wer) + "</div><div><b>" + esc(was) + "</b></div>" + (x.text ? '<div class="txt">' + esc(x.text) + "</div>" : "") + "</li>";
