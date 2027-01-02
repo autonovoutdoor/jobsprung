@@ -186,6 +186,43 @@ textarea{min-height:86px;resize:vertical}
 .stliste .dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto;background:var(--sc)}
 .stliste .haken{margin-left:auto;color:var(--navy);font-weight:800}
 .rr{background:#f6f3ff;border:1px solid #e4dafa;border-radius:12px;padding:10px 12px}
+/* Statistik */
+:root{--c-lr:#3461c1;--c-gv:#e08a1e}
+.mleiste{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.seg{display:inline-flex;background:#fff;border-radius:11px;padding:3px;box-shadow:0 0 0 1px var(--linie)}
+.seg button{border:0;background:none;padding:7px 13px;border-radius:9px;font-weight:600;font-size:13.5px;color:var(--grau);cursor:pointer;white-space:nowrap}
+.seg button.an{background:var(--navy);color:#fff}
+.mstand{font-size:13px;color:var(--grau)}
+.kpi small{display:block;font-size:12px;color:var(--grau);margin-top:3px}
+.kpi b.warn{color:#b42318}
+.box h2 .mdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.fun{display:flex;flex-direction:column;gap:9px}
+.fun .st{display:grid;grid-template-columns:130px 1fr 92px;gap:10px;align-items:center;font-size:14px}
+.fun .st .bar{height:22px;background:var(--bg);border-radius:6px;overflow:hidden}
+.fun .st .bar i{display:block;height:100%;border-radius:0 4px 4px 0;min-width:2px}
+.fun .st .w{text-align:right;font-weight:700;white-space:nowrap}
+.fun .st .w span{font-weight:500;color:var(--grau);font-size:12.5px;margin-left:5px}
+.fun .st.lead{font-weight:700}
+.fun-fuss{margin-top:10px;font-size:13px;color:var(--grau)}
+.mh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.mh h2{margin:0}
+.mleg{display:flex;gap:14px;font-size:12.5px;color:var(--grau);flex-wrap:wrap}
+.mleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.mchart{position:relative}
+.mplot{display:flex;align-items:flex-end;gap:4px;height:180px;padding-top:16px;border-bottom:1px solid var(--linie)}
+.mchart .sp{flex:1 0 18px;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;cursor:default;position:relative}
+.mchart .sp .stack{width:70%;max-width:34px;display:flex;flex-direction:column-reverse;gap:2px}
+.mchart .sp .stack i{display:block;width:100%}
+.mchart .sp .stack i:last-child{border-radius:4px 4px 0 0}
+.mchart .sp.aus{opacity:.35}
+.mchart .sp .zahl{font-size:11.5px;font-weight:700;color:var(--text);margin-bottom:3px;min-height:14px}
+.mchart .sp:hover .stack{filter:brightness(1.1)}
+.mchart .sp.heute .zahl{color:var(--navy)}
+.machse{display:flex;gap:4px;font-size:11px;color:var(--grau);margin-top:4px;overflow:hidden}
+.machse span{flex:1 0 18px;text-align:center;white-space:nowrap}
+.mtip{position:fixed;z-index:95;background:var(--navy);color:#fff;border-radius:9px;padding:8px 11px;font-size:13px;pointer-events:none;box-shadow:0 8px 22px rgba(0,0,0,.25);line-height:1.5}
+.mtip i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
+@media (max-width:860px){ .fun .st{grid-template-columns:96px 1fr 80px;font-size:13px} .seg button{padding:7px 9px;font-size:13px} .mplot{height:160px} }
 /* Übersicht / Team */
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
 .kpi{background:#fff;border:0;box-shadow:0 0 0 1px var(--linie),0 1px 2px rgba(20,33,61,.05);border-radius:14px;padding:16px}
@@ -296,6 +333,7 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
     <div class="logo"><img src="/assets/logo/logo-weiss.png" alt="JobSprung Schweiz" width="131" height="38"><small>CRM</small></div>
     <nav class="tabs" id="tabs">
       <button data-tab="leads" class="an">Leads</button>
+      <button data-tab="statistik" data-admin hidden>Statistik</button>
       <button data-tab="uebersicht" data-admin hidden>Übersicht</button>
       <button data-tab="team" data-admin hidden>Team</button>
     </nav>
@@ -324,6 +362,24 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
         <div class="liste" id="liste"></div>
         <div class="detail leer-d" id="detail"><div class="leer">Lead links anklicken</div></div>
       </div>
+    </section>
+
+    <!-- Statistik / Marketing (nur Admin) -->
+    <section id="t-statistik" hidden>
+      <div class="mleiste">
+        <div class="seg" id="mZeit"><button data-t="1">Heute</button><button data-t="2">Gestern</button><button data-t="7" class="an">7 Tage</button><button data-t="14">14 Tage</button><button data-t="30">30 Tage</button></div>
+        <span class="mstand" id="mStand"></span>
+      </div>
+      <div class="kpis" id="mKpis"></div>
+      <div class="raster2">
+        <div class="box"><h2><span class="mdot" style="background:var(--c-lr)"></span>Lohnrechner</h2><div id="mFunLr"></div></div>
+        <div class="box"><h2><span class="mdot" style="background:var(--c-gv)"></span>Gehaltsvergleich</h2><div id="mFunGv"></div></div>
+      </div>
+      <div class="box" style="margin-top:14px"><div class="mh"><h2>Leads pro Tag</h2><div class="mleg"><span><i style="background:var(--c-lr)"></i>Lohnrechner</span><span><i style="background:var(--c-gv)"></i>Gehaltsvergleich</span><span><i style="background:#9aa3b5"></i>Sonstige</span></div></div><div class="mchart" id="mLeads"></div></div>
+      <div class="box" style="margin-top:14px"><div class="mh"><h2>Besucher pro Tag</h2><div class="mleg"><span><i style="background:var(--c-lr)"></i>Lohnrechner</span><span><i style="background:var(--c-gv)"></i>Gehaltsvergleich</span></div></div><div class="mchart" id="mBes"></div></div>
+      <div class="box" style="margin-top:14px"><h2>Leads nach Anzeige</h2><div class="tw"><table><thead><tr><th>Anzeige</th><th>Seite</th><th>Quelle</th><th>Leads</th></tr></thead><tbody id="mAnz"></tbody></table></div></div>
+      <p class="hinweis" style="margin:12px 2px 0">Nur für Admins sichtbar. Aktualisiert sich alle 5 Minuten von selbst (oder oben mit ↻). Testeinträge sind ausgeblendet. Die Werbekosten stehen im Meta-Werbeanzeigenmanager – sie werden hier nicht automatisch übernommen.</p>
+      <div id="mTip" class="mtip" hidden></div>
     </section>
 
     <!-- Übersicht (Admin) -->
@@ -950,6 +1006,86 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
     $("tAkt").innerHTML = akt.map(function(l){ return '<li><div class="wann">' + esc(datum(l.geaendert, true)) + (l.geaendert_von ? " · " + esc(l.geaendert_von) : "") + "</div><b>" + esc(name(l)) + '</b> → <span class="pill st-' + l.status + '">' + esc((STATUS[l.status] || {}).t) + "</span>" + (l.letzte_notiz ? '<div class="txt grau">' + esc(l.letzte_notiz.slice(0, 140)) + "</div>" : "") + "</li>"; }).join("") || '<li class="grau">Noch keine Bearbeitung.</li>';
   }
 
+  // ---------- Statistik / Marketing (nur Admin, Daten: jobsprung_crm_marketing) ----------
+  var MD = null, mTage = 7, SEITEN = { lr:"Lohnrechner", gv:"Gehaltsvergleich", sonst:"Sonstige" };
+  var FARBE = { lr:"#3461c1", gv:"#e08a1e", sonst:"#9aa3b5" };
+  function tagKey(d){ return d.toLocaleDateString("sv-SE", { timeZone:TZ }); }
+  function tageBis(n, ende){ var out = [], t = new Date(ende + "T12:00:00Z").getTime(); for(var i = n - 1; i >= 0; i--) out.push(new Date(t - i * 864e5).toISOString().slice(0, 10)); return out; }
+  function pct(p){ return (p >= 10 ? Math.round(p) : Math.round(p * 10) / 10).toString().replace(".", ",") + " %"; }
+  function tagTxt(t, lang){ var d = new Date(t + "T12:00:00Z"); return d.toLocaleDateString("de-DE", lang ? { weekday:"short", day:"2-digit", month:"2-digit" } : { day:"2-digit", month:"2-digit" }); }
+  async function ladeMarketing(){
+    if(!ich || ich.rolle !== "admin") return;
+    $("mStand").textContent = "lädt …";
+    try{ MD = await rpc("jobsprung_crm_marketing", { p_tage:30 }); zeichneMarketing(); }
+    catch(x){ $("mStand").textContent = "Fehler: " + x.message; }
+  }
+  setInterval(function(){ if(s && ich && ich.rolle === "admin" && !$("t-statistik").hidden && !document.hidden) ladeMarketing(); }, 5 * 60000);
+  document.addEventListener("visibilitychange", function(){ if(!document.hidden && !$("t-statistik").hidden && MD && Date.now() - new Date(MD.stand).getTime() > 5 * 60000) ladeMarketing(); });
+  $("mZeit").addEventListener("click", function(e){
+    var b = e.target.closest("button"); if(!b) return; mTage = +b.dataset.t;
+    this.querySelectorAll("button").forEach(function(x){ x.classList.toggle("an", x === b); }); zeichneMarketing();
+  });
+  function summe(arr, k){ return arr.reduce(function(a, r){ return a + (r[k] || 0); }, 0); }
+  function zeichneMarketing(){
+    if(!MD) return;
+    var heute = tagKey(new Date());
+    var tage = mTage === 2 ? [tageBis(2, heute)[0]] : tageBis(mTage, heute);
+    var drin = function(r){ return tage.indexOf(r.tag) >= 0; };
+    var F = MD.funnel.filter(drin), L = MD.leads.filter(drin);
+    function seite(k){ var f = F.filter(function(r){ return r.seite === k; }); return { bes:summe(f, "besucher"), beg:summe(f, "begonnen"), fer:summe(f, "fertig"), leads:summe(L.filter(function(r){ return r.seite === k; }), "n") }; }
+    var lr = seite("lr"), gv = seite("gv"), sonst = summe(L.filter(function(r){ return r.seite === "sonst"; }), "n");
+    var bes = lr.bes + gv.bes, leads = lr.leads + gv.leads, ll = MD.letzter_lead;
+    var llStd = ll ? (Date.now() - new Date(ll).getTime()) / 3600000 : null;
+    var proTag = tage.length > 1 ? " · Ø " + Math.round(bes / tage.length) + " pro Tag" : "";
+    var kp = [
+      [bes, "Besucher", "Lohnrechner " + lr.bes + " · Gehaltsvergleich " + gv.bes + proTag],
+      [leads, "Leads aus den Rechnern", "Lohnrechner " + lr.leads + " · Gehaltsvergleich " + gv.leads + (sonst ? " · + " + sonst + " sonstige" : "")],
+      [bes ? pct(leads / bes * 100) : "–", "Lead-Quote", "Leads je 100 Besucher"],
+      [ll ? seit(ll) : "–", "letzter Lead", ll ? datum(ll) : "", llStd != null && llStd > 12]
+    ];
+    $("mKpis").innerHTML = kp.map(function(k){ return '<div class="kpi"><b' + (k[3] ? ' class="warn"' : "") + ">" + esc(String(k[0])) + "</b><span>" + esc(k[1]) + "</span><small>" + esc(k[2]) + "</small></div>"; }).join("");
+    $("mFunLr").innerHTML = trichter(lr, FARBE.lr, "Rechner begonnen");
+    $("mFunGv").innerHTML = trichter(gv, FARBE.gv, "Vergleich begonnen");
+    var bereich = tageBis(mTage === 30 ? 30 : 14, heute);
+    function werte(arr, k, feld){ var w = {}; arr.forEach(function(r){ if(r.seite === k) w[r.tag] = (w[r.tag] || 0) + r[feld]; }); return w; }
+    balken($("mLeads"), bereich, heute, tage, [{ k:"lr", w:werte(MD.leads, "lr", "n") }, { k:"gv", w:werte(MD.leads, "gv", "n") }, { k:"sonst", w:werte(MD.leads, "sonst", "n") }], "Leads");
+    balken($("mBes"), bereich, heute, tage, [{ k:"lr", w:werte(MD.funnel, "lr", "besucher") }, { k:"gv", w:werte(MD.funnel, "gv", "besucher") }], "Besucher");
+    var g = {};
+    (MD.anzeigen || []).filter(drin).forEach(function(r){ var key = r.anzeige + "|" + r.seite + "|" + r.quelle; g[key] = g[key] || { a:r.anzeige, s:r.seite, q:r.quelle, n:0 }; g[key].n += r.n; });
+    var anz = Object.keys(g).map(function(k){ return g[k]; }).sort(function(a, b){ return b.n - a.n; });
+    $("mAnz").innerHTML = anz.map(function(r){ return "<tr><td>" + esc(r.a) + "</td><td>" + esc(SEITEN[r.s] || r.s) + "</td><td>" + esc(r.q === "meta" ? "Meta" : r.q === "google" ? "Google" : r.q) + "</td><td><b>" + r.n + "</b></td></tr>"; }).join("") || '<tr><td colspan="4" class="grau">Keine Leads im Zeitraum.</td></tr>';
+    $("mStand").textContent = "Stand " + new Date(MD.stand).toLocaleTimeString("de-DE", { timeZone:TZ, hour:"2-digit", minute:"2-digit" }) + " Uhr";
+  }
+  function trichter(x, farbe, beg){
+    if(!x.bes) return '<p class="grau" style="margin:0">Keine Besucher im Zeitraum.</p>';
+    var st = [["Besucher", x.bes], [beg, x.beg], ["Alle Fragen", x.fer], ["Lead", x.leads]];
+    var h = '<div class="fun">' + st.map(function(z, i){
+      var p = z[1] / x.bes * 100;
+      return '<div class="st' + (i === 3 ? " lead" : "") + '"><span>' + esc(z[0]) + '</span><div class="bar"><i style="width:' + Math.min(100, Math.max(z[1] ? 1.5 : 0, p)).toFixed(1) + "%;background:" + farbe + ";opacity:" + [0.45, 0.6, 0.8, 1][i] + '"></i></div><span class="w">' + z[1] + "<span>" + pct(p) + "</span></span></div>";
+    }).join("") + "</div>";
+    var ab = x.fer ? x.leads / x.fer * 100 : 0;
+    return h + '<p class="fun-fuss">' + (x.fer ? "Von allen, die alle Fragen beantwortet haben, schicken <b>" + pct(ab) + "</b> ihre Kontaktdaten." : "Noch niemand hat alle Fragen beantwortet.") + "</p>";
+  }
+  function balken(el, tage, heute, gewaehlt, reihen, was){
+    var tot = tage.map(function(t){ return reihen.reduce(function(a, r){ return a + (r.w[t] || 0); }, 0); });
+    var max = Math.max.apply(null, tot.concat([1])), H = 140, iMax = tot.indexOf(max);
+    var schritt = tage.length > 14 ? 3 : (window.innerWidth < 600 ? 2 : 1);
+    el.innerHTML = '<div class="mplot">' + tage.map(function(t, i){
+      var segs = reihen.map(function(r){ var v = r.w[t] || 0; return v ? '<i style="height:' + Math.max(3, v / max * H).toFixed(1) + "px;background:" + FARBE[r.k] + '"></i>' : ""; }).join("");
+      var zeigZahl = tot[i] && (i === iMax || t === heute);
+      return '<div class="sp' + (t === heute ? " heute" : "") + (gewaehlt.indexOf(t) < 0 ? " aus" : "") + '" data-i="' + i + '"><span class="zahl">' + (zeigZahl ? tot[i] : "") + '</span><div class="stack">' + segs + "</div></div>";
+    }).join("") + '</div><div class="machse">' + tage.map(function(t, i){ return "<span>" + ((i % schritt === 0 || i === tage.length - 1) ? (t === heute ? "heute" : tagTxt(t)) : "") + "</span>"; }).join("") + "</div>";
+    function tip(e){
+      var sp = e.target.closest(".sp"), tp = $("mTip"); if(!sp){ tp.hidden = true; return; }
+      var i = +sp.dataset.i, t = tage[i];
+      tp.innerHTML = "<b>" + esc(tagTxt(t, true)) + "</b><br>" + reihen.filter(function(r){ return r.k !== "sonst" || r.w[t]; }).map(function(r){ return '<i style="background:' + FARBE[r.k] + '"></i>' + esc(SEITEN[r.k]) + ": " + (r.w[t] || 0); }).join("<br>") + "<br>" + esc(was) + " gesamt: <b>" + tot[i] + "</b>";
+      tp.hidden = false;
+      var x = Math.min(window.innerWidth - tp.offsetWidth - 8, e.clientX + 12), y = Math.max(8, e.clientY - tp.offsetHeight - 12);
+      tp.style.left = x + "px"; tp.style.top = y + "px";
+    }
+    el.onmousemove = tip; el.onclick = tip; el.onmouseleave = function(){ $("mTip").hidden = true; };
+  }
+
   // ---------- Team (Admin) ----------
   async function ladeTeam(){
     try{
@@ -1005,11 +1141,12 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
   $("tabs").addEventListener("click", function(e){
     var b = e.target.closest("button"); if(!b) return;
     document.querySelectorAll("#tabs button").forEach(function(x){ x.classList.toggle("an", x === b); });
-    ["leads","uebersicht","team"].forEach(function(t){ $("t-" + t).hidden = (t !== b.dataset.tab); });
+    ["leads","statistik","uebersicht","team"].forEach(function(t){ $("t-" + t).hidden = (t !== b.dataset.tab); });
+    if(b.dataset.tab === "statistik") ladeMarketing();
     if(b.dataset.tab === "uebersicht") zeichneUebersicht();
     if(b.dataset.tab === "team") ladeTeam();
   });
-  $("neuLaden").addEventListener("click", function(){ verlaufCache = {}; laden(); toast("Aktualisiert"); });
+  $("neuLaden").addEventListener("click", function(){ verlaufCache = {}; laden(); if(!$("t-statistik").hidden) ladeMarketing(); toast("Aktualisiert"); });
   function start(){
     zeige("app");
     $("wer").textContent = ich.name || "";
@@ -1047,6 +1184,19 @@ th{font-size:12.5px;color:var(--grau);font-weight:700}
     var jetzt = Date.now(), h = 3600000;
     if(name === "jobsprung_crm_start") return { rolle:"admin", name:"Ivan (Demo)" };
     if(name === "jobsprung_crm_ich_signatur") return null;
+    if(name === "jobsprung_crm_marketing"){
+      var fu = [], le = [], an = [], heuteK = new Date().toLocaleDateString("sv-SE", { timeZone:TZ });
+      for(var i = 0; i < 30; i++){
+        var t = new Date(new Date(heuteK + "T12:00:00Z").getTime() - i * 864e5).toISOString().slice(0, 10), f = i < 4 ? 1 : (i % 3 ? 0 : 0.6);
+        if(!f) continue;
+        var b1 = Math.round((120 + (i * 37) % 90) * f), b2 = Math.round((140 + (i * 53) % 110) * f);
+        fu.push({ seite:"lr", tag:t, besucher:b1, begonnen:Math.round(b1 * .45), fertig:Math.round(b1 * .3) }, { seite:"gv", tag:t, besucher:b2, begonnen:Math.round(b2 * .12), fertig:Math.round(b2 * .07) });
+        var n1 = (i * 7) % 4, n2 = (i * 5) % 3;
+        if(n1) { le.push({ seite:"lr", tag:t, n:n1 }); an.push({ seite:"lr", tag:t, anzeige:"Lohnrechner B – Neugier", quelle:"meta", n:n1 }); }
+        if(n2) { le.push({ seite:"gv", tag:t, n:n2 }); an.push({ seite:"gv", tag:t, anzeige:"Gehaltsvergleich A – Tabelle", quelle:"meta", n:n2 }); }
+      }
+      return { stand:new Date().toISOString(), tage:30, funnel:fu, leads:le, anzeigen:an, letzter_lead:new Date(jetzt - 19 * h).toISOString(), letzter_besuch:new Date(jetzt - 0.1 * h).toISOString() };
+    }
     if(name === "jobsprung_crm_dokumente") return arguments[1] && arguments[1].p_id === "b"
       ? { dateien:[{ id:"d1", name:"Lebenslauf_Erika_Beispiel.pdf", art:"lebenslauf", groesse:312000, hochgeladen:new Date(jetzt - 0.1 * h).toISOString(), neu:true },
                    { id:"d2", name:"IMG_4711.jpg", art:"zeugnis", groesse:2400000, hochgeladen:new Date(jetzt - 0.1 * h).toISOString(), neu:true }],
